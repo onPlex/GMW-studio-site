@@ -19,32 +19,38 @@
       <img src="assets/logo-mark.png" alt="고마워.Studio 로고" />
       <span>고마워.Studio</span>
     </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" data-nav-toggle>
-      <span></span>
-      <span></span>
-      <span class="sr-only">메뉴 열기</span>
-    </button>
-    <nav id="main-nav" class="site-nav" data-nav aria-label="주요 메뉴">
-      <a href="#company">Company</a>
-      <a href="#works">Works</a>
-      <a href="#capability">Capability</a>
-      <a href="#training">Training</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <div class="header-actions">
+      <div class="language-toggle" aria-label="언어 선택" data-i18n-aria-label="language.label">
+        <button class="is-active" type="button" data-lang="ko" aria-pressed="true">KR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="main-nav" data-nav-toggle data-i18n-aria-label="nav.open">
+        <span></span>
+        <span></span>
+        <span class="sr-only" data-i18n="nav.open">메뉴 열기</span>
+      </button>
+      <nav id="main-nav" class="site-nav" data-nav aria-label="주요 메뉴">
+        <a href="#company" data-i18n="nav.company">회사</a>
+        <a href="#works" data-i18n="nav.works">프로젝트</a>
+        <a href="#capability" data-i18n="nav.capability">제작 범위</a>
+        <a href="#training" data-i18n="nav.training">교육</a>
+        <a href="#contact" data-i18n="nav.contact">문의</a>
+      </nav>
+    </div>
   </header>
 
   <main id="top">
     <section class="hero section-pad" data-section="top">
       <div class="hero-copy reveal">
-        <p class="eyebrow">Real-time Engine Content Studio</p>
-        <h1>실시간 엔진 기반<br /><span>콘텐츠 제작사</span></h1>
-        <p class="hero-lead">
+        <p class="eyebrow" data-i18n="hero.eyebrow">실시간 엔진 콘텐츠 스튜디오</p>
+        <h1><span data-i18n="hero.title1">실시간 엔진 기반</span><br /><span data-i18n="hero.title2">콘텐츠 제작사</span></h1>
+        <p class="hero-lead" data-i18n="hero.lead">
           고마워.Studio는 Unity와 Unreal Engine으로 XR 전시, AR 체험, 공연형 미디어, 가상 스튜디오,
           교육용 실감 콘텐츠를 제작합니다. 화면, 입력, 장비, 운영 조건을 함께 검토해 현장에서 실행 가능한 형태로 구현합니다.
         </p>
         <div class="hero-actions">
-          <a class="button primary" href="#works">프로젝트 보기</a>
-          <a class="button secondary" href="#contact">제작 문의</a>
+          <a class="button primary" href="#works" data-i18n="hero.ctaWorks">프로젝트 보기</a>
+          <a class="button secondary" href="#contact" data-i18n="hero.ctaContact">제작 문의</a>
         </div>
       </div>
 
@@ -53,7 +59,7 @@
           <img src="assets/logo-mark-2048.png" alt="" />
         </div>
         <div class="logo-system-title">
-          <strong>GOMAWO</strong>
+          <strong>고마워</strong>
           <span>STUDIO</span>
         </div>
         <dl class="logo-system-grid">
@@ -68,8 +74,8 @@
     <section id="company" class="company section-pad" data-section="company">
       <div class="section-heading reveal">
         <p class="eyebrow">Company</p>
-        <h2>기획을 실행 가능한 구조로 전환합니다.</h2>
-        <p>
+        <h2 data-i18n="company.title">기획을 실행 가능한 구조로 전환합니다.</h2>
+        <p data-i18n="company.lead">
           고마워.Studio는 실시간 3D 엔진 개발을 중심으로 전시, 공연, 상업 공간, 교육 현장에 필요한
           인터랙티브 콘텐츠를 설계하고 구현합니다.
         </p>
@@ -78,22 +84,22 @@
         <article class="company-card reveal">
           <span>01</span>
           <h3>Real-time 3D</h3>
-          <p>Unity와 Unreal Engine 기반 화면 구성, 입력 처리, 인터랙션, 렌더링, 디바이스 연동을 구현합니다.</p>
+          <p data-i18n="company.card1">Unity와 Unreal Engine 기반 화면 구성, 입력 처리, 인터랙션, 렌더링, 디바이스 연동을 구현합니다.</p>
         </article>
         <article class="company-card reveal">
           <span>02</span>
           <h3>XR / AR Installation</h3>
-          <p>전시와 팝업 현장에서 작동하는 VR, AR, XR 체험 구조와 운영 조건을 함께 설계합니다.</p>
+          <p data-i18n="company.card2">전시와 팝업 현장에서 작동하는 VR, AR, XR 체험 구조와 운영 조건을 함께 설계합니다.</p>
         </article>
         <article class="company-card reveal">
           <span>03</span>
           <h3>Virtual Production</h3>
-          <p>가상 스튜디오, 버추얼 캐릭터, 공연형 미디어 등 실시간 그래픽 기반 콘텐츠를 제작합니다.</p>
+          <p data-i18n="company.card3">가상 스튜디오, 버추얼 캐릭터, 공연형 미디어 등 실시간 그래픽 기반 콘텐츠를 제작합니다.</p>
         </article>
         <article class="company-card reveal">
           <span>04</span>
           <h3>Training / Consulting</h3>
-          <p>Unity, Unreal Engine, XR 개발 교육과 프로젝트 멘토링을 공공기관과 교육기관 대상으로 수행합니다.</p>
+          <p data-i18n="company.card4">Unity, Unreal Engine, XR 개발 교육과 프로젝트 멘토링을 공공기관과 교육기관 대상으로 수행합니다.</p>
         </article>
       </div>
       <dl class="company-facts reveal">
@@ -107,8 +113,8 @@
     <section id="works" class="works section-pad" data-section="works">
       <div class="section-heading reveal">
         <p class="eyebrow">Works</p>
-        <h2>Notion 포트폴리오 기준 프로젝트 레퍼런스</h2>
-        <p>
+        <h2 data-i18n="works.title">Notion 포트폴리오 기준 프로젝트 레퍼런스</h2>
+        <p data-i18n="works.lead">
           공개 Notion 페이지의 프로젝트 순서와 URL을 기준으로 정리했습니다. Notion에 외부 URL이 없는 항목은
           임의 링크를 넣지 않고 확인 필요 상태로 표시했습니다.
         </p>
@@ -131,8 +137,8 @@
           <div class="work-body">
             <p class="work-meta">2025.04.02-04 · UnrealEngine · VR · AR · ART</p>
             <h3>It 닿음</h3>
-            <p>춘천시 공연예술창업지원센터 해커톤 프로그램 참여작. XR 인형극을 위한 VR/AR 인터랙션과 실시간 3D 장면 구조를 구현했습니다.</p>
-            <div class="work-links"><span class="reference-pending">Reference pending</span></div>
+            <p data-i18n="work.itDaeum">춘천시 공연예술창업지원센터 해커톤 프로그램 참여작. XR 인형극을 위한 VR/AR 인터랙션과 실시간 3D 장면 구조를 구현했습니다.</p>
+            <div class="work-links"><span class="reference-pending" data-i18n="work.pending">레퍼런스 확인 필요</span></div>
           </div>
         </article>
 
@@ -144,7 +150,7 @@
           <div class="work-body">
             <p class="work-meta">2024.11.19-23 · UnrealEngine · VR</p>
             <h3>REDSUN: wonderland</h3>
-            <p>2024 아트코리아랩 페스티벌 쇼케이스 랩들이 ‘무브먼트 챌린지’ 참여작. 콜렉티브 엑스테라토리얼 프로젝트입니다.</p>
+            <p data-i18n="work.redsun">2024 아트코리아랩 페스티벌 쇼케이스 랩들이 ‘무브먼트 챌린지’ 참여작. 콜렉티브 엑스테라토리얼 프로젝트입니다.</p>
             <div class="work-links">
               <a href="https://www.ikoreanspirit.com/news/articleView.html?idxno=78235" target="_blank" rel="noreferrer">Article</a>
               <a href="https://www.youtube.com/watch?v=_6VKQLT511k" target="_blank" rel="noreferrer">Media</a>
@@ -160,7 +166,7 @@
           <div class="work-body">
             <p class="work-meta">2024.05.01-10.23 · Unity · AR Interaction</p>
             <h3>베놈 라스트 댄스 [성수 팝업 스토어]</h3>
-            <p>성수 팝업 스토어에 적용된 AR 인터랙티브 체험존. 관객 동선과 현장 운영을 고려한 Unity 기반 체험 구조를 제작했습니다.</p>
+            <p data-i18n="work.venom">성수 팝업 스토어에 적용된 AR 인터랙티브 체험존. 관객 동선과 현장 운영을 고려한 Unity 기반 체험 구조를 제작했습니다.</p>
             <div class="work-links">
               <a href="https://youtu.be/rAQr4ff4T-I?si=XVszRo4aZJk3Y7Qq" target="_blank" rel="noreferrer">Media</a>
             </div>
@@ -175,7 +181,7 @@
           <div class="work-body">
             <p class="work-meta">2023.09.19 · ART · Unity · VR</p>
             <h3>Protoverse</h3>
-            <p>아라아트센터 XR 아트 전시작. 고마워스튜디오 명의로 진행한 Unity 기반 VR 전시 콘텐츠입니다.</p>
+            <p data-i18n="work.protoverse">아라아트센터 XR 아트 전시작. 고마워스튜디오 명의로 진행한 Unity 기반 VR 전시 콘텐츠입니다.</p>
             <div class="work-links">
               <a href="https://youtu.be/yJTkEfgHQB0?si=HadyN3UXIBqmxdEI" target="_blank" rel="noreferrer">Reference</a>
               <a href="https://youtu.be/RK_0cIh6a4A?si=HCtwIR4qU5AzTYyt" target="_blank" rel="noreferrer">Media</a>
@@ -191,7 +197,7 @@
           <div class="work-body">
             <p class="work-meta">2023.06.01 · UnrealEngine · XR Studio</p>
             <h3>라라부(Lalaboo) XR 스튜디오</h3>
-            <p>네이버 쇼핑 라이브 가상 스튜디오. Unreal Engine 기반 실시간 그래픽 제작 환경을 구성했습니다.</p>
+            <p data-i18n="work.lalaboo">네이버 쇼핑 라이브 가상 스튜디오. Unreal Engine 기반 실시간 그래픽 제작 환경을 구성했습니다.</p>
             <div class="work-links">
               <a href="https://www.youtube.com/watch?v=OqwLiW9EbnQ" target="_blank" rel="noreferrer">Media</a>
             </div>
@@ -206,7 +212,7 @@
           <div class="work-body">
             <p class="work-meta">2023.03.01 · UnrealEngine</p>
             <h3>서동 SEODONG [익산시 공식 버튜버]</h3>
-            <p>익산시 공식 버튜버 프로젝트. Unreal Engine 기반 버추얼 캐릭터 콘텐츠 제작에 참여했습니다.</p>
+            <p data-i18n="work.seodong">익산시 공식 버튜버 프로젝트. Unreal Engine 기반 버추얼 캐릭터 콘텐츠 제작에 참여했습니다.</p>
             <div class="work-links">
               <a href="https://www.youtube.com/watch?v=PWq2cSm0sTE" target="_blank" rel="noreferrer">Media</a>
             </div>
@@ -221,9 +227,9 @@
           <div class="work-body">
             <p class="work-meta">2021.12.11 · AR · ART · Unity</p>
             <h3>The Rite of Passage</h3>
-            <p>작곡가 김인현의 XR 오라토리오 융합예술 공연. 음악, 공연, 증강현실을 결합한 AR 무대 인터랙션을 구현했습니다.</p>
+            <p data-i18n="work.rite">작곡가 김인현의 XR 오라토리오 융합예술 공연. 음악, 공연, 증강현실을 결합한 AR 무대 인터랙션을 구현했습니다.</p>
             <div class="work-links">
-              <span class="reference-pending">Reference unavailable</span>
+              <span class="reference-pending" data-i18n="work.unavailable">레퍼런스 링크 비활성</span>
             </div>
           </div>
         </article>
@@ -236,7 +242,7 @@
           <div class="work-body">
             <p class="work-meta">2021.07.01 · AR · ART · Digital Signage · Unity</p>
             <h3>XRt Street ENTROPY</h3>
-            <p>서울시-문체부 공공미술 프로젝트 「서울, 25부작;」 마포구 선정작. AR 경험과 디지털 사이니지를 결합했습니다.</p>
+            <p data-i18n="work.entropy">서울시-문체부 공공미술 프로젝트 「서울, 25부작;」 마포구 선정작. AR 경험과 디지털 사이니지를 결합했습니다.</p>
             <div class="work-links">
               <a href="https://youtu.be/C55fc6PD10Q?si=0A4F61LZofQOfPWi" target="_blank" rel="noreferrer">Media</a>
             </div>
@@ -251,7 +257,7 @@
           <div class="work-body">
             <p class="work-meta">2020.10.09 · Unity · VR</p>
             <h3>FLY AWAY</h3>
-            <p>KOCCA VR·AR 교육훈련 분야 실감콘텐츠 제작 전문가 양성 과정. Unity 기반 VR 콘텐츠와 교육훈련 시나리오를 구현했습니다.</p>
+            <p data-i18n="work.flyaway">KOCCA VR·AR 교육훈련 분야 실감콘텐츠 제작 전문가 양성 과정. Unity 기반 VR 콘텐츠와 교육훈련 시나리오를 구현했습니다.</p>
             <div class="work-links">
               <a href="https://youtu.be/oOeWCPbLYRE" target="_blank" rel="noreferrer">Media</a>
             </div>
@@ -266,7 +272,7 @@
           <div class="work-body">
             <p class="work-meta">2022 · ART · Unity · VR</p>
             <h3>MetaverseOpera</h3>
-            <p>퓨처데이즈 메타버스 오페라 FUTURE DAYS. ARKO 메타버스예술활동 지원사업으로 진행된 VR 공연예술 콘텐츠입니다.</p>
+            <p data-i18n="work.opera">퓨처데이즈 메타버스 오페라 FUTURE DAYS. ARKO 메타버스예술활동 지원사업으로 진행된 VR 공연예술 콘텐츠입니다.</p>
             <div class="work-links">
               <a href="https://www.arko.or.kr/board/view/4014?bid=463&cid=1806264&sf_icon_category=cw00000020" target="_blank" rel="noreferrer">ARKO</a>
               <a href="https://tickets.interpark.com/goods/22015896" target="_blank" rel="noreferrer">Ticket</a>
@@ -280,24 +286,24 @@
     <section id="capability" class="capability section-pad section-band" data-section="capability">
       <div class="section-heading reveal">
         <p class="eyebrow">Capability</p>
-        <h2>제작 범위</h2>
+        <h2 data-i18n="capability.title">제작 범위</h2>
       </div>
       <div class="capability-grid">
         <article class="capability-card reveal">
-          <h3>XR 콘텐츠 개발</h3>
-          <p>VR, AR, XR 환경의 입력, 카메라, 공간 인식, 인터랙션 로직을 구현합니다.</p>
+          <h3 data-i18n="capability.card1Title">XR 콘텐츠 개발</h3>
+          <p data-i18n="capability.card1">VR, AR, XR 환경의 입력, 카메라, 공간 인식, 인터랙션 로직을 구현합니다.</p>
         </article>
         <article class="capability-card reveal">
-          <h3>전시·팝업 체험존</h3>
-          <p>관객 동선, 현장 장비, 설치 조건을 고려한 체험형 콘텐츠를 제작합니다.</p>
+          <h3 data-i18n="capability.card2Title">전시·팝업 체험존</h3>
+          <p data-i18n="capability.card2">관객 동선, 현장 장비, 설치 조건을 고려한 체험형 콘텐츠를 제작합니다.</p>
         </article>
         <article class="capability-card reveal">
-          <h3>공연형 미디어</h3>
-          <p>실시간 그래픽, AR 무대, 공연 장면 전환, 인터랙티브 연출을 엔진 기반으로 구성합니다.</p>
+          <h3 data-i18n="capability.card3Title">공연형 미디어</h3>
+          <p data-i18n="capability.card3">실시간 그래픽, AR 무대, 공연 장면 전환, 인터랙티브 연출을 엔진 기반으로 구성합니다.</p>
         </article>
         <article class="capability-card reveal">
-          <h3>교육·멘토링</h3>
-          <p>Unity, Unreal Engine, XR 프로젝트 제작 과정을 실습 중심으로 운영합니다.</p>
+          <h3 data-i18n="capability.card4Title">교육·멘토링</h3>
+          <p data-i18n="capability.card4">Unity, Unreal Engine, XR 프로젝트 제작 과정을 실습 중심으로 운영합니다.</p>
         </article>
       </div>
     </section>
@@ -305,8 +311,8 @@
     <section id="training" class="training section-pad" data-section="training">
       <div class="section-heading reveal">
         <p class="eyebrow">Training</p>
-        <h2>공공기관·교육기관 대상 엔진 교육 이력</h2>
-        <p>
+        <h2 data-i18n="training.title">공공기관·교육기관 대상 엔진 교육 이력</h2>
+        <p data-i18n="training.lead">
           Notion에 연결된 강의경력 시트 기준으로 2020년부터 2026년까지 29개 과정, 4,286시간의 강의·멘토링 이력이 등록되어 있습니다.
           2026년 진행 중 과정이 포함된 수치입니다.
         </p>
@@ -315,19 +321,19 @@
         <article class="training-summary reveal">
           <strong>29</strong>
           <span>Courses</span>
-          <p>Unity, Unreal Engine, XR, Hololens2, AR Foundation, Flutter, SQL 과정</p>
+          <p data-i18n="training.courses">Unity, Unreal Engine, XR, Hololens2, AR Foundation, Flutter, SQL 과정</p>
         </article>
         <article class="training-summary reveal">
           <strong>4,286</strong>
           <span>Hours</span>
-          <p>공개 강의경력 시트에 등록된 누적 강의·멘토링 시간</p>
+          <p data-i18n="training.hours">공개 강의경력 시트에 등록된 누적 강의·멘토링 시간</p>
         </article>
         <article class="credential-card reveal">
-          <h3>자격 및 교육 수행</h3>
+          <h3 data-i18n="training.credentialTitle">자격 및 교육 수행</h3>
           <ul>
-            <li>Unity Certified Instructor 1기</li>
-            <li>Unity / Unreal Engine 클라이언트 개발 교육</li>
-            <li>XR 프로젝트 제작 및 최종 프로젝트 멘토링</li>
+            <li data-i18n="training.credential1">Unity Certified Instructor 1기</li>
+            <li data-i18n="training.credential2">Unity / Unreal Engine 클라이언트 개발 교육</li>
+            <li data-i18n="training.credential3">XR 프로젝트 제작 및 최종 프로젝트 멘토링</li>
           </ul>
         </article>
       </div>
@@ -347,15 +353,15 @@
       <div class="contact-panel reveal">
         <div>
           <p class="eyebrow">Contact</p>
-          <h2>프로젝트 문의</h2>
-          <p>
+          <h2 data-i18n="contact.title">프로젝트 문의</h2>
+          <p data-i18n="contact.lead">
             XR 전시, AR 팝업, 공연형 미디어, 가상 스튜디오, 엔진 교육 문의를 받습니다.
             대표자 윤지현이 프로젝트 범위와 일정 확인 후 답변합니다.
           </p>
         </div>
         <address>
-          <span>대표 윤지현</span>
-          <a href="tel:+821068028526">010-6802-8526</a>
+          <span data-i18n="contact.rep">대표 윤지현</span>
+          <a href="tel:050713388526">0507-1338-8526</a>
           <a href="mailto:frosrain@naver.com">frosrain@naver.com</a>
         </address>
       </div>
@@ -367,7 +373,7 @@
       <img src="assets/logo-mark.png" alt="" />
       <span>고마워.Studio</span>
     </div>
-    <p>Unity / Unreal Engine based XR content studio.</p>
+    <p data-i18n="footer.tagline">Unity / Unreal Engine 기반 XR 콘텐츠 스튜디오.</p>
     <p>© <span data-year></span> 고마워.Studio. All rights reserved.</p>
   </footer>
 
