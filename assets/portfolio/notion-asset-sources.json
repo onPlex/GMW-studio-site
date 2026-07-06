@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "it-daeum",
+    "path": "assets\\portfolio\\it-daeum.jpg",
+    "bytes": 79114,
+    "content_type": "image/jpeg",
+    "source": "https://cdn.gwnews.org/news/photo/202502/253322_262600_4255.jpg"
+  },
+  {
+    "slug": "protoverse",
+    "path": "assets\\portfolio\\protoverse.avif",
+    "bytes": 65896,
+    "content_type": "image/avif",
+    "source": "https://static.wixstatic.com/media/1cb50b_f5f7580740754f828969d170d6240e36~mv2.png/v1/fill/w_1103,h_522,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/1cb50b_f5f7580740754f828969d170d6240e36~mv2.png"
+  },
+  {
+    "slug": "seodong-vtuber",
+    "path": "assets\\portfolio\\seodong-vtuber.jpg",
+    "bytes": 196468,
+    "content_type": "image/jpeg",
+    "source": "https://yt3.googleusercontent.com/djR5HA4k_cekr3HcCRTDLUr5HKAnVnyDpzoJOt5RZRJl0LfFpqgpBfALAm3UbY9nkgI_U6L90hE=w2560-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj"
+  },
+  {
+    "slug": "the-rite-of-passage",
+    "path": "assets\\portfolio\\the-rite-of-passage.avif",
+    "bytes": 30632,
+    "content_type": "image/avif",
+    "source": "https://static.wixstatic.com/media/ee7e91_42d14cc88cf74cdd94d5048866914c77~mv2.jpeg/v1/fill/w_624,h_396,al_c,lg_1,q_80,enc_avif,quality_auto/Composer_Inhyun%20Kim_Web%EC%9A%A9%2002.jpeg"
+  },
+  {
+    "slug": "xrt-street-entropy",
+    "path": "assets\\portfolio\\xrt-street-entropy.png",
+    "bytes": 199573,
+    "content_type": "image/png",
+    "source": "https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/f5/d1/84/f5d18412-4c29-0fc6-f14b-4838597dd011/AppIcon-1x_U007emarketing-0-7-0-85-220.png/1200x630wa.png"
+  },
+  {
+    "slug": "metaverse-opera",
+    "path": "assets\\portfolio\\metaverse-opera.avif",
+    "bytes": 14992,
+    "content_type": "image/avif",
+    "source": "https://static.wixstatic.com/media/1cb50b_2af256eec7774012b914d1df9d98bf01~mv2.jpg/v1/fill/w_1103,h_522,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/1cb50b_2af256eec7774012b914d1df9d98bf01~mv2.jpg"
+  },
+  {
+    "slug": "redsun-wonderland",
+    "path": "assets\\portfolio\\redsun-wonderland.jpg",
+    "bytes": 133483,
+    "content_type": "image/jpeg",
+    "source": "https://prod-files-secure.s3.us-west-2.amazonaws.com/17e52724-3b7b-4020-9115-7a5e01e146a1/84e32625-f89e-422b-beca-84dd9d5868f0/78235_91058_5923.jpg",
+    "notion_block_id": "17437e0b-48d8-8115-bb38-dd27a1a8ae01"
+  },
+  {
+    "slug": "venom-popup",
+    "path": "assets\\portfolio\\venom-popup.jpg",
+    "bytes": 266113,
+    "content_type": "image/jpeg",
+    "source": "https://prod-files-secure.s3.us-west-2.amazonaws.com/17e52724-3b7b-4020-9115-7a5e01e146a1/bcce57fc-eaa1-4b73-b640-a305c224c54c/img_20241011153817_6446cf19.jpg",
+    "notion_block_id": "17437e0b-48d8-81d7-81c9-f7c4b22c2d54"
+  },
+  {
+    "slug": "lalaboo-xr-studio",
+    "path": "assets\\portfolio\\lalaboo-xr-studio.webp",
+    "bytes": 29326,
+    "content_type": "image/webp",
+    "source": "https://prod-files-secure.s3.us-west-2.amazonaws.com/17e52724-3b7b-4020-9115-7a5e01e146a1/4e62cfc6-2842-4ad4-88fb-f44ea5c7b8a8/1cb50b_756402eb8d9246719a00035a2c0cb589mv2.webp",
+    "notion_block_id": "17437e0b-48d8-8163-9a20-f67ace3b37e1"
+  }
+]

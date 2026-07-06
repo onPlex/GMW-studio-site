@@ -1,0 +1,14 @@
+.git/
+.agents/
+.codex/
+.vercel/
+node_modules/
+tmp/
+
+README.md
+theme.html
+assets/윤지현_포트폴리오.pdf
+assets/portfolio/ASSET-LIST.md
+assets/portfolio/REFERENCE-AUDIT.md
+assets/portfolio/README.md
+assets/portfolio/notion-asset-sources.json

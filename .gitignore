@@ -1,0 +1,6 @@
+.vercel/
+node_modules/
+tmp/
+
+# Local source/reference files that should not be pushed to the public repo.
+assets/윤지현_포트폴리오.pdf
