@@ -3,93 +3,120 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>고마워.Studio | Design Theme</title>
-  <meta name="description" content="고마워.Studio 웹사이트 디자인 테마와 컴포넌트 가이드" />
-  <link rel="icon" href="assets/logo-mark.png" />
+  <meta name="robots" content="noindex" />
+  <title>고마워.Studio | 웹 브랜드 가이드</title>
+  <link rel="icon" href="assets/brand/favicon.png" />
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .sheet { width: min(1140px, 90%); margin: auto; padding: 30px 0 60px; }
+    .guide-head, .guide-intro, .sample, .mark-row { display: flex; justify-content: space-between; align-items: center; gap: 25px; }
+    .guide-head { border-bottom: 1px solid var(--line); padding-bottom: 24px; }
+    .guide-head > span { color: var(--muted); font-size: 13px; font-weight: 640; letter-spacing: .06em; }
+    .guide-intro { margin: 50px 0 32px; align-items: end; }
+    .guide-intro h1 { font-size: clamp(35px,4.5vw,55px); font-weight: 810; letter-spacing: -.055em; margin: 10px 0 0; }
+    .guide-intro > p { max-width: 28em; color: var(--muted); }
+    .specimens, .guidelines, .swatches { display: grid; gap: 24px; }
+    .specimens { grid-template-columns: 1fr 1fr; }
+    .tile { height: 286px; position: relative; border-radius: 20px; overflow: hidden; display: grid; place-items: center; }
+    .light { border: 1px solid var(--line); background: radial-gradient(#9fb7ae45 .75px, transparent 1px) 0 0 / 18px 18px, #f9fbfa; }
+    .light img { width: 164px; }
+    .dark { background: #092e31; }
+    .about-art { width: 365px; max-width: 100%; }
+    .tile small { position: absolute; left: 22px; bottom: 15px; color: #58706d; font-size: 12px; letter-spacing: .055em; font-weight: 700; }
+    .dark small { color: #b2dcd6; }
+    .guidelines { grid-template-columns: repeat(3,1fr); margin-block: 40px; }
+    .guidelines section { border-top: 1px solid var(--line); padding-top: 18px; }
+    .sample { min-height: 56px; margin-bottom: 18px; }
+    .sample .eyebrow { font-size: 14px; }
+    .sample img { width: 42px; }
+    .sample > strong { display: flex; align-items: center; gap: 13px; font-size: 23px; letter-spacing: -.045em; }
+    .guidelines h2 { font-size: 20px; font-weight: 740; margin-bottom: 9px; }
+    .guidelines p:not(.eyebrow) { font-size: 15px; color: var(--muted); text-wrap: pretty; }
+    .swatches { grid-template-columns: repeat(4,1fr); gap: 10px; }
+    .swatches div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 18px; border-radius: 12px; font-size: 14px; font-weight: 690; }
+    .swatches span { font-weight: 520; font-size: 13px; letter-spacing: .03em; }
+    .mark-row { margin-top: 24px; font-size: 14px; color: var(--muted); }
+    .mark-row a { flex: none; color: var(--teal); font-weight: 720; }
+    @media (max-width: 830px) {
+      .guide-intro, .mark-row { display: grid; gap: 16px; }
+      .guide-intro { margin-top: 36px; }
+      .guidelines { grid-template-columns: 1fr; }
+      .tile { height: 230px; }
+      .light img { width: 128px; }
+      .swatches { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .guide-head > span { font-size: 11px; }
+      .specimens { grid-template-columns: 1fr; gap: 12px; }
+      .swatches div { padding: 14px; }
+    }
+  </style>
 </head>
-<body class="theme-page">
-  <header class="site-header is-scrolled">
-    <a class="brand" href="index.html" aria-label="고마워.Studio 홈으로 이동">
-      <img src="assets/logo-mark.png" alt="고마워.Studio 로고" />
-      <span>고마워.Studio</span>
-    </a>
-    <nav class="site-nav static-nav" aria-label="테마 페이지 메뉴">
-      <a href="index.html#works">Works</a>
-      <a href="index.html#services">Services</a>
-      <a href="index.html#profile">Profile</a>
-      <a href="index.html#contact">Contact</a>
-    </nav>
-  </header>
-
-  <main class="section-pad theme-main">
-    <section class="section-heading theme-hero reveal is-visible">
+<body>
+  <main class="sheet">
+    <header class="guide-head">
+      <a class="brand" href="index.html" aria-label="고마워.Studio 홈"><img src="assets/brand/symbol.png" width="44" height="44" alt="" /><span>고마워<em>.</em>Studio</span></a>
+      <span>WEB IDENTITY &nbsp; 2026</span>
+    </header>
+    <div class="guide-intro">
       <div>
-        <p class="eyebrow">Design System</p>
-        <h1>게임과 예술 콘텐츠 스튜디오를 위한 기본 테마</h1>
+        <p class="eyebrow"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 2v10L3.3 17M12 12l8.7 5M9 5l3-3 3 3M3.9 13l-.8 4.2 4.1 1M20.1 13l.8 4.2-4.1 1"/></svg>Brand guide</p>
+        <h1>고마워.Studio의 심볼</h1>
       </div>
-      <p class="section-note">
-        고마워.Studio의 사이트는 과장된 홍보 이미지보다 프로젝트의 역할과 경험을 또렷하게 보여주는 방향으로 정리합니다.
-        밝은 바탕, 높은 가독성, 절제된 색상 대비를 기준으로 합니다.
-      </p>
-    </section>
-
-    <section class="theme-block reveal is-visible">
-      <h2>Color Palette</h2>
-      <div class="swatch-grid" aria-label="고마워.Studio 컬러 팔레트">
-        <div class="swatch" style="--swatch:#F7F8F5"><span>#F7F8F5</span><strong>Studio Base</strong></div>
-        <div class="swatch" style="--swatch:#FFFDFA"><span>#FFFDFA</span><strong>Surface</strong></div>
-        <div class="swatch" style="--swatch:#EDF4F1"><span>#EDF4F1</span><strong>Soft Field</strong></div>
-        <div class="swatch" style="--swatch:#0F766E"><span>#0F766E</span><strong>XR Green</strong></div>
-        <div class="swatch" style="--swatch:#C24A2E"><span>#C24A2E</span><strong>Signal Warm</strong></div>
-        <div class="swatch" style="--swatch:#171B1F"><span>#171B1F</span><strong>Ink</strong></div>
+      <p>육각형의 여섯 꼭짓점과 큐브 안의 세 축이 스튜디오를 구분하는 요소입니다. 회사 이름 옆에는 도안 전체를 쓰고, 작은 제목에는 세 축을 활용합니다.</p>
+    </div>
+    <div class="specimens">
+      <div class="tile light">
+        <img src="assets/brand/symbol.png" width="512" height="512" alt="육각형과 세 개의 축을 담은 회사 심볼" />
+        <small>01 &nbsp; ORIGINAL</small>
       </div>
-    </section>
-
-    <section class="theme-block two-col reveal is-visible">
-      <article>
-        <h2>Typography</h2>
-        <div class="type-sample">
-          <span>KR HEADLINE</span>
-          <h3>감사받는 경험을 만드는 고마워.Studio</h3>
-          <p>제목은 선명하고 넓게 읽히도록 구성합니다. 설명 문장은 프로젝트의 맥락과 역할을 먼저 전달합니다.</p>
-        </div>
-        <div class="type-sample">
-          <span>EN SUPPORT</span>
-          <h3>Game · XR · Interactive Art</h3>
-          <p>영문 텍스트는 프로젝트 분류와 기술 기반을 짧게 보조합니다.</p>
-        </div>
-      </article>
-      <article>
-        <h2>UI Components</h2>
-        <div class="component-stack">
-          <a class="button primary" href="index.html#works">View Works</a>
-          <a class="button secondary" href="index.html#contact">Contact</a>
-          <a class="text-link" href="index.html">Back to Home</a>
-        </div>
-      </article>
-    </section>
-
-    <section class="theme-block reveal is-visible">
-      <h2>Card Style</h2>
-      <div class="project-grid small-grid">
-        <article class="project-card">
-          <div class="project-visual"></div>
-          <div class="project-body">
-            <p class="project-meta">Unity · XR · Art</p>
-            <h3>Project Title</h3>
-            <p>프로젝트 카드는 기술명보다 작업의 역할, 체험 방식, 결과 이미지를 먼저 보여줍니다.</p>
+      <div class="tile dark">
+        <div class="about-art" aria-hidden="true">
+            <svg class="orbit" viewBox="0 0 600 420" fill="none">
+              <defs>
+                <g id="hex">
+                  <path d="M300 0 482 105v210L300 420 118 315V105Z"/>
+                  <circle cx="300" cy="0" r="6"/><circle cx="482" cy="105" r="6"/><circle cx="482" cy="315" r="6"/>
+                  <circle cx="300" cy="420" r="6"/><circle cx="118" cy="315" r="6"/><circle cx="118" cy="105" r="6"/>
+                </g>
+              </defs>
+              <path d="M300 95V-165M300 325v173M200 152-100-21M200 268-130 458M400 152 700-21M400 268 700 441"/>
+              <use href="#hex" transform="translate(300 210) scale(1.37) translate(-300 -210)" opacity=".5"/>
+              <use href="#hex" transform="translate(300 210) scale(.85) translate(-300 -210)"/>
+              <path d="M145 121H-35l-82 48M455 299h115l95-55" stroke-dasharray="4 6"/>
+            </svg>
+            <img src="assets/brand/symbol-large.webp" width="1024" height="1024" alt="" />
           </div>
-        </article>
-        <article class="service-card sample-card">
-          <span class="service-index">01</span>
-          <h3>Service Title</h3>
-          <p>서비스 카드는 제작 범위, 결과물, 작업 방식을 간결하게 설명합니다.</p>
-        </article>
+        <small>02 &nbsp; ABOUT</small>
       </div>
-    </section>
+    </div>
+    <div class="guidelines">
+      <section>
+        <div class="sample"><a class="brand" href="index.html" aria-label="고마워.Studio 홈"><img src="assets/brand/symbol.png" width="44" height="44" alt="" /><span>고마워<em>.</em>Studio</span></a></div>
+        <h2>회사 이름과 함께</h2>
+        <p>헤더에서 심볼 높이는 PC 43px, 모바일 35px입니다. 밝은 바탕에서는 회색 선을 조금 더 어둡게 하고, 회사 이름과 7~10px 간격을 둡니다.</p>
+      </section>
+      <section>
+        <div class="sample"><p class="eyebrow"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 2v10L3.3 17M12 12l8.7 5M9 5l3-3 3 3M3.9 13l-.8 4.2 4.1 1M20.1 13l.8 4.2-4.1 1"/></svg>Tech &amp; Works</p></div>
+        <h2>작은 제목 옆에서</h2>
+        <p>20~23px 크기에서는 중심의 세 방향만 그립니다. 메뉴 아래 각 섹션의 시작을 알리는 장식으로 쓰고, 회사명 옆에는 전체 심볼을 유지합니다.</p>
+      </section>
+      <section>
+        <div class="sample"><strong><img src="assets/brand/symbol.png" width="42" height="42" alt="" />스튜디오 소개</strong></div>
+        <h2>게임과 스튜디오의 구분</h2>
+        <p>어두운 소개 영역에서는 선을 밝히고 바깥 육각형을 배경까지 연장합니다. 게임 이미지 위는 각 작품의 색과 구도가 온전히 보이도록 비워 둡니다.</p>
+      </section>
+    </div>
+    <div class="swatches" aria-label="홈페이지 색상">
+      <div style="background:#142e30;color:white">기본 글자<span>#142E30</span></div>
+      <div style="background:#007970;color:white">버튼과 강조<span>#007970</span></div>
+      <div style="background:#092e31;color:white">스튜디오 소개<span>#092E31</span></div>
+      <div style="background:#e3f5f1">문의 배경<span>#E3F5F1</span></div>
+    </div>
+    <footer class="mark-row">
+      <p>웹에는 두 원본에서 만든 512px PNG와 1,024px WebP를 사용합니다. 배율은 가로세로 1대 1로 유지합니다.</p>
+      <a href="index.html#about">홈페이지에서 보기 ↗</a>
+    </footer>
   </main>
-
-  <script src="script.js"></script>
 </body>
 </html>

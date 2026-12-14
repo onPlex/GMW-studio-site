@@ -8,14 +8,20 @@
 ## 파일 구성
 
 - `index.html`: 메인 홈페이지(게임 라인업, 게임 상세 모달, 스튜디오 소개, XR 프로젝트, 교육 이력, 문의)
-- `theme.html`: 디자인 테마와 컴포넌트 샘플
-- `styles.css`: 로고 기반 레이아웃, 반응형 스타일, 카드/필터/모바일 메뉴
-- `script.js`: KR/EN 문구, 모바일 메뉴, 게임 상세 모달, 문의 메일 제목 채우기, 포트폴리오 필터와 더 보기, 이미지 로딩, 스크롤 애니메이션
-- `assets/logo-mark.png`: 기본 로고 마크
+- `theme.html`을 직접 열면 심볼 크기, 배경 대비와 적용 예시, 색상표를 확인할 수 있습니다. 이 가이드는 Vercel 배포에서 제외합니다.
+- `styles.css`에서 색상, 글꼴, 반응형 레이아웃을 관리합니다.
+- `script.js`는 한국어·영어 문구, 키 비주얼 전환, 모바일 메뉴, 게임 상세 모달, 문의 제목, 프로젝트 필터와 더 보기를 관리합니다.
+- `assets/brand/`에는 회사에서 제공한 심볼을 웹에 맞게 변환한 PNG, WebP와 파비콘을 둡니다.
 - `assets/logo-mark-2048.png`는 공유 이미지에 사용한 고해상도 로고 원본입니다.
 - `assets/og-image.png`는 링크 공유용 이미지입니다. 운영 도메인이 바뀌면 `index.html`의 `og:image` 절대 주소도 함께 변경합니다.
 - `assets/portfolio/`: 프로젝트 대표 이미지와 Notion 출처 기록
-- `assets/games/`에 위대한 그녀 타이틀 로고와 복도 배경, ABYSSCALA와 PENTRAYAL 키 아트를 둡니다. 캐릭터는 실루엣이나 심볼로만 표시합니다.
+- `assets/games/`에 위대한 그녀 타이틀 로고와 복도 배경, 홈페이지용 계단 일러스트, ABYSSCALA와 PENTRAYAL 키 아트를 둡니다. 캐릭터는 실루엣이나 심볼로만 표시합니다.
+
+## 웹 브랜딩
+
+- 헤더와 푸터에서는 `Symbol.png`를 변환한 `symbol.png`를 회사명과 함께 사용합니다. 소개 영역의 `symbol-large.webp`는 `Symbol_2048.png`를 1,024px로 줄인 파일입니다. 크기가 작은 섹션 제목의 세 방향 장식은 `index.html`의 `#i-axis`가 담당합니다.
+- 첫 화면의 계단 그림은 ‘위대한 그녀’에 나오는 108계단을 모티프로 새로 제작한 홈페이지용 일러스트입니다. 700px 이하에서는 `great-her-hill-small.webp`를 내려받고 큰 화면에서는 `great-her-hill.webp`를 사용합니다. 이미지 전환은 양쪽 화살표와 좌우 스와이프로 가능합니다.
+- `assets/fonts/gomawo-ui.woff2`는 [Pretendard v1.3.9](https://github.com/orioncactus/pretendard/tree/v1.3.9) 가변 글꼴에서 웹사이트에 필요한 글자를 추려 이름을 바꾼 파일입니다. 저작권은 Kil Hyung-jin에게 있으며 [SIL Open Font License 1.1](assets/fonts/LICENSE.txt)을 함께 배포합니다. 이 파일에 포함되지 않은 글자는 운영체제의 한글 글꼴로 표시됩니다.
 
 ## 로컬 확인
 
@@ -35,8 +41,8 @@ python3 -m http.server 5173
 
 - 문구는 `script.js`의 `translations.ko` / `translations.en`에서 `games.*`, `game.*` 키를 수정합니다. `index.html`의 같은 `data-i18n` 요소 기본 문구도 함께 맞춰 둡니다.
 - 게임 제목(위대한 그녀, ABYSSCALA, PENTRAYAL)은 번역하지 않고 그대로 씁니다. 공식 영문 타이틀이 확정되면 그때 반영합니다.
-- 공개 승인된 이미지는 `assets/games/`에 webp로 넣고, `.game-visual` 또는 `.game-card-art` 요소에 `data-image-src="assets/games/파일명"`을 지정합니다. 포트폴리오 카드와 같은 방식으로 `script.js`가 이미지를 불러와 `has-image` 클래스를 붙입니다.
-- `abysscala-key.webp`와 `pentrayal-key.webp`는 각각 1600×700, 150KB 이하입니다. 카드와 상세 모달은 같은 파일을 사용하므로 파일명 변경 시 `styles.css`의 해당 `.game-dialog-art` 배경도 함께 수정합니다.
+- 공개 승인된 이미지는 `assets/games/`에 WebP로 넣고, `index.html`의 게임 카드와 상세 모달에서 `.game-picture`의 `src`, `width`, `height`를 맞춥니다.
+- `abysscala-key.webp`와 `pentrayal-key.webp`는 각각 1600×700, 150KB 이하입니다. 파일 이름을 바꿀 때 첫 화면의 해당 `[data-scene]`도 확인합니다. 이미지와 게임 링크의 식별자는 `data-scene`과 `data-caption`이 일치해야 합니다.
 - 플랫폼 표시는 세 게임 모두 Steam만 씁니다. 아이콘은 `index.html` 상단 SVG 심볼(`#icon-steam`, Valve 로고 원형 그대로 단색)을 재사용하고, 푸터에 Valve 상표 고지를 둡니다. 스토어 페이지가 열리기 전에는 링크를 걸지 않습니다.
 - 공개 승인 전에는 다른 플랫폼, 출시 순서·일정, 스토어 링크, 데모·트레일러 버튼, 개발 이미지, 기획·캐릭터 자료를 화면·정적 자산·소스 주석·메타데이터 어디에도 넣지 않습니다. CSS로 숨기는 방식도 쓰지 않습니다.
 
@@ -49,14 +55,6 @@ python3 -m http.server 5173
 
 - 대표 4건(`is-featured`)만 먼저 보이고 나머지(`is-extra`)는 `더 보기`로 펼칩니다. 필터를 고르면 자동으로 펼쳐집니다.
 - 대표작 뒤의 카드는 최신순으로 두고, 번호(`work-number`)는 화면 순서대로 매깁니다. 대표작을 바꾸면 클래스와 번호, `works.more`의 개수를 함께 고칩니다.
-
-### 게임별 카드 스타일
-
-카드마다 게임별 분위기를 CSS로 표현합니다(`styles.css`의 `Game themes` 블록). 승인된 이미지는 같은 테마 위에 얹고, 이미지가 없는 카드는 CSS만으로 표시됩니다.
-
-- `.theme-greather` (위대한 그녀): 굵은 갈색 외곽선, 평평한 색과 한 단계 그늘, 크림·하늘색·나무색 팔레트, 옅은 그레인.
-- `.theme-abysscala`: 종이 톤 바탕, 할프톤 점, 신문식 겹줄, 명조 제목.
-- `.theme-pentrayal`: 어두운 바탕, 녹청·호박색 빛, 자줏빛 안개, 옅은 별 원.
 
 ## Notion 기준 프로젝트 반영
 
@@ -100,15 +98,9 @@ Notion의 강의경력 Google Sheet 기준으로 다음 요약을 사이트에 �
 
 ## 공개 운영 절차
 
-권장 방식은 GitHub 저장소와 Vercel을 연결하는 방식입니다.
+GitHub의 `onPlex/GMW-studio-site`와 Vercel의 `gmw-studio-site`가 연결되어 있습니다. 별도 빌드 없이 루트의 정적 파일을 서비스합니다.
 
-1. 로컬에서 최종 확인
-2. GitHub repository 생성
-3. `git init`, `git add .`, `git commit`
-4. GitHub remote 연결 후 `main` 브랜치 push
-5. Vercel에서 GitHub repository import
-6. Framework Preset은 `Other`, Build Command와 Install Command는 비움
-7. Output Directory는 `./`
-8. Vercel 임시 주소에서 PC/모바일 확인
-9. 도메인 구매 후 Vercel Project Settings > Domains에서 연결
-10. DNS, SSL, `www`/non-`www` 리다이렉트 확인
+1. 로컬에서 모바일과 PC의 한국어·영어 페이지를 확인합니다.
+2. 변경된 파일과 공개용 이미지만 커밋하고 작업 브랜치를 푸시합니다.
+3. Vercel 미리보기에서 첫 화면, 상세 보기, 문의 제목과 XR 필터를 확인합니다.
+4. `main`에 병합한 뒤 [운영 홈페이지](https://gmw-studio-site.vercel.app/)에서 연결된 이미지와 링크가 정상인지 확인합니다.
