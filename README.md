@@ -12,9 +12,10 @@
 - `styles.css`: 로고 기반 레이아웃, 반응형 스타일, 카드/필터/모바일 메뉴
 - `script.js`: KR/EN 문구, 모바일 메뉴, 게임 상세 모달, 문의 메일 제목 채우기, 포트폴리오 필터와 더 보기, 이미지 로딩, 스크롤 애니메이션
 - `assets/logo-mark.png`: 기본 로고 마크
-- `assets/logo-mark-2048.png`: 고해상도 로고 마크, 히어로 그래픽과 임시 OG 이미지
+- `assets/logo-mark-2048.png`는 공유 이미지에 사용한 고해상도 로고 원본입니다.
+- `assets/og-image.png`는 링크 공유용 이미지입니다. 운영 도메인이 바뀌면 `index.html`의 `og:image` 절대 주소도 함께 변경합니다.
 - `assets/portfolio/`: 프로젝트 대표 이미지와 Notion 출처 기록
-- `assets/games/`: 공개 승인된 게임 이미지(위대한 그녀 타이틀 로고·배경, ABYSSCALA 장면 이미지). 캐릭터는 실루엣이나 심볼로만 표시하고 구체적인 캐릭터 디자인은 넣지 않습니다.
+- `assets/games/`에 위대한 그녀 타이틀 로고와 복도 배경, ABYSSCALA와 PENTRAYAL 키 아트를 둡니다. 캐릭터는 실루엣이나 심볼로만 표시합니다.
 
 ## 로컬 확인
 
@@ -35,6 +36,7 @@ python3 -m http.server 5173
 - 문구는 `script.js`의 `translations.ko` / `translations.en`에서 `games.*`, `game.*` 키를 수정합니다. `index.html`의 같은 `data-i18n` 요소 기본 문구도 함께 맞춰 둡니다.
 - 게임 제목(위대한 그녀, ABYSSCALA, PENTRAYAL)은 번역하지 않고 그대로 씁니다. 공식 영문 타이틀이 확정되면 그때 반영합니다.
 - 공개 승인된 이미지는 `assets/games/`에 webp로 넣고, `.game-visual` 또는 `.game-card-art` 요소에 `data-image-src="assets/games/파일명"`을 지정합니다. 포트폴리오 카드와 같은 방식으로 `script.js`가 이미지를 불러와 `has-image` 클래스를 붙입니다.
+- `abysscala-key.webp`와 `pentrayal-key.webp`는 각각 1600×700, 150KB 이하입니다. 카드와 상세 모달은 같은 파일을 사용하므로 파일명 변경 시 `styles.css`의 해당 `.game-dialog-art` 배경도 함께 수정합니다.
 - 플랫폼 표시는 세 게임 모두 Steam만 씁니다. 아이콘은 `index.html` 상단 SVG 심볼(`#icon-steam`, Valve 로고 원형 그대로 단색)을 재사용하고, 푸터에 Valve 상표 고지를 둡니다. 스토어 페이지가 열리기 전에는 링크를 걸지 않습니다.
 - 공개 승인 전에는 다른 플랫폼, 출시 순서·일정, 스토어 링크, 데모·트레일러 버튼, 개발 이미지, 기획·캐릭터 자료를 화면·정적 자산·소스 주석·메타데이터 어디에도 넣지 않습니다. CSS로 숨기는 방식도 쓰지 않습니다.
 
@@ -87,7 +89,7 @@ Notion의 강의경력 Google Sheet 기준으로 다음 요약을 사이트에 �
 ## 공개 전 추가 확인
 
 - 2026-12-14 개편에서 넣은 서브 장르, ABYSSCALA 키워드 3개, 개발 단계 표기(세 게임 모두 `개발 중`)는 기획서의 예시를 따랐습니다. 실제 내용과 다르면 `script.js`에서 고칩니다.
-- 게임 섹션 문구·영문 번역·메타 설명은 2026-12-14 추천안으로 확정했습니다. 게임별 소개 문구·태그와 `assets/games/` 이미지 3종도 2026-12-14 공개 승인됐습니다. 회사 정보의 `Base: Seoul, Korea`는 최신으로 확인됐습니다.
+- 게임 섹션 문구·영문 번역·메타 설명은 2026-12-14 추천안으로 확정했습니다. 게임별 소개 문구·태그와 위대한 그녀 로고·복도 배경, ABYSSCALA 기존 스틸은 2026-12-14 공개 승인됐습니다. 회사 정보의 `Base: Seoul, Korea`는 최신으로 확인됐습니다.
 
 - `It 닿음`은 Notion 프로젝트 표에 외부 URL이 없어 현재 `Reference pending`으로 표시했습니다.
 - `The Rite of Passage`, `XRt Street ENTROPY`의 Future Days 링크는 현재 404로 응답해 공개 홈페이지에서는 활성 링크로 노출하지 않았습니다.
@@ -95,8 +97,6 @@ Notion의 강의경력 Google Sheet 기준으로 다음 요약을 사이트에 �
 - Notion의 `수상 및 자격증` 영역은 공개 페이지에서 텍스트가 아닌 이미지/비노출 블록으로만 확인되어, 수상 세부명과 주최기관은 별도 확인 후 반영해야 합니다.
 - 현재 사이트에는 확인 가능한 자격 항목인 `Unity Certified Instructor 1기`만 반영했습니다.
 - 외부에서 가져온 프로젝트 이미지의 재사용 권리를 확인해야 합니다.
-- `assets/og-image.webp` 1200x630 소셜 공유 이미지를 별도로 제작하는 것이 좋습니다.
-- `assets/portfolio/fly-away.webp` 대표 이미지를 확보하면 FLY AWAY 카드의 임시 그래픽을 교체할 수 있습니다.
 
 ## 공개 운영 절차
 

@@ -9,7 +9,12 @@
   <meta property="og:title" content="고마워.Studio" />
   <meta property="og:description" content="Unreal Engine 5와 Unity로 자체 타이틀을 개발하는 게임 스튜디오" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/logo-mark-2048.png" />
+  <meta property="og:image" content="https://gmw-studio-site.vercel.app/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="게임을 만드는 고마워.Studio" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="assets/logo-mark.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -102,7 +107,7 @@
 
       <div class="game-grid">
         <article id="game-abysscala" class="game-card theme-abysscala reveal" aria-labelledby="game-abysscala-title">
-          <div class="game-card-art" data-image-src="assets/games/abysscala-still.webp" aria-hidden="true"></div>
+          <div class="game-card-art" data-image-src="assets/games/abysscala-key.webp" aria-hidden="true"></div>
           <div class="game-badges">
             <span class="game-status" data-i18n="games.statusDev">개발 중</span>
             <span class="platform-badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-steam"></use></svg><span data-i18n="games.platformSteam">Steam 출시 예정</span></span>
@@ -121,7 +126,7 @@
           </div>
         </article>
         <article id="game-pentrayal" class="game-card theme-pentrayal reveal" aria-labelledby="game-pentrayal-title">
-          <div class="game-card-art pent-art" aria-hidden="true"></div>
+          <div class="game-card-art pent-art" data-image-src="assets/games/pentrayal-key.webp" aria-hidden="true"></div>
           <div class="game-badges">
             <span class="game-status" data-i18n="games.statusDev">개발 중</span>
             <span class="platform-badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-steam"></use></svg><span data-i18n="games.platformSteam">Steam 출시 예정</span></span>
@@ -343,7 +348,7 @@
         </article>
 
         <article class="work-card reveal is-extra type-card" data-category="unity vr">
-          <div class="work-thumb thumb-flyaway">
+          <div class="work-thumb thumb-flyaway" data-image-src="assets/portfolio/fly-away.webp">
             <span class="work-number">10</span>
             <span class="thumb-label">Training VR</span>
           </div>
