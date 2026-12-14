@@ -3,7 +3,10 @@
 ## Site assets in use
 
 - `assets/logo-mark.png` - header and footer logo mark
-- `assets/logo-mark-2048.png` - high-resolution logo mark, currently used as hero graphic and temporary OG image
+- `assets/logo-mark-2048.png` - high-resolution logo source for the sharing image
+- `assets/og-image.png` - 1200×630 social sharing image
+- `assets/games/abysscala-key.webp` and `assets/games/pentrayal-key.webp` - 1600×700 game card and dialog illustrations
+- `assets/portfolio/fly-away.webp` - 1200×800 frame from [Flyaway_SpaceTrio](https://youtu.be/oOeWCPbLYRE)
 
 ## Portfolio images copied from the public Notion profile
 
@@ -23,8 +26,6 @@
 
 ## Still needed before public launch
 
-- `assets/portfolio/fly-away.webp` - FLY AWAY representative image
-- `assets/og-image.webp` - 1200x630 social sharing image
 - `assets/hero.webp` - optional owned hero still or project collage image
 - `assets/gomawo-logo.svg` or `assets/gomawo-logo.png` - optional horizontal wordmark logo
 

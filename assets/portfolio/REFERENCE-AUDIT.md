@@ -20,6 +20,6 @@ This audit follows the public Notion project table order.
 ## Notes
 
 - The previous site used a YouTube link for `It 닿음`, but that link was not exposed in the public Notion project table. It was removed from the public homepage to keep the site aligned with Notion.
-- `FLY AWAY` still needs a representative image file. The homepage currently uses a CSS-based placeholder graphic for that project.
+- `FLY AWAY` uses a crop of the [second video frame preview](https://i.ytimg.com/vi/oOeWCPbLYRE/maxres2.jpg) from [Flyaway_SpaceTrio](https://youtu.be/oOeWCPbLYRE). The crop excludes the Unity editor and distance labels.
 - Awards and certificates are not fully auditable from the public Notion page because the relevant section is not exposed as readable text. `Unity Certified Instructor 1기` is the only credential currently reflected on the homepage.
 - Link verification was run after updating the site. The broken or unstable URLs above were not exposed as active public homepage links.

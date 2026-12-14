@@ -705,7 +705,11 @@ dd { margin: 0; color: #3f4c49; font-size: .92rem; }
 .thumb-lalaboo { --thumb-a: #dce5e2; --thumb-b: #2f5f98; --thumb-c: #161a22; }
 .thumb-seodong { --thumb-a: #161a22; --thumb-b: #5e6d75; --thumb-c: #edf4f1; }
 .thumb-flyaway { --thumb-a: #edf4f1; --thumb-b: #2f5f98; --thumb-c: #131a1c; }
-.type-card .work-thumb::before {
+.thumb-flyaway.has-image {
+  background-image: linear-gradient(155deg, rgba(19,26,28,.6), transparent 40%),
+    linear-gradient(0deg, rgba(19,26,28,.75), transparent 38%), var(--thumb-photo);
+}
+.type-card .work-thumb:not(.has-image)::before {
   content: "FLY AWAY";
   position: absolute;
   left: 16px;
@@ -724,7 +728,7 @@ dd { margin: 0; color: #3f4c49; font-size: .92rem; }
   font-size: .78rem;
   font-weight: 850;
 }
-.work-body p {
+.work-body p:not(.work-meta) {
   min-height: 104px;
   margin-bottom: 18px;
   font-size: .92rem;
@@ -1013,21 +1017,11 @@ dd { margin: 0; color: #3f4c49; font-size: .92rem; }
   aspect-ratio: 16 / 7;
   background: #c3cacc;
 }
-.game-card-art.has-image { background: var(--thumb-photo) center 38% / cover; }
+.game-card-art.has-image { background: var(--thumb-photo) center / cover; }
 .theme-abysscala:has(.game-card-art)::after { top: auto; display: none; }
 .theme-abysscala:has(.game-card-art)::before { background: #eae3d2; }
 .theme-abysscala .game-card-art {
-  position: relative;
   border-bottom: 3px double #1b1b1a;
-  filter: sepia(.35) saturate(.8) contrast(1.05);
-}
-.theme-abysscala .game-card-art::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle, rgba(27,27,26,.35) 1px, transparent 1.5px) 0 0 / 5px 5px;
-  -webkit-mask-image: linear-gradient(110deg, transparent 55%, #000 100%);
-  mask-image: linear-gradient(110deg, transparent 55%, #000 100%);
 }
 .theme-pentrayal .game-tags li {
   border: 1px solid rgba(80,210,190,.55);
@@ -1151,22 +1145,22 @@ dd { margin: 0; color: #3f4c49; font-size: .92rem; }
 .game-dialog.theme-abysscala::before,
 .game-dialog.theme-abysscala::after,
 .game-dialog.theme-pentrayal::before { display: none; }
+.game-dialog:is(.theme-abysscala, .theme-pentrayal) .game-dialog-art {
+  aspect-ratio: 16 / 7;
+  min-height: 0;
+}
 .game-dialog.theme-abysscala .game-dialog-art {
   border-bottom: 3px double #1b1b1a;
-  background-image: url("assets/games/abysscala-still.webp");
-  background-position: center 38%;
-  filter: sepia(.35) saturate(.8) contrast(1.05);
+  background-image: url("assets/games/abysscala-key.webp");
 }
 .game-dialog.theme-pentrayal { background: #101519; box-shadow: none; }
 .game-dialog.theme-pentrayal .game-dialog-art {
   border-bottom: 1px solid rgba(80,210,190,.35);
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%2350d2be' stroke-opacity='.7' stroke-width='.8'%3E%3Ccircle cx='50' cy='52' r='44'/%3E%3Ccircle cx='50' cy='52' r='40'/%3E%3Cpolygon points='50,12 73.5,84.4 11.9,39.6 88.1,39.6 26.5,84.4'/%3E%3C/g%3E%3C/svg%3E") center / auto 88% no-repeat,
-    radial-gradient(circle at 50% 50%, rgba(80,210,190,.34), transparent 46%),
-    radial-gradient(circle at 8% 100%, rgba(232,163,90,.5), transparent 36%),
-    #0c1114;
+  background-color: #101519;
+  background-image: url("assets/games/pentrayal-key.webp");
 }
 .game-dialog-body { position: relative; padding: 26px 28px 30px; }
+.game-dialog .game-badges { padding-inline-end: 54px; }
 .game-dialog-body h3 { margin: 14px 0 10px; font-size: 2rem; line-height: 1.1; }
 .game-dialog-close {
   position: absolute;
@@ -1192,8 +1186,8 @@ dd { margin: 0; color: #3f4c49; font-size: .92rem; }
 }
 .game-spec div { padding: 12px 0; border-bottom: 1px solid rgba(128,128,128,.4); }
 .game-spec dt { color: inherit; font-size: .76rem; font-weight: 850; opacity: .7; }
-.game-spec dd { margin: 2px 0 0; font-weight: 850; }
-.game-dialog-note { margin: 18px 0 0; color: inherit; opacity: .7; font-size: .88rem; }
+.game-spec dd { margin: 2px 0 0; color: inherit; font-weight: 850; }
+.game-dialog .game-dialog-note { margin: 18px 0 0; color: inherit; opacity: .78; font-size: .88rem; }
 .game-dialog.theme-pentrayal h3 { color: #f2fbf9; letter-spacing: .14em; }
 
 /* About */
@@ -1363,6 +1357,14 @@ dd { margin: 0; color: #3f4c49; font-size: .92rem; }
   .hero-feature-logo { width: min(100%, 300px); }
   .game-card-art { margin: -26px -26px 18px; }
   .game-spec { grid-template-columns: 1fr; }
+  .game-spec div {
+    display: grid;
+    grid-template-columns: 4.25rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 10px;
+    padding: 9px 0;
+  }
+  .game-spec dd { margin: 0; }
   .game-dialog-body { padding: 22px 20px 26px; }
   .game-dialog-art { min-height: 160px; }
   .training-block { margin-top: 48px; padding-top: 40px; }
@@ -1394,7 +1396,7 @@ dd { margin: 0; color: #3f4c49; font-size: .92rem; }
   .capability-card h3 { margin-top: 0; margin-bottom: 18px; }
   .work-thumb { min-height: 206px; }
   .work-card.is-tall .work-thumb { min-height: 206px; }
-  .work-body p { min-height: auto; }
+  .work-body p:not(.work-meta) { min-height: auto; }
   .contact-panel,
   .theme-block { padding: 24px; }
   .contact-panel address { font-size: 1.14rem; }
