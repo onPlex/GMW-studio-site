@@ -211,7 +211,7 @@ p { color: var(--muted); }
 .button.primary { color: #fffdfa; background: var(--ink); border-color: var(--ink); }
 .button.secondary { color: var(--ink); background: var(--surface); }
 
-/* Game themes: CSS only, no image files. See README "게임별 카드 스타일". */
+/* Game themes. See README "게임별 카드 스타일". */
 :root {
   --gh-ink: #3b2618;
   --gh-cream: #f6e6c8;
@@ -382,7 +382,7 @@ p { color: var(--muted); }
   border-right: 3px solid var(--gh-ink);
   border-radius: 0;
 }
-/* 승인된 키아트를 data-image-src로 연결하면 script.js가 has-image를 붙입니다. */
+/* data-image-src로 연결한 이미지는 script.js가 has-image를 붙여 표시합니다. */
 .game-visual.has-image {
   background: var(--thumb-photo) center / cover;
 }
@@ -921,6 +921,105 @@ dd { margin: 0; color: #3f4c49; font-size: .92rem; }
 .project-body { padding: 22px; }
 .project-meta { margin-bottom: 8px; font-size: .76rem; color: var(--accent); font-weight: 850; }
 
+/* Approved key art (assets/games). */
+.hero-feature.with-art {
+  background:
+    linear-gradient(180deg, rgba(59,38,24,0) 40%, rgba(59,38,24,.38) 100%),
+    url("assets/games/great-her-corridor.webp") center / cover,
+    var(--gh-cream);
+}
+.hero-feature.with-art .gh-window,
+.hero-feature.with-art .gh-sun { display: none; }
+.hero-feature-title:has(.hero-feature-logo) {
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+  line-height: 0;
+}
+.hero-feature-logo,
+.game-visual-logo {
+  display: block;
+  width: min(100%, 460px);
+  height: auto;
+  filter: drop-shadow(5px 6px 0 rgba(59,38,24,.55));
+}
+.game-visual-logo {
+  position: relative;
+  z-index: 1;
+  width: min(86%, 420px);
+}
+.game-lede {
+  color: var(--gh-ink) !important;
+  font-size: 1.12rem;
+  font-weight: 800;
+}
+.game-intro {
+  margin-bottom: 0;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.game-feature-body .game-intro { color: #5b4636; }
+.game-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.game-tags li {
+  padding: 4px 11px;
+  border: 2px solid var(--gh-ink);
+  border-radius: 999px;
+  background: var(--gh-cream);
+  color: var(--gh-ink);
+  font-size: .8rem;
+  font-weight: 850;
+}
+.game-card .game-card-kicker {
+  margin: 0 0 10px;
+  font-size: .82rem;
+  font-weight: 850;
+  letter-spacing: .02em;
+}
+.game-card .game-intro { font-size: .95rem; }
+.game-card-art {
+  margin: -26px -26px 22px;
+  aspect-ratio: 16 / 7;
+  background: #c3cacc;
+}
+.game-card-art.has-image { background: var(--thumb-photo) center 38% / cover; }
+.theme-abysscala:has(.game-card-art)::after { top: auto; display: none; }
+.theme-abysscala:has(.game-card-art)::before {
+  background: linear-gradient(180deg, transparent 0 34%, #eae3d2 52%);
+}
+.theme-abysscala .game-card-art {
+  position: relative;
+  border-bottom: 3px double #1b1b1a;
+  filter: sepia(.35) saturate(.8) contrast(1.05);
+}
+.theme-abysscala .game-card-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(27,27,26,.35) 1px, transparent 1.5px) 0 0 / 5px 5px;
+  -webkit-mask-image: linear-gradient(110deg, transparent 55%, #000 100%);
+  mask-image: linear-gradient(110deg, transparent 55%, #000 100%);
+}
+.theme-pentrayal .game-tags li {
+  border: 1px solid rgba(80,210,190,.55);
+  background: rgba(16,21,25,.6);
+  color: #cdeee8;
+}
+.theme-pentrayal .game-card-kicker { color: #e8a35a !important; }
+.theme-abysscala .game-card-kicker { color: #1b1b1a !important; }
+.game-grid { align-items: stretch; }
+.game-card h3 { margin-top: 0; }
+.theme-pentrayal { justify-content: flex-end; }
+.theme-pentrayal .game-status { margin-bottom: auto; }
+.theme-pentrayal .game-intro,
+.theme-pentrayal .game-tags { max-width: 72%; }
+.hero-feature.with-art .hero-feature-mark { display: none; }
+
 @media (max-width: 1080px) {
   h1 { font-size: 3.75rem; }
   h2 { font-size: 2.55rem; }
@@ -1007,6 +1106,11 @@ dd { margin: 0; color: #3f4c49; font-size: .92rem; }
     box-shadow: 6px 6px 0 var(--gh-ink);
   }
   .hero-feature-title { font-size: 3rem; -webkit-text-stroke-width: 2px; text-shadow: 3px 3px 0 var(--gh-ink); }
+  .hero-feature-logo { width: min(100%, 300px); }
+  .game-card-art { margin: -26px -26px 18px; }
+  .theme-pentrayal .game-intro,
+  .theme-pentrayal .game-tags { max-width: none; }
+  .theme-pentrayal { background-position: right -80px top -70px, 0 0, 0 0, 0 0, 0 0; }
   .game-feature { box-shadow: 6px 6px 0 var(--gh-ink); }
   .game-card { min-height: 180px; }
   .hero-feature-desc { font-size: 1rem; }
