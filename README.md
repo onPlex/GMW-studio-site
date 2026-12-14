@@ -1,17 +1,20 @@
 # 고마워.Studio 웹사이트
 
-고마워.Studio의 Unity / Unreal Engine 기반 XR, AR, 실시간 3D 콘텐츠 제작 역량을 소개하는 정적 원페이지 웹사이트입니다.
-개인 프로필 중심 구성을 제거하고 회사 소개, 프로젝트 레퍼런스, 제작 범위, 교육 이력, 연락처 중심으로 정리했습니다.
+고마워.Studio를 자체 게임을 개발하는 인디 스튜디오로 소개하고, 기존 Unity / Unreal Engine 기반 XR·AR·실시간 3D 제작 실적과 교육 이력을 함께 보여주는 정적 원페이지 웹사이트입니다.
+
+페이지 순서: 첫 화면 → 자체 개발 게임(`#games`) → XR·인터랙티브 작업(`#works`) → 제작 범위(`#capability`)·교육(`#training`) → 회사(`#company`) → 문의(`#contact`).
+기존 앵커(`#top`, `#company`, `#works`, `#capability`, `#training`, `#contact`)는 그대로 유지합니다.
 
 ## 파일 구성
 
-- `index.html`: 메인 홈페이지, 회사 소개, 프로젝트, 제작 범위, 교육 이력, 연락처
+- `index.html`: 메인 홈페이지, 자체 개발 게임, XR 프로젝트, 제작 범위, 교육 이력, 회사 소개, 연락처
 - `theme.html`: 디자인 테마와 컴포넌트 샘플
 - `styles.css`: 로고 기반 레이아웃, 반응형 스타일, 카드/필터/모바일 메뉴
 - `script.js`: 모바일 메뉴, 포트폴리오 필터, 이미지 로딩, 스크롤 애니메이션
 - `assets/logo-mark.png`: 기본 로고 마크
 - `assets/logo-mark-2048.png`: 고해상도 로고 마크, 히어로 그래픽과 임시 OG 이미지
 - `assets/portfolio/`: 프로젝트 대표 이미지와 Notion 출처 기록
+- `assets/games/`: 공개 승인된 게임 이미지(위대한 그녀 타이틀 로고·배경, ABYSSCALA 장면 이미지). 캐릭터는 실루엣이나 심볼로만 표시하고 구체적인 캐릭터 디자인은 넣지 않습니다.
 
 ## 로컬 확인
 
@@ -26,6 +29,22 @@ Mac에서 `python` 명령이 없으면 다음을 사용합니다.
 ```bash
 python3 -m http.server 5173
 ```
+
+## 게임 카드 관리
+
+- 문구는 `script.js`의 `translations.ko` / `translations.en`에서 `games.*`, `game.*` 키를 수정합니다. `index.html`의 같은 `data-i18n` 요소 기본 문구도 함께 맞춰 둡니다.
+- 게임 제목(위대한 그녀, ABYSSCALA, PENTRAYAL)은 번역하지 않고 그대로 씁니다. 공식 영문 타이틀이 확정되면 그때 반영합니다.
+- 공개 승인된 이미지는 `assets/games/`에 webp로 넣고, `.game-visual` 또는 `.game-card-art` 요소에 `data-image-src="assets/games/파일명"`을 지정합니다. 포트폴리오 카드와 같은 방식으로 `script.js`가 이미지를 불러와 `has-image` 클래스를 붙입니다.
+- 플랫폼 표시는 세 게임 모두 Steam만 씁니다. 아이콘은 `index.html` 상단 SVG 심볼(`#icon-steam`, Valve 로고 원형 그대로 단색)을 재사용하고, 푸터에 Valve 상표 고지를 둡니다. 스토어 페이지가 열리기 전에는 링크를 걸지 않습니다.
+- 공개 승인 전에는 다른 플랫폼, 출시 순서·일정, 스토어 링크, 데모·트레일러 버튼, 개발 이미지, 기획·캐릭터 자료를 화면·정적 자산·소스 주석·메타데이터 어디에도 넣지 않습니다. CSS로 숨기는 방식도 쓰지 않습니다.
+
+### 게임별 카드 스타일
+
+카드마다 게임별 분위기를 CSS로 표현합니다(`styles.css`의 `Game themes` 블록). 승인된 이미지는 같은 테마 위에 얹고, 이미지가 없는 카드는 CSS만으로 표시됩니다.
+
+- `.theme-greather` (위대한 그녀): 굵은 갈색 외곽선, 평평한 색과 한 단계 그늘, 크림·하늘색·나무색 팔레트, 옅은 그레인.
+- `.theme-abysscala`: 종이 톤 바탕, 할프톤 점, 신문식 겹줄, 명조 제목.
+- `.theme-pentrayal`: 어두운 바탕, 녹청·호박색 빛, 자줏빛 안개, 옅은 별 원.
 
 ## Notion 기준 프로젝트 반영
 
@@ -56,6 +75,8 @@ Notion의 강의경력 Google Sheet 기준으로 다음 요약을 사이트에 �
 2026년 진행 중 과정이 포함된 수치입니다.
 
 ## 공개 전 추가 확인
+
+- 게임 섹션 문구·영문 번역·메타 설명은 2026-12-14 추천안으로 확정했습니다. 게임별 소개 문구·태그와 `assets/games/` 이미지 3종도 2026-12-14 공개 승인됐습니다. 회사 정보의 `Base: Seoul, Korea`는 최신으로 확인됐습니다.
 
 - `It 닿음`은 Notion 프로젝트 표에 외부 URL이 없어 현재 `Reference pending`으로 표시했습니다.
 - `The Rite of Passage`, `XRt Street ENTROPY`의 Future Days 링크는 현재 404로 응답해 공개 홈페이지에서는 활성 링크로 노출하지 않았습니다.
