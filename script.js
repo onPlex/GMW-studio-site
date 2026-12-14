@@ -17,31 +17,22 @@ const ogDescription = document.querySelector('meta[property="og:description"]');
 const translations = {
   ko: {
     'meta.title': '고마워.Studio | 게임을 만드는 인디 스튜디오',
-    'meta.description': '고마워.Studio는 Unity와 Unreal Engine으로 자체 게임을 개발하고, XR·인터랙티브 콘텐츠 제작과 엔진 교육을 이어가는 인디 스튜디오입니다.',
+    'meta.description': '고마워.Studio는 Unreal Engine 5와 Unity로 자체 타이틀을 개발하는 게임 스튜디오입니다. 위대한 그녀, ABYSSCALA, PENTRAYAL을 개발하고 있습니다.',
     'language.label': '언어 선택',
     'nav.open': '메뉴 열기',
-    'nav.games': '게임',
-    'nav.works': 'XR·포트폴리오',
-    'nav.capability': '제작·교육',
-    'nav.company': '회사',
-    'nav.contact': '문의',
     'hero.eyebrow': '인디 게임 스튜디오',
     'hero.title1': '게임을 만드는',
     'hero.title2': '고마워.Studio',
-    'hero.lead': 'Unity와 Unreal Engine으로 자체 게임을 개발하고, XR·인터랙티브 콘텐츠와 엔진 교육도 이어갑니다.',
-    'hero.ctaGames': '게임 보기',
-    'hero.ctaWorks': 'XR 작업 보기',
+    'hero.lead': 'Unreal Engine 5와 Unity로 자체 타이틀을 개발합니다. XR·교육 현장에서 검증한 실시간 3D 기술이 그 기반입니다.',
+    'hero.ctaGames': '게임 라인업 보기',
     'hero.featureMore': '게임 소개 보기',
     // 게임 카드 문구: 공개 승인된 문구만 넣습니다. 플랫폼·일정·스토어 링크는 승인 전 추가하지 않습니다.
-    'games.title': '자체 개발 게임',
-    'games.lead': '고마워.Studio가 직접 기획하고 개발하는 게임입니다.',
-    'games.featuredLabel': '대표 게임',
+    'games.title': '게임 라인업',
+    'games.lead': '고마워.Studio가 직접 기획하고 개발하는 세 개의 타이틀입니다. 모두 PC(Steam) 출시를 준비하고 있습니다.',
+    'games.featuredLabel': '대표작',
     'games.statusDev': '개발 중',
     'games.platformSteam': 'Steam 출시 예정',
     'footer.steam': 'Steam 및 Steam 로고는 미국 및 기타 국가에서 Valve Corporation의 상표 또는 등록 상표입니다.',
-    'game.greatHer.summary': '선택에 따라 인물 관계와 이야기의 흐름이 달라지는 스토리 게임.',
-    'game.abysscala.summary': 'Unreal Engine 5 기반 스토리 게임',
-    'game.pentrayal.summary': 'Unity 기반 멀티플레이 게임',
     'game.greatHer.intro': '108계단 위 동네의 열아홉 살 신애가 먹는 재능 하나로 친구들과 대회에 나서며 가족과 동네의 내일을 바꿔 가는 이야기.',
     'game.greatHer.tag1': '선택형 스토리',
     'game.greatHer.tag2': '인물 관계',
@@ -51,14 +42,8 @@ const translations = {
     'game.pentrayal.tag1': '5인 협동',
     'game.pentrayal.tag2': '7일 생존',
     'game.pentrayal.tag3': '숨은 배신자',
-    'company.title': '기획을 실행 가능한 구조로 전환합니다.',
-    'company.lead': '고마워.Studio는 실시간 3D 엔진 개발을 중심으로 전시, 공연, 상업 공간, 교육 현장에 필요한 인터랙티브 콘텐츠를 설계하고 구현합니다.',
-    'company.card1': 'Unity와 Unreal Engine 기반 화면 구성, 입력 처리, 인터랙션, 렌더링, 디바이스 연동을 구현합니다.',
-    'company.card2': '전시와 팝업 현장에서 작동하는 VR, AR, XR 체험 구조와 운영 조건을 함께 설계합니다.',
-    'company.card3': '가상 스튜디오, 버추얼 캐릭터, 공연형 미디어 등 실시간 그래픽 기반 콘텐츠를 제작합니다.',
-    'company.card4': 'Unity, Unreal Engine, XR 개발 교육과 프로젝트 멘토링을 공공기관과 교육기관 대상으로 수행합니다.',
-    'works.title': 'XR·인터랙티브 작업',
-    'works.lead': 'XR 전시, AR 체험, 공연형 미디어, 가상 스튜디오 등 고마워.Studio가 제작하거나 참여한 프로젝트를 기술 분야와 적용 환경 중심으로 정리했습니다.',
+    'works.title': '실시간 3D·XR 트랙레코드',
+    'works.lead': '자체 게임 개발의 기반이 되는 실시간 3D 기술력입니다. Unreal Engine과 Unity를 바탕으로 대형 전시, 인터랙티브 XR, 공공·대학 교육을 수행해 왔습니다.',
     'work.itDaeum': '춘천시 공연예술창업지원센터 해커톤 프로그램 참여작. XR 인형극을 위한 VR/AR 인터랙션과 실시간 3D 장면 구조를 구현했습니다.',
     'work.redsun': '2024 아트코리아랩 페스티벌 쇼케이스 랩들이 ‘무브먼트 챌린지’ 참여작. 콜렉티브 엑스테라토리얼 프로젝트입니다.',
     'work.venom': '성수 팝업 스토어에 적용된 AR 인터랙티브 체험존. 관객 동선과 현장 운영을 고려한 Unity 기반 체험 구조를 제작했습니다.',
@@ -71,15 +56,10 @@ const translations = {
     'work.opera': '퓨처데이즈 메타버스 오페라 FUTURE DAYS. ARKO 메타버스예술활동 지원사업으로 진행된 VR 공연예술 콘텐츠입니다.',
     'work.pending': '세부 자료 준비 중',
     'work.unavailable': '외부 자료 준비 중',
-    'capability.title': '제작 범위',
     'capability.card1Title': 'XR 콘텐츠 개발',
-    'capability.card1': 'VR, AR, XR 환경의 입력, 카메라, 공간 인식, 인터랙션 로직을 구현합니다.',
     'capability.card2Title': '전시·팝업 체험존',
-    'capability.card2': '관객 동선, 현장 장비, 설치 조건을 고려한 체험형 콘텐츠를 제작합니다.',
     'capability.card3Title': '공연형 미디어',
-    'capability.card3': '실시간 그래픽, AR 무대, 공연 장면 전환, 인터랙티브 연출을 엔진 기반으로 구성합니다.',
     'capability.card4Title': '교육·멘토링',
-    'capability.card4': 'Unity, Unreal Engine, XR 프로젝트 제작 과정을 실습 중심으로 운영합니다.',
     'training.title': '공공기관·교육기관 대상 엔진 교육 이력',
     'training.lead': '2020년부터 2026년까지 29개 과정, 4,286시간의 강의와 멘토링 이력을 보유하고 있습니다. Unity, Unreal Engine, XR 프로젝트 제작 교육을 실습과 결과물 중심으로 운영합니다.',
     'training.courses': 'Unity, Unreal Engine, XR, Hololens2, AR Foundation, Flutter, SQL 과정',
@@ -88,38 +68,69 @@ const translations = {
     'training.credential1': 'Unity Certified Instructor 1기',
     'training.credential2': 'Unity / Unreal Engine 클라이언트 개발 교육',
     'training.credential3': 'XR 프로젝트 제작 및 최종 프로젝트 멘토링',
-    'contact.title': '프로젝트 문의',
-    'contact.lead': 'XR 전시, AR 팝업, 공연형 미디어, 가상 스튜디오, 엔진 교육 관련 문의를 받습니다. 대표 윤지현이 범위와 일정을 검토한 뒤 회신합니다.',
+    'contact.title': '게임 퍼블리싱·협업 문의',
+    'contact.lead': '퍼블리싱, 투자, 공동 개발 제안을 가장 먼저 확인합니다. 문의 유형을 고르면 제목이 채워진 메일 창이 열립니다. 대표 윤지현이 검토한 뒤 회신합니다.',
     'contact.rep': '대표 윤지현',
-    'footer.tagline': 'Unity / Unreal Engine 기반 게임·XR 콘텐츠 스튜디오.',
+    'footer.tagline': 'Unreal Engine 5 · Unity 기반 게임 개발 스튜디오.',
+    'hero.ctaAbout': '스튜디오 소개',
+    'hero.lineupLabel': '개발 중인 게임',
+    'games.detail': '상세 보기',
+    'games.inquiry': '퍼블리싱·협업 문의',
+    'game.greatHer.kicker': '일상 내러티브 어드벤처 · Unity',
+    'game.greatHer.genre': '일상 내러티브 어드벤처',
+    'game.abysscala.kicker': '다크 내러티브 · 선택형 드라마 · Unreal Engine 5',
+    'game.abysscala.genre': '다크 내러티브 · 선택형 드라마',
+    'game.abysscala.tag1': '다크 저널리즘',
+    'game.abysscala.tag2': '선택의 대가',
+    'game.abysscala.tag3': '분기형 엔딩',
+    'game.pentrayal.kicker': '5인 Co-op 소셜 디덕션 생존 · Unity',
+    'game.pentrayal.genre': '5인 Co-op 소셜 디덕션 생존',
+    'spec.genre': '장르',
+    'spec.engine': '엔진',
+    'spec.platform': '플랫폼',
+    'spec.stage': '개발 단계',
+    'dialog.close': '닫기',
+    'dialog.note': '스크린샷과 개발 소식은 준비되는 대로 이 페이지에서 공개합니다.',
+    'about.title': '실시간 3D 엔진으로 우리 게임을 만듭니다.',
+    'about.lead': '고마워.Studio는 Unreal Engine 5와 Unity로 자체 타이틀을 개발하는 게임 스튜디오입니다. 사람 사이의 관계와 선택이 중심이 되는 이야기를 만들고, XR 전시·공연·교육 현장에서 쌓은 실시간 3D 구현 경험을 게임 개발에 그대로 옮겨 옵니다.',
+    'about.card1': '선택과 관계, 협동과 의심처럼 사람 사이에서 벌어지는 일을 플레이로 옮기는 게임을 직접 기획하고 개발합니다.',
+    'about.card2': '타이틀의 성격에 맞춰 두 엔진을 모두 씁니다. 화면 구성, 입력 처리, 인터랙션, 렌더링, 디바이스 연동까지 직접 구현합니다.',
+    'about.card3': '전시, 팝업, 공연, 가상 스튜디오 현장에서 실제로 작동하는 실시간 콘텐츠를 만들어 왔습니다. 그 구현 경험이 게임 개발의 기반입니다.',
+    'about.card4': 'Unity Certified Instructor로서 공공기관과 교육기관에서 Unity, Unreal Engine, XR 개발 교육과 프로젝트 멘토링을 수행합니다.',
+    'works.scopeLabel': '제작 범위',
+    'works.scope4': '가상 스튜디오·버추얼 캐릭터',
+    'works.more': '프로젝트 6개 더 보기',
+    'works.less': '접기',
+    'contact.selected': '선택한 게임',
+    'contact.type1': '게임 퍼블리싱·투자·공동 개발',
+    'contact.type1Desc': '위대한 그녀, ABYSSCALA, PENTRAYAL의 퍼블리싱과 투자, 공동 개발 제안',
+    'contact.type2': '프레스·게임 일반 문의',
+    'contact.type2Desc': '취재, 자료 요청, 게임에 대한 일반 문의',
+    'contact.type3': '실시간 3D·XR 프로젝트·엔진 교육',
+    'contact.type3Desc': 'XR 전시, AR 팝업, 공연형 미디어, 가상 스튜디오 제작과 엔진 교육',
+    'contact.subject.game': '퍼블리싱·투자·공동 개발 문의',
+    'contact.subject.gameAll': '게임',
+    'contact.subject.press': '[프레스] 게임 관련 문의',
+    'contact.subject.project': '[프로젝트] 실시간 3D·XR 제작 및 엔진 교육 문의',
   },
   en: {
     'meta.title': '고마워.Studio | Indie Game Studio',
-    'meta.description': '고마워.Studio is an indie studio developing original games with Unity and Unreal Engine, while continuing XR and interactive content production and engine training.',
+    'meta.description': '고마워.Studio is a game studio developing original titles with Unreal Engine 5 and Unity: 위대한 그녀, ABYSSCALA, and PENTRAYAL.',
     'language.label': 'Language selector',
     'nav.open': 'Open menu',
-    'nav.games': 'Games',
-    'nav.works': 'XR & Portfolio',
-    'nav.capability': 'Production & Training',
-    'nav.company': 'Company',
-    'nav.contact': 'Contact',
     'hero.eyebrow': 'Indie Game Studio',
     'hero.title1': 'Games by',
     'hero.title2': '고마워.Studio',
-    'hero.lead': 'We develop our own games with Unity and Unreal Engine, and continue to create XR and interactive content and teach engine development.',
-    'hero.ctaGames': 'View games',
-    'hero.ctaWorks': 'View XR works',
+    'hero.lead': 'We develop original titles with Unreal Engine 5 and Unity, built on real-time 3D skills proven in XR production and engine training.',
+    'hero.ctaGames': 'View the lineup',
     'hero.featureMore': 'About the game',
     // Game titles stay as written in the page. Do not add official English titles until they are confirmed.
-    'games.title': 'Original Games',
-    'games.lead': 'Games planned and developed in-house by 고마워.Studio.',
-    'games.featuredLabel': 'Featured game',
+    'games.title': 'Game Lineup',
+    'games.lead': 'Three titles planned and developed in-house by 고마워.Studio. All are headed to PC (Steam).',
+    'games.featuredLabel': 'Flagship title',
     'games.statusDev': 'In development',
     'games.platformSteam': 'Coming to Steam',
     'footer.steam': 'Steam and the Steam logo are trademarks and/or registered trademarks of Valve Corporation in the U.S. and/or other countries.',
-    'game.greatHer.summary': 'A story game where your choices change the relationships between characters and the direction of the story.',
-    'game.abysscala.summary': 'Story game built with Unreal Engine 5',
-    'game.pentrayal.summary': 'Multiplayer game built with Unity',
     'game.greatHer.intro': 'Shinae, nineteen, lives in a neighborhood at the top of 108 steps. With nothing but a talent for eating, she enters contests with her friends and starts to change what tomorrow holds for her family and neighborhood.',
     'game.greatHer.tag1': 'Choice-driven story',
     'game.greatHer.tag2': 'Relationships',
@@ -129,14 +140,8 @@ const translations = {
     'game.pentrayal.tag1': '5-player co-op',
     'game.pentrayal.tag2': '7 days',
     'game.pentrayal.tag3': 'Hidden traitor',
-    'company.title': 'We turn concepts into executable systems.',
-    'company.lead': '고마워.Studio designs and builds interactive content for exhibitions, performances, commercial spaces, and education, centered on real-time 3D engine development.',
-    'company.card1': 'We implement screen composition, input handling, interaction, rendering, and device integration with Unity and Unreal Engine.',
-    'company.card2': 'We design VR, AR, and XR experience structures and operating conditions for exhibitions and pop-up sites.',
-    'company.card3': 'We create real-time graphics content for virtual studios, virtual characters, and performance media.',
-    'company.card4': 'We provide Unity, Unreal Engine, and XR development training and project mentoring for public and educational institutions.',
-    'works.title': 'XR & Interactive Works',
-    'works.lead': 'A selection of projects developed by or with 고마워.Studio, organized around XR exhibitions, AR experiences, performance media, virtual studios, applied technology, and production context.',
+    'works.title': 'Real-time 3D & XR Track Record',
+    'works.lead': 'The real-time 3D expertise behind our games. With Unreal Engine and Unity, we have delivered large exhibitions, interactive XR, and training for public institutions and universities.',
     'work.itDaeum': 'A project from the Chuncheon Performing Arts Startup Support Center hackathon program. We implemented VR/AR interaction and real-time 3D scene structure for an XR puppet performance.',
     'work.redsun': 'A project for the 2024 Art Korea Lab Festival showcase, “Movement Challenge.” A Collective Extraterritorial project.',
     'work.venom': 'An AR interactive experience zone for the Seongsu pop-up store. We built a Unity-based experience structure considering visitor flow and site operation.',
@@ -149,15 +154,10 @@ const translations = {
     'work.opera': 'Future Days Metaverse Opera FUTURE DAYS. A VR performing arts content project supported by ARKO metaverse art activity program.',
     'work.pending': 'Details in preparation',
     'work.unavailable': 'External material in preparation',
-    'capability.title': 'Production scope',
     'capability.card1Title': 'XR content development',
-    'capability.card1': 'We implement input, camera, spatial recognition, and interaction logic for VR, AR, and XR environments.',
     'capability.card2Title': 'Exhibition and pop-up zones',
-    'capability.card2': 'We build experiential content around visitor flow, site equipment, and installation conditions.',
     'capability.card3Title': 'Performance media',
-    'capability.card3': 'We configure real-time graphics, AR stages, scene transitions, and interactive direction through engine-based production.',
     'capability.card4Title': 'Training and mentoring',
-    'capability.card4': 'We run practice-based Unity, Unreal Engine, and XR project production training.',
     'training.title': 'Engine training for public and educational institutions',
     'training.lead': 'From 2020 to 2026, 고마워.Studio has delivered 29 courses and 4,286 hours of lectures and mentoring. Training is centered on practice-based Unity, Unreal Engine, and XR project production.',
     'training.courses': 'Unity, Unreal Engine, XR, Hololens2, AR Foundation, Flutter, and SQL courses',
@@ -166,10 +166,50 @@ const translations = {
     'training.credential1': 'Unity Certified Instructor, 1st cohort',
     'training.credential2': 'Unity / Unreal Engine client development training',
     'training.credential3': 'XR project production and final project mentoring',
-    'contact.title': 'Project inquiry',
-    'contact.lead': 'We accept inquiries for XR exhibitions, AR pop-ups, performance media, virtual studios, and engine training. Representative 윤지현 will review the scope and schedule before replying.',
+    'contact.title': 'Publishing & Partnership',
+    'contact.lead': 'Publishing, investment, and co-development proposals come first. Pick an inquiry type to open an email with the subject filled in. Representative 윤지현 will review and reply.',
     'contact.rep': 'Representative 윤지현',
-    'footer.tagline': 'Unity / Unreal Engine based game and XR content studio.',
+    'footer.tagline': 'A game studio built on Unreal Engine 5 and Unity.',
+    'hero.ctaAbout': 'About the studio',
+    'hero.lineupLabel': 'Games in development',
+    'games.detail': 'View details',
+    'games.inquiry': 'Publishing & partnership',
+    'game.greatHer.kicker': 'Slice-of-life narrative adventure · Unity',
+    'game.greatHer.genre': 'Slice-of-life narrative adventure',
+    'game.abysscala.kicker': 'Dark narrative · choice-driven drama · Unreal Engine 5',
+    'game.abysscala.genre': 'Dark narrative · choice-driven drama',
+    'game.abysscala.tag1': 'Dark journalism',
+    'game.abysscala.tag2': 'The price of choice',
+    'game.abysscala.tag3': 'Branching endings',
+    'game.pentrayal.kicker': '5-player co-op social deduction survival · Unity',
+    'game.pentrayal.genre': '5-player co-op social deduction survival',
+    'spec.genre': 'Genre',
+    'spec.engine': 'Engine',
+    'spec.platform': 'Platform',
+    'spec.stage': 'Stage',
+    'dialog.close': 'Close',
+    'dialog.note': 'Screenshots and development news will be posted on this page as they are ready.',
+    'about.title': 'We make our own games with real-time 3D engines.',
+    'about.lead': '고마워.Studio is a game studio developing original titles with Unreal Engine 5 and Unity. We tell stories centered on relationships and choices, and bring real-time 3D experience from XR exhibitions, performances, and training straight into game development.',
+    'about.card1': 'We plan and develop games that turn what happens between people into play: choices and relationships, cooperation and suspicion.',
+    'about.card2': 'We use both engines, chosen to fit each title, and implement screen composition, input, interaction, rendering, and device integration in-house.',
+    'about.card3': 'We have built real-time content that runs on site for exhibitions, pop-ups, performances, and virtual studios. That experience is the foundation of our game development.',
+    'about.card4': 'As a Unity Certified Instructor, we deliver Unity, Unreal Engine, and XR development training and project mentoring for public and educational institutions.',
+    'works.scopeLabel': 'Production scope',
+    'works.scope4': 'Virtual studios and virtual characters',
+    'works.more': 'Show 6 more projects',
+    'works.less': 'Show less',
+    'contact.selected': 'Selected game',
+    'contact.type1': 'Game publishing, investment, co-development',
+    'contact.type1Desc': 'Publishing, investment, and co-development proposals for 위대한 그녀, ABYSSCALA, and PENTRAYAL',
+    'contact.type2': 'Press and general game inquiries',
+    'contact.type2Desc': 'Press coverage, asset requests, and general questions about our games',
+    'contact.type3': 'Real-time 3D / XR projects and engine training',
+    'contact.type3Desc': 'XR exhibitions, AR pop-ups, performance media, virtual studios, and engine training',
+    'contact.subject.game': 'Publishing / investment / co-development inquiry',
+    'contact.subject.gameAll': 'Game',
+    'contact.subject.press': '[Press] Game inquiry',
+    'contact.subject.project': '[Project] Real-time 3D / XR production and engine training inquiry',
   },
 };
 
@@ -192,6 +232,27 @@ const storeLanguage = (language) => {
 };
 
 const translate = (language, key) => translations[language]?.[key] ?? translations.ko[key] ?? '';
+
+const contactEmail = 'frosrain@naver.com';
+const inquiryLinks = document.querySelectorAll('[data-inquiry-mail]');
+const inquirySelected = document.querySelector('[data-inquiry-selected]');
+const inquirySelectedName = document.querySelector('[data-inquiry-selected-name]');
+let currentLanguage = 'ko';
+let selectedGame = '';
+
+const updateInquiryLinks = () => {
+  inquiryLinks.forEach((link) => {
+    const type = link.dataset.inquiryMail;
+    const subject = type === 'game'
+      ? `[${selectedGame || translate(currentLanguage, 'contact.subject.gameAll')}] ${translate(currentLanguage, 'contact.subject.game')}`
+      : translate(currentLanguage, `contact.subject.${type}`);
+    link.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}`;
+  });
+  if (inquirySelected && inquirySelectedName) {
+    inquirySelected.hidden = !selectedGame;
+    inquirySelectedName.textContent = selectedGame;
+  }
+};
 
 const setLanguage = (language, shouldStore = true) => {
   const nextLanguage = translations[language] ? language : 'ko';
@@ -217,6 +278,9 @@ const setLanguage = (language, shouldStore = true) => {
     button.setAttribute('aria-pressed', String(isActive));
   });
 
+  currentLanguage = nextLanguage;
+  updateInquiryLinks();
+
   if (shouldStore) storeLanguage(nextLanguage);
 };
 
@@ -229,6 +293,37 @@ languageButtons.forEach((button) => {
 });
 
 if (year) year.textContent = new Date().getFullYear();
+
+document.querySelectorAll('[data-dialog-open]').forEach((button) => {
+  button.addEventListener('click', () => {
+    const dialog = document.getElementById(button.dataset.dialogOpen);
+    if (dialog?.showModal) dialog.showModal();
+  });
+});
+
+document.querySelectorAll('dialog').forEach((dialog) => {
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+});
+
+document.querySelectorAll('[data-inquiry-game]').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    selectedGame = link.dataset.inquiryGame || '';
+    updateInquiryLinks();
+
+    const dialog = link.closest('dialog');
+    if (!dialog) return;
+
+    // Closing a dialog returns focus to its opener, so move to the contact section afterwards.
+    event.preventDefault();
+    dialog.close();
+    window.requestAnimationFrame(() => {
+      window.location.hash = 'contact';
+      document.querySelector('[data-inquiry-mail="game"]')?.focus({ preventScroll: true });
+    });
+  });
+});
 
 const setHeaderState = () => {
   header?.classList.toggle('is-scrolled', window.scrollY > 24);
@@ -257,9 +352,28 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') closeNav();
 });
 
+const workGrid = document.querySelector('[data-work-grid]');
+const worksToggle = document.querySelector('[data-works-toggle]');
+
+const setWorksExpanded = (expanded) => {
+  workGrid?.classList.toggle('is-collapsed', !expanded);
+  worksToggle?.setAttribute('aria-expanded', String(expanded));
+  if (expanded) {
+    workGrid?.querySelectorAll('.is-extra.reveal').forEach((card) => card.classList.add('is-visible'));
+  }
+};
+
+if (workGrid && worksToggle) {
+  setWorksExpanded(false);
+  worksToggle.addEventListener('click', () => {
+    setWorksExpanded(worksToggle.getAttribute('aria-expanded') !== 'true');
+  });
+}
+
 filterButtons.forEach((button) => {
   button.addEventListener('click', () => {
     const filter = button.dataset.filter;
+    if (filter !== 'all') setWorksExpanded(true);
     filterButtons.forEach((item) => item.classList.toggle('is-active', item === button));
 
     cards.forEach((card) => {
