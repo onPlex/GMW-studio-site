@@ -115,6 +115,8 @@ address, em { font-style: normal; }
 /* Each scene is still until the visitor selects the next one. */
 .hero {
   position: relative;
+  /* Keep long horizontal swipes on the artwork, with scrolling and zoom intact. */
+  touch-action: pan-y pinch-zoom;
   background: #eff9fa;
   --veil: 248 252 251;
   --highlight: var(--teal);
