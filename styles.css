@@ -450,6 +450,33 @@ p { color: var(--muted); }
 }
 .game-card p { margin-bottom: 0; font-size: .95rem; }
 .game-card .game-status { align-self: flex-start; }
+.game-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.platform-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 10px 0 6px;
+  border-radius: 999px;
+  background: #171a21;
+  color: #fff;
+  font-size: .78rem;
+  font-weight: 850;
+  white-space: nowrap;
+}
+.platform-badge svg { width: 18px; height: 18px; flex: none; }
+.theme-greather .platform-badge,
+.game-feature .platform-badge { border: 2px solid var(--gh-ink); }
+.theme-abysscala .platform-badge { border-radius: 2px; }
+.theme-pentrayal .platform-badge { background: #fff; color: #171a21; }
+.site-footer { flex-wrap: wrap; }
+.hero-feature-more { white-space: nowrap; }
+.footer-legal { flex-basis: 100%; margin: 0; font-size: .74rem; opacity: .7; }
 
 /* ABYSSCALA */
 .theme-abysscala {
@@ -1015,7 +1042,7 @@ dd { margin: 0; color: #3f4c49; font-size: .92rem; }
 .game-grid { align-items: stretch; }
 .game-card h3 { margin-top: 0; }
 .theme-pentrayal { justify-content: flex-end; }
-.theme-pentrayal .game-status { margin-bottom: auto; }
+.theme-pentrayal .game-badges { margin-bottom: auto; }
 .theme-pentrayal .game-intro,
 .theme-pentrayal .game-tags { max-width: 72%; }
 .hero-feature.with-art .hero-feature-mark { display: none; }

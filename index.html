@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="icon-steam" viewBox="0 0 24 24"><path fill="currentColor" d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></symbol></svg>
   <header class="site-header" data-header>
     <a class="brand" href="#top" aria-label="고마워.Studio 처음으로 이동">
       <img src="assets/logo-mark.png" alt="고마워.Studio 로고" />
@@ -61,7 +62,10 @@
         <strong class="hero-feature-title"><img class="hero-feature-logo" src="assets/games/great-her-logo.webp" width="1000" height="495" alt="위대한 그녀" /></strong>
         <span class="hero-feature-desc" data-i18n="game.greatHer.summary">선택에 따라 인물 관계와 이야기의 흐름이 달라지는 스토리 게임.</span>
         <span class="hero-feature-foot">
-          <span class="game-status" data-i18n="games.statusDev">개발 중</span>
+          <span class="game-badges">
+            <span class="game-status" data-i18n="games.statusDev">개발 중</span>
+            <span class="platform-badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-steam"></use></svg><span data-i18n="games.platformSteam">Steam 출시 예정</span></span>
+          </span>
           <span class="hero-feature-more" data-i18n="hero.featureMore">게임 소개 보기</span>
         </span>
       </a>
@@ -84,6 +88,7 @@
           <p class="game-meta">
             <span data-i18n="games.featuredLabel">대표 게임</span>
             <span class="game-status" data-i18n="games.statusDev">개발 중</span>
+            <span class="platform-badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-steam"></use></svg><span data-i18n="games.platformSteam">Steam 출시 예정</span></span>
           </p>
           <h3 id="game-great-her-title">위대한 그녀</h3>
           <p class="game-lede" data-i18n="game.greatHer.summary">선택에 따라 인물 관계와 이야기의 흐름이 달라지는 스토리 게임.</p>
@@ -99,13 +104,19 @@
       <div class="game-grid">
         <article id="game-abysscala" class="game-card theme-abysscala reveal" aria-labelledby="game-abysscala-title">
           <div class="game-card-art" data-image-src="assets/games/abysscala-still.webp" aria-hidden="true"></div>
-          <span class="game-status" data-i18n="games.statusDev">개발 중</span>
+          <div class="game-badges">
+            <span class="game-status" data-i18n="games.statusDev">개발 중</span>
+            <span class="platform-badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-steam"></use></svg><span data-i18n="games.platformSteam">Steam 출시 예정</span></span>
+          </div>
           <h3 id="game-abysscala-title">ABYSSCALA</h3>
           <p class="game-card-kicker" data-i18n="game.abysscala.summary">Unreal Engine 5 기반 스토리 게임</p>
           <p class="game-intro" data-i18n="game.abysscala.intro">견습 기자 키키가 쓴 기사 한 장이 성문 밖 사람들의 운명을 바꿉니다. 기록하고, 고르고, 그 결과에 이름을 남기는 스토리 게임.</p>
         </article>
         <article id="game-pentrayal" class="game-card theme-pentrayal reveal" aria-labelledby="game-pentrayal-title">
-          <span class="game-status" data-i18n="games.statusDev">개발 중</span>
+          <div class="game-badges">
+            <span class="game-status" data-i18n="games.statusDev">개발 중</span>
+            <span class="platform-badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-steam"></use></svg><span data-i18n="games.platformSteam">Steam 출시 예정</span></span>
+          </div>
           <h3 id="game-pentrayal-title">PENTRAYAL</h3>
           <p class="game-card-kicker" data-i18n="game.pentrayal.summary">Unity 기반 멀티플레이 게임</p>
           <p class="game-intro" data-i18n="game.pentrayal.intro">다섯 용병이 7일 동안 던전을 공략하고 밤마다 금화를 나누며 서로를 의심합니다. 그중 한 명은 정체를 숨긴 리치입니다.</p>
@@ -422,6 +433,7 @@
     </div>
     <p data-i18n="footer.tagline">Unity / Unreal Engine 기반 게임·XR 콘텐츠 스튜디오.</p>
     <p>© <span data-year></span> 고마워.Studio. All rights reserved.</p>
+    <p class="footer-legal" data-i18n="footer.steam">Steam 및 Steam 로고는 미국 및 기타 국가에서 Valve Corporation의 상표 또는 등록 상표입니다.</p>
   </footer>
 
   <script src="script.js"></script>
