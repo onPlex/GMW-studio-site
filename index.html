@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>고마워.Studio | 실시간 엔진 기반 XR 콘텐츠 제작사</title>
-  <meta name="description" content="고마워.Studio는 Unity와 Unreal Engine 기반 XR 전시, AR 체험, 공연형 미디어, 가상 스튜디오, 교육용 실감 콘텐츠를 제작합니다." />
+  <title>고마워.Studio | 게임을 만드는 인디 스튜디오</title>
+  <meta name="description" content="고마워.Studio는 Unity와 Unreal Engine으로 자체 게임을 개발하고, XR·인터랙티브 콘텐츠 제작과 엔진 교육을 이어가는 인디 스튜디오입니다." />
   <meta name="theme-color" content="#f7f8f5" />
   <meta property="og:title" content="고마워.Studio" />
-  <meta property="og:description" content="Unity와 Unreal Engine 기반 XR·AR·실시간 3D 콘텐츠 제작사" />
+  <meta property="og:description" content="Unity와 Unreal Engine으로 자체 게임을 개발하고 XR·인터랙티브 콘텐츠와 엔진 교육을 이어가는 인디 스튜디오" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/logo-mark-2048.png" />
   <link rel="icon" href="assets/logo-mark.png" />
@@ -30,10 +30,10 @@
         <span class="sr-only" data-i18n="nav.open">메뉴 열기</span>
       </button>
       <nav id="main-nav" class="site-nav" data-nav aria-label="주요 메뉴">
+        <a href="#games" data-i18n="nav.games">게임</a>
+        <a href="#works" data-i18n="nav.works">XR·포트폴리오</a>
+        <a href="#capability" data-i18n="nav.capability">제작·교육</a>
         <a href="#company" data-i18n="nav.company">회사</a>
-        <a href="#works" data-i18n="nav.works">프로젝트</a>
-        <a href="#capability" data-i18n="nav.capability">제작 범위</a>
-        <a href="#training" data-i18n="nav.training">교육</a>
         <a href="#contact" data-i18n="nav.contact">문의</a>
       </nav>
     </div>
@@ -42,78 +42,68 @@
   <main id="top">
     <section class="hero section-pad" data-section="top">
       <div class="hero-copy reveal">
-        <p class="eyebrow" data-i18n="hero.eyebrow">실시간 엔진 콘텐츠 스튜디오</p>
-        <h1><span data-i18n="hero.title1">실시간 엔진 기반</span><br /><span data-i18n="hero.title2">콘텐츠 제작사</span></h1>
-        <p class="hero-lead" data-i18n="hero.lead">
-          고마워.Studio는 Unity와 Unreal Engine으로 XR 전시, AR 체험, 공연형 미디어, 가상 스튜디오,
-          교육용 실감 콘텐츠를 제작합니다. 화면, 입력, 장비, 운영 조건을 함께 검토해 현장에서 실행 가능한 형태로 구현합니다.
-        </p>
+        <p class="eyebrow" data-i18n="hero.eyebrow">인디 게임 스튜디오</p>
+        <h1><span data-i18n="hero.title1">게임을 만드는</span><br /><span data-i18n="hero.title2">고마워.Studio</span></h1>
+        <p class="hero-lead" data-i18n="hero.lead">Unity와 Unreal Engine으로 자체 게임을 개발하고, XR·인터랙티브 콘텐츠와 엔진 교육도 이어갑니다.</p>
         <div class="hero-actions">
-          <a class="button primary" href="#works" data-i18n="hero.ctaWorks">프로젝트 보기</a>
-          <a class="button secondary" href="#contact" data-i18n="hero.ctaContact">제작 문의</a>
+          <a class="button primary" href="#games" data-i18n="hero.ctaGames">게임 보기</a>
+          <a class="button secondary" href="#works" data-i18n="hero.ctaWorks">XR 작업 보기</a>
         </div>
       </div>
 
-      <div class="logo-system reveal" aria-label="고마워.Studio 로고 기반 그래픽">
-        <div class="logo-system-mark">
-          <img src="assets/logo-mark-2048.png" alt="" />
-        </div>
-        <div class="logo-system-title">
-          <strong>고마워</strong>
-          <span>STUDIO</span>
-        </div>
-        <dl class="logo-system-grid">
-          <div><dt>Engine</dt><dd>Unity / Unreal</dd></div>
-          <div><dt>Media</dt><dd>XR / AR / VR</dd></div>
-          <div><dt>Site</dt><dd>Exhibition / Pop-up</dd></div>
-          <div><dt>Output</dt><dd>Prototype / Operation</dd></div>
-        </dl>
-      </div>
+      <a class="hero-feature reveal" href="#game-great-her">
+        <span class="hero-feature-top">
+          <span class="hero-feature-label" data-i18n="games.featuredLabel">대표 게임</span>
+          <img class="hero-feature-mark" src="assets/logo-mark.png" alt="" />
+        </span>
+        <strong class="hero-feature-title">위대한 그녀</strong>
+        <span class="hero-feature-desc" data-i18n="game.greatHer.summary">선택에 따라 인물 관계와 이야기의 흐름이 달라지는 스토리 게임.</span>
+        <span class="hero-feature-foot">
+          <span class="game-status" data-i18n="games.statusDev">개발 중</span>
+          <span class="hero-feature-more" data-i18n="hero.featureMore">게임 소개 보기</span>
+        </span>
+      </a>
     </section>
 
-    <section id="company" class="company section-pad" data-section="company">
+    <section id="games" class="games section-pad" data-section="games">
       <div class="section-heading reveal">
-        <p class="eyebrow">Company</p>
-        <h2 data-i18n="company.title">기획을 실행 가능한 구조로 전환합니다.</h2>
-        <p data-i18n="company.lead">
-          고마워.Studio는 실시간 3D 엔진 개발을 중심으로 전시, 공연, 상업 공간, 교육 현장에 필요한
-          인터랙티브 콘텐츠를 설계하고 구현합니다.
-        </p>
+        <p class="eyebrow">Games</p>
+        <h2 data-i18n="games.title">자체 개발 게임</h2>
+        <p data-i18n="games.lead">고마워.Studio가 직접 기획하고 개발하는 게임입니다.</p>
       </div>
-      <div class="company-grid">
-        <article class="company-card reveal">
-          <span>01</span>
-          <h3>Real-time 3D</h3>
-          <p data-i18n="company.card1">Unity와 Unreal Engine 기반 화면 구성, 입력 처리, 인터랙션, 렌더링, 디바이스 연동을 구현합니다.</p>
+
+      <article id="game-great-her" class="game-feature reveal" aria-labelledby="game-great-her-title">
+        <div class="game-visual">
+          <span class="game-visual-title" aria-hidden="true">위대한 그녀</span>
+        </div>
+        <div class="game-feature-body">
+          <p class="game-meta">
+            <span data-i18n="games.featuredLabel">대표 게임</span>
+            <span class="game-status" data-i18n="games.statusDev">개발 중</span>
+          </p>
+          <h3 id="game-great-her-title">위대한 그녀</h3>
+          <p data-i18n="game.greatHer.summary">선택에 따라 인물 관계와 이야기의 흐름이 달라지는 스토리 게임.</p>
+        </div>
+      </article>
+
+      <div class="game-grid">
+        <article id="game-abysscala" class="game-card reveal" aria-labelledby="game-abysscala-title">
+          <span class="game-status" data-i18n="games.statusDev">개발 중</span>
+          <h3 id="game-abysscala-title">ABYSSCALA</h3>
+          <p data-i18n="game.abysscala.summary">Unreal Engine 5 기반 스토리 게임</p>
         </article>
-        <article class="company-card reveal">
-          <span>02</span>
-          <h3>XR / AR Installation</h3>
-          <p data-i18n="company.card2">전시와 팝업 현장에서 작동하는 VR, AR, XR 체험 구조와 운영 조건을 함께 설계합니다.</p>
-        </article>
-        <article class="company-card reveal">
-          <span>03</span>
-          <h3>Virtual Production</h3>
-          <p data-i18n="company.card3">가상 스튜디오, 버추얼 캐릭터, 공연형 미디어 등 실시간 그래픽 기반 콘텐츠를 제작합니다.</p>
-        </article>
-        <article class="company-card reveal">
-          <span>04</span>
-          <h3>Training / Consulting</h3>
-          <p data-i18n="company.card4">Unity, Unreal Engine, XR 개발 교육과 프로젝트 멘토링을 공공기관과 교육기관 대상으로 수행합니다.</p>
+        <article id="game-pentrayal" class="game-card reveal" aria-labelledby="game-pentrayal-title">
+          <span class="game-status" data-i18n="games.statusDev">개발 중</span>
+          <h3 id="game-pentrayal-title">PENTRAYAL</h3>
+          <p data-i18n="game.pentrayal.summary">Unity 기반 멀티플레이 게임</p>
         </article>
       </div>
-      <dl class="company-facts reveal">
-        <div><dt>Established</dt><dd>2022.05</dd></div>
-        <div><dt>Representative</dt><dd>윤지현</dd></div>
-        <div><dt>Core Engine</dt><dd>Unity · Unreal Engine</dd></div>
-        <div><dt>Base</dt><dd>Seoul, Korea</dd></div>
-      </dl>
     </section>
 
     <section id="works" class="works section-pad" data-section="works">
       <div class="section-heading reveal">
-        <p class="eyebrow">Works</p>
-        <h2 data-i18n="works.title">주요 프로젝트</h2>
+        <p class="eyebrow">XR · Interactive</p>
+        <h2 data-i18n="works.title">XR·인터랙티브 작업</h2>
         <p data-i18n="works.lead">
           XR 전시, AR 체험, 공연형 미디어, 가상 스튜디오 등 고마워.Studio가 제작하거나 참여한 프로젝트를
           기술 분야와 적용 환경 중심으로 정리했습니다.
@@ -285,7 +275,7 @@
 
     <section id="capability" class="capability section-pad section-band" data-section="capability">
       <div class="section-heading reveal">
-        <p class="eyebrow">Capability</p>
+        <p class="eyebrow">Production · Training</p>
         <h2 data-i18n="capability.title">제작 범위</h2>
       </div>
       <div class="capability-grid">
@@ -349,6 +339,45 @@
       </div>
     </section>
 
+    <section id="company" class="company section-pad" data-section="company">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Company</p>
+        <h2 data-i18n="company.title">기획을 실행 가능한 구조로 전환합니다.</h2>
+        <p data-i18n="company.lead">
+          고마워.Studio는 실시간 3D 엔진 개발을 중심으로 전시, 공연, 상업 공간, 교육 현장에 필요한
+          인터랙티브 콘텐츠를 설계하고 구현합니다.
+        </p>
+      </div>
+      <div class="company-grid">
+        <article class="company-card reveal">
+          <span>01</span>
+          <h3>Real-time 3D</h3>
+          <p data-i18n="company.card1">Unity와 Unreal Engine 기반 화면 구성, 입력 처리, 인터랙션, 렌더링, 디바이스 연동을 구현합니다.</p>
+        </article>
+        <article class="company-card reveal">
+          <span>02</span>
+          <h3>XR / AR Installation</h3>
+          <p data-i18n="company.card2">전시와 팝업 현장에서 작동하는 VR, AR, XR 체험 구조와 운영 조건을 함께 설계합니다.</p>
+        </article>
+        <article class="company-card reveal">
+          <span>03</span>
+          <h3>Virtual Production</h3>
+          <p data-i18n="company.card3">가상 스튜디오, 버추얼 캐릭터, 공연형 미디어 등 실시간 그래픽 기반 콘텐츠를 제작합니다.</p>
+        </article>
+        <article class="company-card reveal">
+          <span>04</span>
+          <h3>Training / Consulting</h3>
+          <p data-i18n="company.card4">Unity, Unreal Engine, XR 개발 교육과 프로젝트 멘토링을 공공기관과 교육기관 대상으로 수행합니다.</p>
+        </article>
+      </div>
+      <dl class="company-facts reveal">
+        <div><dt>Established</dt><dd>2022.05</dd></div>
+        <div><dt>Representative</dt><dd>윤지현</dd></div>
+        <div><dt>Core Engine</dt><dd>Unity · Unreal Engine</dd></div>
+        <div><dt>Base</dt><dd>Seoul, Korea</dd></div>
+      </dl>
+    </section>
+
     <section id="contact" class="contact section-pad">
       <div class="contact-panel reveal">
         <div>
@@ -373,7 +402,7 @@
       <img src="assets/logo-mark.png" alt="" />
       <span>고마워.Studio</span>
     </div>
-    <p data-i18n="footer.tagline">Unity / Unreal Engine 기반 XR 콘텐츠 스튜디오.</p>
+    <p data-i18n="footer.tagline">Unity / Unreal Engine 기반 게임·XR 콘텐츠 스튜디오.</p>
     <p>© <span data-year></span> 고마워.Studio. All rights reserved.</p>
   </footer>
 
