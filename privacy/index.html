@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+  <title>Her GrEATness | 고마워.Studio</title>
+  <link rel="icon" href="/assets/brand/favicon.png"><link rel="stylesheet" href="/styles.css">
+  <style>
+/* gomawo-ui.woff2 is a subset without every letter used here, so the text uses system fonts */
+body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}.brand{font-family:"Gomawo UI",sans-serif}
+main{width:min(720px,100% - 40px);margin-inline:auto;padding-bottom:72px}
+.page-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.langs{display:flex;gap:4px 18px}.langs a{padding:10px 0;color:var(--muted)}.langs a[aria-current]{color:var(--ink);font-weight:740}
+h1{font-size:clamp(27px,5vw,38px);font-weight:800;margin:44px 0 10px}h2{font-size:19px;font-weight:740;margin:32px 0 6px}
+main p a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}.sub{color:var(--muted)}.lead{margin-top:20px}.more{margin-top:44px}
+html:lang(ja) body{font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;word-break:normal;letter-spacing:0}
+  </style>
+  <script>
+    // ?lang= (sent by the game) wins, then the browser language, then English
+    var lang = (new URLSearchParams(location.search).get('lang') || navigator.language || 'en').slice(0, 2);
+    location.replace('/privacy/' + (['ko', 'en', 'ja'].indexOf(lang) < 0 ? 'en' : lang) + '/');
+  </script>
+</head>
+<body>
+  <main>
+    <header class="page-head"><a class="brand" href="/"><img src="/assets/brand/symbol.png" width="40" height="40" alt=""><span>고마워<em>.</em>Studio</span></a></header>
+    <h1>Her GrEATness</h1>
+    <p><a href="/privacy/ko/">한국어</a></p>
+    <p><a href="/privacy/en/">English</a></p>
+    <p><a href="/privacy/ja/">日本語</a></p>
+  </main>
+</body>
+</html>
