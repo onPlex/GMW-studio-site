@@ -6,8 +6,9 @@ let motion=0,clocked=0;
 function paintMotif(t){
  motion=0;if(dialog.classList.contains('still')||!dialog.open||document.hidden||full.open)return;
  if(!reduced.matches)motion=requestAnimationFrame(paintMotif);
- if(!reduced.matches&&t-clocked<35)return;clocked=t;
- const w=innerWidth,h=innerHeight,d=Math.min(1.6,devicePixelRatio),time=reduced.matches?1:t*.00055;
+ if(!reduced.matches&&((flight&&t-flight.start<flight.duration*.65)||t-clocked<31))return;
+ clocked=t;
+ const w=innerWidth,h=innerHeight,d=Math.min(1.25,devicePixelRatio,Math.sqrt(940000/(w*h))),time=reduced.matches?1:t*.00055;
  if(veil.width!==Math.floor(w*d)||veil.height!==Math.floor(h*d)){veil.width=w*d;veil.height=h*d;pen.setTransform(d,0,0,d,0,0)}
  const C=pen,mode=catalog[detailID].motion;
  C.clearRect(0,0,w,h);

@@ -4,8 +4,8 @@ const navState={phase:0,goal:0,base:-.40,tilt:0,speed:0,elapsed:0,prev:0,hold:0,
 const diskControl=$('.orbitPause'),backControl=$('.recenter'),ringCanvas=$('.paths'),track=ringCanvas.getContext('2d');
 const Remainder=(v,n)=>((v%n)+n)%n;
 const delta=(j,a)=>Remainder(j-a+N/2,N)-N/2;
+const orbitImages=planets.map(el=>el.querySelector('img'));
 const cacheLabels=planets.map(b=>b.querySelector('.objectName'));
-const cursors=planets.map(el=>el.querySelector('.core'));
 function translateNav(){
  planets.forEach((b,i)=>{
   let p=catalog[i];
@@ -52,6 +52,10 @@ function orbitalPoint(d,angle,tilt,mobile){
  const size=lerp(mobile?.832:.81,((mobile?.306:.25)+.072*depth)*dist,blend)*(1-.91*edge);
  return {X,Y,size,depth,opacity:(1-edge)*(1-blend*(.125-.149*depth)),focus}
 }
+new ResizeObserver(([entry])=>{
+ const side=Math.round(Math.min(1040,entry.contentRect.width*2*Math.min(devicePixelRatio,1.45)));
+ if(side&&side!==ringCanvas.width){ringCanvas.width=ringCanvas.height=side;requestOrbit()}
+}).observe(system);
 function pathLayer(angle,tilt,mobile){
  const c=track,W=ringCanvas.width,h=W/2;
  c.clearRect(0,0,W,W);c.save();c.translate(h,h);c.scale(W/2,W/2);
@@ -59,7 +63,8 @@ function pathLayer(angle,tilt,mobile){
  const sample=a=>orbitalPoint(1,a,tilt,mobile);
  const arc=(start,len,width,color)=>{
   c.strokeStyle=color;c.lineWidth=width;c.beginPath();
-  for(let j=0;j<=100;j++){const p=sample(start+len*j/100);c.lineTo(p.X,p.Y)}
+  const steps=len<1?6:96;
+  for(let j=0;j<=steps;j++){const p=sample(start+len*j/steps);c.lineTo(p.X,p.Y)}
   c.stroke()
  };
  arc(0,tau,.0019,'rgba(250,218,164,.39)');
@@ -70,7 +75,7 @@ function pathLayer(angle,tilt,mobile){
  }
  c.restore()
 }
-function layoutOrbits(parallaxX,parallaxY){
+function layoutOrbits(parallaxX,parallaxY,t=0){
  const s=navState,mobile=innerWidth<=760;
  const angle=s.base+s.phase*.72+parallaxX*.047;
  const tilt=s.tilt+parallaxY*.15;
@@ -83,40 +88,50 @@ function layoutOrbits(parallaxX,parallaxY){
    if(el.dataset.slot!=='-1'){el.dataset.slot='-1';el.inert=true;el.tabIndex=-1;el.setAttribute('aria-current',false)}
    continue
   }
-  const preview=cursors[j].firstElementChild;if(!preview.src)preview.src=preview.dataset.src;
+  const preview=orbitImages[j];if(!preview.src)preview.src=preview.dataset.src;
   const v=orbitalPoint(d,angle,tilt,mobile);
   const front=j===index;
   let slot=Remainder(j-index,N),key=String(slot);
   if(el.dataset.slot!==key){el.dataset.slot=key;el.setAttribute('aria-current',front)}
   const hit=a<3.42;
   if(el.inert===hit){el.inert=!hit;el.tabIndex=hit?0:-1}
+  // A continuous perspective tilt follows the focus without swapping textures.
+  if(v.focus>0&&!reduced.matches){
+   const yaw=(Math.sin(t*.00076)*5+parallaxX*24)*v.focus;
+   const pitch=(Math.sin(t*.00095)*2.8-parallaxY*19)*v.focus;
+   const bank=(Math.cos(t*.00065)*1.8-Math.max(-4,Math.min(4,s.speed*.57)))*v.focus;
+   preview.style.transform='perspective(940px) rotateY('+yaw+'deg) rotateX('+pitch+'deg) rotateZ('+bank+'deg)';
+  }else if(preview.style.transform)preview.style.transform='';
   el.style.pointerEvents=hit?'auto':'none';
   el.style.transform='translate3d('+v.X*100+'%,'+v.Y*100+'%,0) scale('+v.size+')';
   el.style.opacity=v.opacity;
   el.style.zIndex=String(Math.round(20+v.depth*10+v.focus*32));
-  el.style.setProperty('--label-scale',1/Math.max(.14,v.size));
-  el.dataset.align=v.X>.41?'right':v.X<-.47?'left':'center';
+  if(!mobile&&!front&&(s.hover===el||document.activeElement===el)){
+   cacheLabels[j].style.fontSize=(13/Math.max(.14,v.size)).toFixed(1)+'px';
+  }
+  const align=v.X>.41?'right':v.X<-.47?'left':'center';
+  if(el.dataset.align!==align)el.dataset.align=align;
   el.classList.toggle('high',v.Y>.3);
  }
  s.dirty=false
 }
 function advanceOrbits(t,px,py){
  const s=navState,dt=Math.max(0,Math.min((t-s.prev)/1000,.052));s.prev=t;
- const free=!s.grab&&!s.paused&&t>s.hold&&(!s.hover||t>s.hoverUntil)&&!hero.querySelector('.planet:focus-visible')&&offset<.42;
+ const free=!s.grab&&!s.paused&&offset<.42&&t>s.hold&&(!s.hover||t>s.hoverUntil)&&!document.activeElement?.matches('.planet:focus-visible');
  if(free){
-  s.base+=.151*dt;
+  s.base+=.182*dt;
   s.elapsed+=dt;
   if(s.elapsed>=15&&s.auto){s.goal+=1;s.elapsed=0}
  }
  if(!s.grab){
   const dx=s.goal-s.phase;
   if(Math.abs(dx)>.00005||Math.abs(s.speed)>.0001){
-   const rate=11.6,decay=Math.exp(-rate*dt),vel=s.speed-rate*dx;
+   const rate=17.5,decay=Math.exp(-rate*dt),vel=s.speed-rate*dx;
    s.phase=s.goal+(-dx+vel*dt)*decay;s.speed=(s.speed-rate*vel*dt)*decay;
    s.dirty=true
   }else{s.phase=s.goal;s.speed=0}
  }
- if(s.dirty||free||s.grab||(!s.paused&&!s.hover&&!reduced.matches))layoutOrbits(px,py);
+ if(s.dirty||free||(!s.paused&&!reduced.matches&&offset<.75))layoutOrbits(px,py,t);
  if(reduced.matches&&!s.paused)window.reviveOrbit()
 }
 diskControl.onclick=()=>{
@@ -129,9 +144,9 @@ const navRegion=e=>e.target.closest('.planetarium')||e.target.closest('.planet')
  (e.clientY+scrollY>hero.clientHeight*.13&&e.clientY+scrollY<hero.clientHeight*.83&&(innerWidth<=760?e.clientY+scrollY<hero.clientHeight*.51:e.clientX>innerWidth*.413));
 const selectable=e=>!e.target.closest('a,header,.foot,.journeys,.orbitBar,.audio');
 for(const b of planets){
- b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!navState.grab){navState.hover=b;navState.hoverUntil=performance.now()+2100}});
+ b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!navState.grab){navState.hover=b;navState.hoverUntil=performance.now()+2100;requestOrbit()}});
  b.addEventListener('pointerleave',()=>{if(navState.hover===b)navState.hover=null});
- b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))freeze(1800)})
+ b.addEventListener('focus',()=>{if(b.matches(':focus-visible')){freeze(1800);requestOrbit()}})
 }
 hero.addEventListener('pointerdown',e=>{
  const s=navState;
@@ -147,12 +162,12 @@ hero.addEventListener('pointermove',e=>{
  if(!m.moved&&Math.hypot(dx,dy)<6)return;
  if(!m.moved&&m.touch&&Math.abs(dy)>Math.abs(dx)*1.25)return;
  m.moved=true;hero.classList.add('rotating');until=performance.now()+300;
- let phase=m.phase-dx/Math.min(337,innerWidth*.34)+(m.touch?0:dy/Math.min(512,innerHeight*.66));
+ let phase=m.phase-dx/Math.min(296,innerWidth*.335)+(m.touch?0:dy/Math.min(512,innerHeight*.66));
  m.velocity=.45*m.velocity+.55*(phase-s.phase)*1000/Math.max(12,now-m.last);
  m.last=now;
  s.tilt=Math.max(-1,Math.min(1,m.tilt+dy/315));
  s.phase=s.goal=phase;
- layoutOrbits(0,0)
+ requestOrbit()
 });
 function dropOrbit(e){
  const s=navState,m=s.grab;if(!m||m.id!==e.pointerId)return;

@@ -7,8 +7,7 @@
 .atoll:before,.atoll:after{display:none}
 .atoll{pointer-events:none;display:grid;place-items:center}
 .core{width:111%;height:111%;position:absolute;left:-5.5%;top:-5.5%;display:block;filter:drop-shadow(0 10px 13px #0308128a);transition:transform .47s cubic-bezier(.2,.72,.2,1)}
-.core img,.modelCanvas,.lift img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;user-select:none;pointer-events:none}
-.live>img{visibility:hidden}
+.core img,.lift img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;user-select:none;pointer-events:none}
 .planet .atoll{background:radial-gradient(closest-side,color-mix(in srgb,var(--tint) 25%,transparent),transparent 96%)}
 .planet:not([data-slot="0"]) .core{width:121%;height:121%;top:-10.5%;left:-10.5%}
 .planet.leaving{visibility:hidden!important;pointer-events:none}
@@ -44,7 +43,7 @@
 #detail.diving .room{opacity:var(--open,0);pointer-events:none}
 #detail.diving .motifs{opacity:var(--copy,0)}
 #detail.diving .details,#detail.diving .mini,#detail.diving .zoomArt svg,#detail.diving .close{opacity:var(--copy,0);translate:0 var(--rise,0px)}
-#detail.diving .zoomArt img{transform:translateX(var(--slide-in,0)) scale(var(--overshoot,1));clip-path:circle(var(--iris,0) at 50% 50%)}
+#detail.diving .zoomArt img{will-change:transform,opacity;filter:none}
 #detail .passage{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
 .passage .lift{position:absolute;aspect-ratio:1;top:0;left:0;will-change:transform}
 .passage>canvas{position:absolute;width:100%;height:100%;inset:0}
@@ -76,3 +75,9 @@ body:has(#detail.diving) .audio{visibility:hidden}
 .planet:active{cursor:zoom-in}
 .orbits .planet .core{transition:transform .46s cubic-bezier(.25,.74,.18,1)}
 @media(max-width:760px){.hero .planet[data-slot="3"]{transform:translate(65%,-45%) scale(.26)}}
+
+/* Keep the portal composite separate from the costly animated backdrop. */
+#detail.diving .artSwitch button{backdrop-filter:none}
+#detail.diving .room,.hero:has(.leaving){will-change:transform,opacity}
+.planetarium .atoll .core{filter:none}
+.planet[data-slot="0"] .atoll .core{background:radial-gradient(ellipse 42% 9% at 50% 81%,#0a112b46,transparent)}

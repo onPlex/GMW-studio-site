@@ -9,18 +9,35 @@ function noise(x,y){
  const i=(X&255)+((Y&255)<<8),a=g[i]*(1-u)+g[(i+1)&65535]*u,b=g[(i+256)&65535]*(1-u)+g[(i+257)&65535]*u;
  return a*(1-v)+b*v
 }
-function nebula(){
- const W=space.width=Math.min(w,960,Math.ceil(Math.sqrt(660000*w/h))),H=space.height=Math.floor(h*W/w);
+let skyRevision=0;
+async function nebula(){
+ const revision=++skyRevision;
+ let localSeed=1287;
+ const random=()=>{localSeed=(Math.imul(1664525,localSeed)+1013904223)>>>0;return localSeed/4294967296};
+ // Spread procedural background generation across short tasks, including on rotation.
+ let slice=performance.now();
+ const W=Math.min(w,800,Math.ceil(Math.sqrt(405000*w/h))),H=Math.floor(h*W/w);
  let f=bg.createImageData(W,H),d=f.data;
- for(let y=0;y<H;y++)for(let x=0;x<W;x++){
-  let a=x/W,b=y/H,A=a*5.4,B=b*4.2,n=0;
-  for(let k=0;k<7;k++){n+=noise(A,B)*Math.pow(.59,k);let t=A*1.84-B*.94;B=B*1.84+.94*A;A=t}
-  let dist=b-.96+a*.76+.125*(n-1.2)+.033*Math.sin(12*a);
-  let field=Math.pow(Math.max(0,n-.4),2.5)*Math.exp(-14*dist*dist);
-  let gold=Math.max(0,1-3.9*Math.abs(a-.59))*.88+.12;
-  let i=4*(y*W+x),j=field*(.23+.8*a),p=(random()-.5)*6;
-  d[i]=8+8*n+j*(28+gold*72)+p;d[i+1]=12+10*n+j*(44+gold*15)+p;d[i+2]=26+16*n+j*(82-gold*45)+p;d[i+3]=255
+ const weights=Array.from({length:7},(_,k)=>.59**k);
+ for(let y=0;y<H;y++){
+  if(performance.now()-slice>5){
+   if(window.scheduler?.yield)await window.scheduler.yield();
+   else await new Promise(resolve=>setTimeout(resolve,0));
+   if(revision!==skyRevision)return;
+   slice=performance.now()
+  }
+  for(let x=0;x<W;x++){
+   let a=x/W,b=y/H,A=a*5.4,B=b*4.2,n=0;
+   for(let k=0;k<7;k++){n+=noise(A,B)*weights[k];let t=A*1.84-B*.94;B=B*1.84+.94*A;A=t}
+   let dist=b-.96+a*.76+.125*(n-1.2)+.033*Math.sin(12*a);
+   const power=Math.max(0,n-.4);
+   let field=power*power*Math.sqrt(power)*Math.exp(-14*dist*dist);
+   let gold=Math.max(0,1-3.9*Math.abs(a-.59))*.88+.12;
+   let i=4*(y*W+x),j=field*(.23+.8*a),p=(random()-.5)*6;
+   d[i]=8+8*n+j*(28+gold*72)+p;d[i+1]=12+10*n+j*(44+gold*15)+p;d[i+2]=26+16*n+j*(82-gold*45)+p;d[i+3]=255
+  }
  }
+ space.width=W;space.height=H;
  bg.putImageData(f,0,0);
  for(let k=0;k<Math.min(W*H/65,21000);k++){
   let x=random()*W,y=random()*H;
@@ -30,8 +47,9 @@ function nebula(){
  }
 }
 function fit(){
+ if(w===hero.clientWidth&&h===hero.clientHeight){scrollUpdate();requestOrbit();return}
  w=hero.clientWidth;h=hero.clientHeight;seed=1287;
- const r=Math.min(devicePixelRatio,1.7);stars.width=w*r;stars.height=h*r;ctx.setTransform(r,0,0,r,0,0);
+ const r=Math.min(devicePixelRatio,1.35,Math.sqrt(1500000/(w*h)));stars.width=w*r;stars.height=h*r;ctx.setTransform(r,0,0,r,0,0);
  nebula();glints=Array.from({length:Math.min(360,Math.round(w*h/3650))},(_,j)=>({x:random()*w,y:random()*h,z:random(),phase:random()*6.28,big:j%17===0}));
  scrollUpdate();run()
 }
@@ -41,26 +59,32 @@ function scrollUpdate(){
 }
 hero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/w-.5;my=(e.clientY+scrollY)/h-.5}});
 hero.onpointerleave=()=>mx=my=0;
+const rings=$('.rings');
+let starStamp=-Infinity;
 function draw(t){
  running=0;if(!visible||document.hidden||dialog.open)return;
  const still=reduced.matches;
  if(!still)running=requestAnimationFrame(draw);
- if(!still&&t-last<15)return;last=t;
- x+=((still?0:mx)-x)*.072;y+=((still?0:my)-y)*.072;
+ const dt=last?Math.max(0,Math.min(80,t-last)):16;last=t;
+ const follow=1-Math.exp(-dt*.011);
+ x+=((still?0:mx)-x)*follow;y+=((still?0:my)-y)*follow;
  let scroll=still?0:offset;
  system.style.transform='translate('+x*21+'px,'+(y*19+scroll*h*.29)+'px) scale('+(1+scroll*.27)+')';
  system.style.opacity=Math.max(0,1-scroll*1.33);
  advanceOrbits(t,x,y);
- if(!navState.paused)rock(t,x,y);
+
  const spinAngle=navState.phase*.195+navState.base*.18;
- $('.rings').style.transform='rotate('+(-23+x*2+scroll*11+spinAngle*38)+'deg)';
+ rings.style.transform='rotate('+(-23+x*2+scroll*11+spinAngle*38)+'deg)';
+ // Run the foreground at display refresh rate; limit only the ambient particles.
+ if(!still&&!navState.grab&&Math.abs(navState.speed)<.05&&t-starStamp<31)return;
+ starStamp=t;
  const swirl=Math.max(-1,Math.min(navState.speed*.109,1));
  ctx.clearRect(0,0,w,h);
  const time=t*.00064;
+ const cx=w<=760?w*.5:w*.685,cy=w<=760?h*.29:h*.46;
  for(const a of glints){
   let size=.4+a.z*1.09,c=a.phase+time*(.36+a.z*1.34),alpha=(.65+.33*Math.sin(c)),u=a.x-x*37*a.z+Math.cos(c*.32)*4,v=a.y-y*28*a.z+Math.sin(c*.48)*4+scroll*h*.16*a.z;
   const angle=spinAngle*(.18+a.z*.88),co=Math.cos(angle),si=Math.sin(angle);
-  const cx=innerWidth<=760?w*.5:w*.685,cy=innerWidth<=760?h*.29:h*.46;
   let du=u-cx,dv=v-cy;
   u=((du*co-dv*si+cx)%w+w)%w;v=((du*si+dv*co+cy)%h+h)%h;
   if(Math.abs(swirl)>.02){

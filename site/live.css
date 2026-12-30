@@ -56,3 +56,8 @@
 
 #detail:not(.still) .zoomArt.ready{cursor:none}
 #detail.still .zoomArt{cursor:zoom-in}
+
+/* Move already painted layers independently of the atmosphere and scene effects. */
+.depth canvas{will-change:transform}
+#detail[open] .haze{will-change:translate;filter:blur(36px)}
+#detail[open].diving .haze{filter:blur(16px)}

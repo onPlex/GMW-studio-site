@@ -28,39 +28,36 @@ window.liveArt=(()=>{
  function canvas(w,h){
   const c=document.createElement('canvas');c.width=w;c.height=h;return c
  }
- // Extend the ground behind a silhouette into its hidden margin. Only edge slivers can be exposed.
- function separate(base,definition,w,h){
-  const [bw,bh,...shapes]=definition;
-  let mask=canvas(w,h),m=mask.getContext('2d',{willReadFrequently:true}),back=base.getContext('2d',{willReadFrequently:true});
-  m.scale(w/bw,h/bh);
-  for(let [z,points] of shapes){
-   const cut=canvas(w,h),c=cut.getContext('2d');
-   m.clearRect(0,0,bw,bh);m.beginPath();for(let [u,v] of points)m.lineTo(u,v);m.closePath();m.fill();
-   c.drawImage(mask,0,0);c.globalCompositeOperation='source-in';c.drawImage(base,0,0);
-   c.globalCompositeOperation='source-over';layers.push({cut,z});
-  }
-  m.resetTransform();m.clearRect(0,0,w,h);
-  for(let {cut} of layers)m.drawImage(cut,0,0);
-  const a=m.getImageData(0,0,w,h).data,b=back.getImageData(0,0,w,h),data=new Uint32Array(b.data.buffer);
-  // Scan both directions, using the nearer sample along the row or column.
-  const dist=new Uint16Array(w*h);dist.fill(65535);
-  function scan(start,step,n){
-   let d=65535,color=0;
-   for(let j=0,jj=start;j<n;j++,jj+=step){
-    if(a[4*jj+3]<20){d=0;color=data[jj]}
-    else if(++d<dist[jj]){dist[jj]=d;data[jj]=color}
+ let pending=null;
+ function cancelBuild(){
+  if(pending){pending.abort();pending=null}
+ }
+ async function prepare(definition,w,h,generation){
+  if(!definition||location.protocol==='file:'||!window.Worker||!window.OffscreenCanvas||!window.createImageBitmap)return null;
+  const bitmap=await createImageBitmap(img);
+  if(serial!==generation){bitmap.close();return null}
+  return new Promise(resolve=>{
+   let job;
+   try{job=new Worker('site/planes.js')}catch{bitmap.close();resolve(null);return}
+   const timeout=setTimeout(()=>finish(null),4000);
+   function finish(result){
+    clearTimeout(timeout);job.terminate();
+    if(pending?.worker===job)pending=null;
+    resolve(result)
    }
-  }
-  for(let j=0;j<h;j++){scan(w*j,1,w);scan(w*j+w-1,-1,w)}
-  for(let j=0;j<w;j++){scan(j,w,h);scan((h-1)*w+j,-w,h)}
-  back.putImageData(b,0,0)
+   pending={worker:job,abort:()=>finish(null)};
+   job.onmessage=e=>finish(e.data);
+   job.onerror=e=>{e.preventDefault();finish(null)};
+   job.onmessageerror=()=>finish(null);
+   try{job.postMessage({bitmap,definition,w,h},[bitmap])}catch{bitmap.close();finish(null)}
+  })
  }
  function size(){
   if(!ready)return;
   ratio=img.naturalWidth/img.naturalHeight;
   const w=Math.min(img.clientWidth,img.clientHeight*ratio),h=w/ratio;
   depth.style.width=w+'px';depth.style.height=h+'px';
-  const res=Math.min(2,Math.max(1.3,devicePixelRatio),1520/w,1140/h);
+  const res=Math.min(2,Math.max(1.18,devicePixelRatio),1280/w,960/h);
   W=Math.max(1,Math.round(w*res));H=Math.max(1,Math.round(h*res));
   // Assigning a canvas size clears its contents, even when the value did not change.
   if(frame[0].width===W&&frame[0].height===H)return;
@@ -72,32 +69,63 @@ window.liveArt=(()=>{
   draw(frame[0].getContext('2d'),false);
   draw(frame[1].getContext('2d'),true)
  }
- function build(){
+ async function build(generation){
   // Bound the working surfaces to the screen. The original viewer still uses full resolution.
   const mobile=matchMedia('(max-width:760px), (max-height:510px) and (pointer:coarse)').matches;
-  const maxWidth=mobile?Math.min(1800,Math.max(1024,innerWidth*devicePixelRatio)):1800;
-  const s=Math.min(1,maxWidth/img.naturalWidth,1400/img.naturalHeight);
-  const w=Math.round(img.naturalWidth*s),h=Math.round(img.naturalHeight*s),base=canvas(w,h);
-  const c=base.getContext('2d',{willReadFrequently:true});c.drawImage(img,0,0,w,h);
+  const limit=mobile?Math.min(1450,Math.max(1024,innerWidth*devicePixelRatio)):Math.min(1800,Math.max(1280,innerWidth*.82*devicePixelRatio));
+  const s=Math.min(1,limit/img.naturalWidth,1400/img.naturalHeight);
+  const w=Math.round(img.naturalWidth*s),h=Math.round(img.naturalHeight*s);
+  const definition=paths[key];
+  const planes=await prepare(definition,w,h,generation).catch(()=>null);
+  if(serial!==generation||!dialog.open)return;
+  const base=canvas(w,h),c=base.getContext('2d',{willReadFrequently:true});
   layers=[];
-  if(paths[key]){try{separate(base,paths[key],w,h)}catch{layers=[];c.drawImage(img,0,0,w,h)}}
+  if(planes){
+   c.putImageData(planes[0],0,0);
+   layers=planes.slice(1).map((data,i)=>{
+    const cut=canvas(w,h);
+    cut.getContext('2d',{willReadFrequently:true}).putImageData(data,0,0);
+    return {cut,z:definition[i+2][0]}
+   })
+  }else{
+   c.drawImage(img,0,0,w,h);
+   if(definition)try{layers=separate(base,definition,w,h,canvas)}catch{c.drawImage(img,0,0,w,h)}
+  }
   frame=[canvas(1,1),canvas(1,1)];
   depth.replaceChildren(base,frame[0],...layers.map(l=>l.cut),frame[1]);depth.dataset.art=key;
   actors.mount(key,[base,...layers.map(q=>q.cut)],depth);ready=true;size();run()
  }
+ async function decodeArtwork(generation){
+  // Firefox may reject decode() during a source change even if the new image loads.
+  try{await img.decode()}catch{
+   if(generation!==serial)return;
+   if(!img.complete)await new Promise(resolve=>{
+    const settled=()=>{
+     img.removeEventListener('load',settled);
+     img.removeEventListener('error',settled);
+     resolve()
+    };
+    img.addEventListener('load',settled);img.addEventListener('error',settled)
+   });
+   if(generation===serial&&!img.naturalWidth){
+    await new Promise(resolve=>requestAnimationFrame(resolve));
+    if(generation===serial)await img.decode()
+   }
+  }
+ }
  async function load(i,k){
-  actors.clear();delete img.dataset.retry;const generation=++serial;if(pref!==reduced.matches)frozen=pref=reduced.matches;
-  cancelAnimationFrame(raf);surface.classList.remove('ready');ready=false;id=i;key=k;age=prior=tx=ty=x=y=0;aim=false;aimOpacity=0;px=py=.5;hit=[];dragged=false;down=null;sync();
+  cancelBuild();actors.clear();delete img.dataset.retry;const generation=++serial;if(pref!==reduced.matches)frozen=pref=reduced.matches;
+  cancelAnimationFrame(raf);surface.classList.remove('ready');ready=false;id=i;key=k;age=prior=painted=tx=ty=x=y=0;aim=false;aimOpacity=0;px=py=.5;hit=[];dragged=false;down=null;sync();
   glow.style.backgroundImage='url('+thumbs[k]+')';glow.style.translate='';
   mixer.pan(0);
   const status=$('.loadState');status.hidden=true;
   const waiting=setTimeout(()=>{if(generation===serial){status.textContent=txt('원화 불러오는 중','Loading artwork');status.hidden=false}},350);
-  try{await img.decode()}catch{
+  try{await decodeArtwork(generation)}catch{
    if(generation!==serial)return;
    status.textContent=txt('원화를 불러오지 못했습니다. 그림을 눌러 다시 시도하세요.','Artwork unavailable. Press the picture to retry.');
    status.hidden=false;img.src=thumbs[k];img.dataset.retry=k;return
   }finally{clearTimeout(waiting)}
-  if(generation===serial&&dialog.open){delete img.dataset.retry;status.hidden=true;build()}
+  if(generation===serial&&dialog.open){delete img.dataset.retry;status.hidden=true;build(generation)}
  }
 
  function draw(c,front){
@@ -260,24 +288,29 @@ window.liveArt=(()=>{
   }
  }
 
+ let painted=0;
  function tick(t){
   raf=0;
   if(!ready||!dialog.open||document.hidden||full.open||frozen)return;
   raf=requestAnimationFrame(tick);
-  if(flight||t-prior<1000/50)return;
+  if(flight)return;
   let dt=prior?Math.min(.08,(t-prior)/1000):.035;prior=t;age+=dt;
-  const blend=1-Math.exp(-dt*6.2);
+  const blend=1-Math.exp(-dt*12.5);
   x=lerp(x,.79*tx+.21*Math.sin(age*.73),blend);y=lerp(y,.8*ty+.2*Math.cos(age*.67),blend);
   const power=ease(age*1.7);
   depth.style.transform='translate3d('+(-x*6*power)+'px,'+(-y*4*power)+'px,0) rotateY('+(x*3.8*power)+'deg) rotateX('+(-y*3*power)+'deg)';
-  glow.style.translate=(x*26)+'px '+(y*19)+'px';
+  if(t-painted>=31||!painted)glow.style.translate=(x*26)+'px '+(y*19)+'px';
   const f=id===0?.009:id===3?.014:.005;
   const scale=layers.length&&[0,1,2,4,5,12].includes(id)?1+.026*power:1;
   depth.firstChild.style.transform='scale('+scale+')';
   for(let {cut,z} of layers)cut.style.transform='translate('+(-100*x*f*z*power)+'%,'+(-135*y*f*z*power)+'%) scale('+scale+')';
   hit=hit.filter(h=>age-h.t<1.32);
-  actors.tick(age,dt,x,scale);redraw();
-  surface.classList.add('ready')
+  // Always move the camera at display rate. Ambient paint can update independently.
+  if(t-painted>=31||!painted){
+   actors.tick(age,painted?Math.min(.08,(t-painted)/1000):dt,x,scale);
+   redraw();painted=t
+  }
+  if(!surface.classList.contains('ready'))surface.classList.add('ready')
  }
  function run(){cancelAnimationFrame(raf);prior=0;if(ready&&!frozen)raf=requestAnimationFrame(tick)}
  function sync(){
@@ -296,8 +329,8 @@ window.liveArt=(()=>{
   if(frozen||reduced.matches)return;
   const end=surface.getBoundingClientRect(),dx=start.left-end.left+(start.width-end.width)/2,dy=start.top-end.top+(start.height-end.height)/2;
   const factor=start.height/end.height;
-  surface.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+factor+')'},{transform:'none'}],{duration:580,easing:'cubic-bezier(.19,.76,.23,1)'});
-  for(const block of [$('.artTool'),$('.mini'),$('.details')])block.animate([{opacity:0},{opacity:1}],{duration:340,delay:160,fill:'backwards'})
+  surface.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+factor+')'},{transform:'none'}],{duration:400,easing:'cubic-bezier(.19,.76,.23,1)'});
+  for(const block of [$('.artTool'),$('.mini'),$('.details')])block.animate([{opacity:0},{opacity:1}],{duration:270,delay:95,fill:'backwards'})
 
  }
  function stop(value){frozen=value;sync();run();startMotif()}
@@ -322,6 +355,7 @@ window.liveArt=(()=>{
  surface.onclick=e=>{
   if(flight||closing||performance.now()<until||e.detail&&dragged)return;
   if(img.dataset.retry){img.src=media[key];load(id,key);return}if(frozen||!ready){$('.original').click();return}
+  painted=0;
   if(e.detail)locate(e);
   if(!actors.select(e.detail?px:.5,e.detail?py:.5,age,id,e.detail===0))tap(e.detail?px:.5,e.detail?py:.5)
  };
@@ -335,7 +369,7 @@ window.liveArt=(()=>{
  hold.onclick=()=>{stop(!frozen);effect('click')};
  reduced.addEventListener('change',()=>{if(pref!==reduced.matches)stop(pref=reduced.matches)});
  full.addEventListener('close',run);
- dialog.addEventListener('close',()=>{if(dialog.open)return;actors.clear();serial++;ready=false;cancelAnimationFrame(raf);depth.replaceChildren();layers=[];frame=[];surface.classList.remove('ready');mixer.pan(0)});
+ dialog.addEventListener('close',()=>{if(dialog.open)return;cancelBuild();actors.clear();serial++;ready=false;cancelAnimationFrame(raf);depth.replaceChildren();layers=[];frame=[];surface.classList.remove('ready');mixer.pan(0)});
  document.addEventListener('visibilitychange',run);
  new ResizeObserver(size).observe(img);sync();
  return {load,expand}
