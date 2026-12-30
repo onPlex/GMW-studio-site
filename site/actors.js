@@ -250,7 +250,7 @@ const actors=(()=>{
     if(d<1.45)arc(x,y,radius*(.4+grow*1.14),0,PI*2,color,.66*(1-p)**2,u*.0027)
    }
    if(visible&&o!==over&&o!==active){
-    const r=Math.min(14,Math.max(5,.013*u));
+    const r=Math.min(14,Math.max(5,Math.min(devicePixelRatio,2)*4,.013*u));
     arc(x,y,r*1.38,0,2*PI,'#070e1b',.68);arc(x,y,r*1.32,0,2*PI,'#fffefc',.84,1.5);
     arc(x,y,r*(.51+.11*sin(3*t+i)),0,2*PI,'#fff',1)
    }

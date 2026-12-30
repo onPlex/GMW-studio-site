@@ -62,10 +62,21 @@ window.liveArt=(()=>{
   depth.style.width=w+'px';depth.style.height=h+'px';
   const res=Math.min(2,Math.max(1.3,devicePixelRatio),1520/w,1140/h);
   W=Math.max(1,Math.round(w*res));H=Math.max(1,Math.round(h*res));
-  for(let c of frame){c.width=W;c.height=H}
+  // Assigning a canvas size clears its contents, even when the value did not change.
+  if(frame[0].width===W&&frame[0].height===H)return;
+  for(const c of frame){c.width=W;c.height=H}
+  redraw()
+ }
+ function redraw(){
+  if(!ready||frozen||!dialog.open||!W||!H)return;
+  draw(frame[0].getContext('2d'),false);
+  draw(frame[1].getContext('2d'),true)
  }
  function build(){
-  let s=Math.min(1,1800/img.naturalWidth,1400/img.naturalHeight);
+  // Bound the working surfaces to the screen. The original viewer still uses full resolution.
+  const mobile=matchMedia('(max-width:760px), (max-height:510px) and (pointer:coarse)').matches;
+  const maxWidth=mobile?Math.min(1800,Math.max(1024,innerWidth*devicePixelRatio)):1800;
+  const s=Math.min(1,maxWidth/img.naturalWidth,1400/img.naturalHeight);
   const w=Math.round(img.naturalWidth*s),h=Math.round(img.naturalHeight*s),base=canvas(w,h);
   const c=base.getContext('2d',{willReadFrequently:true});c.drawImage(img,0,0,w,h);
   layers=[];
@@ -265,7 +276,7 @@ window.liveArt=(()=>{
   depth.firstChild.style.transform='scale('+scale+')';
   for(let {cut,z} of layers)cut.style.transform='translate('+(-100*x*f*z*power)+'%,'+(-135*y*f*z*power)+'%) scale('+scale+')';
   hit=hit.filter(h=>age-h.t<1.32);
-  actors.tick(age,dt,x,scale);draw(frame[0].getContext('2d'),false);draw(frame[1].getContext('2d'),true);
+  actors.tick(age,dt,x,scale);redraw();
   surface.classList.add('ready')
  }
  function run(){cancelAnimationFrame(raf);prior=0;if(ready&&!frozen)raf=requestAnimationFrame(tick)}
@@ -319,6 +330,7 @@ window.liveArt=(()=>{
   e.preventDefault();actors.cycle(e.key==='ArrowDown'?1:-1,age)
  });
  surface.addEventListener('blur',()=>actors.hover(-1,0,age));
+ $('.places').addEventListener('click',redraw);
  $('.original').onclick=()=>zoom(img.src,img.alt);big.onclick=expand;
  hold.onclick=()=>{stop(!frozen);effect('click')};
  reduced.addEventListener('change',()=>{if(pref!==reduced.matches)stop(pref=reduced.matches)});

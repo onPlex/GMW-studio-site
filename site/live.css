@@ -22,7 +22,7 @@
 #detail .mini button:hover{opacity:1}
 #detail.diving :is(.artTool,.artSwitch){opacity:var(--copy,0)}
 #detail.still .motifs{display:none}
-#detail.wide .room{display:grid;grid-template-columns:100%;justify-items:center;gap:0;padding:10svh 3vw 2svh}
+#detail.wide .room{display:grid;grid-template-columns:100%;place-items:center;align-content:center;gap:0;padding:10svh 3vw 2svh}
 #detail.wide .details{display:none}
 #detail.wide .illustration{width:100%;max-width:170svh}
 #detail.wide .zoomArt img{max-height:76svh}
