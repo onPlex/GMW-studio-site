@@ -50,10 +50,18 @@ if(typeof document==='undefined'){
    const canvas=(w,h)=>new OffscreenCanvas(w,h);
    const base=canvas(w,h);
    base.getContext('2d',{willReadFrequently:true}).drawImage(bitmap,0,0,w,h);
+   // Keep a small, uncut copy for the blurred background. Reuse the same
+   // decode even when there is no silhouette to separate.
+   const scale=Math.min(1,192/Math.max(w,h));
+   const tiny=canvas(Math.max(1,Math.round(w*scale)),Math.max(1,Math.round(h*scale)));
+   const ctx=tiny.getContext('2d',{willReadFrequently:true});
+   ctx.drawImage(bitmap,0,0,tiny.width,tiny.height);
+   const preview=ctx.getImageData(0,0,tiny.width,tiny.height);
    bitmap.close();
-   const cuts=await separate(base,definition,w,h,canvas);
+   // Flat scenes also need off-thread WebP decoding and resampling.
+   const cuts=definition?await separate(base,definition,w,h,canvas):[];
    const planes=[base,...cuts.map(l=>l.cut)].map(c=>c.getContext('2d').getImageData(0,0,w,h));
-   self.postMessage(planes,planes.map(p=>p.data.buffer))
+   self.postMessage({planes,preview},[preview.data.buffer,...planes.map(p=>p.data.buffer)])
   }catch{self.postMessage(null)}
  }
 }

@@ -39,26 +39,51 @@ function flyThrough(i,rect,button){
  // compositing surfaces on the same frame or restyling the entire dialog.
  const copy=[details,$('.mini'),$('.artSwitch'),$('.artTool'),$('#detail .close')];
  const liftY=key==='sky'?13:key==='lamp'?-16:0;
+ // Advance even if frames are skipped or navigation interrupts the flight.
+ let phase=0;
+ function stage(next){
+  if(next<=phase)return;
+  if(phase<1&&next>=1)showRoom(i,true);
+  if(phase<2&&next>=2)dialog.classList.remove('launching');
+  if(phase<3&&next>=3)dialog.classList.remove('no-copy');
+  phase=next
+ }
+ // Give the browser fixed curves for the poster and controls. Its compositor
+ // can interpolate them at display refresh even while the effects canvas paints.
+ const animations=[];
+ function tween(el,frames,at,length){
+  const animation=el.animate(frames,{
+   duration:duration*length,delay:duration*at,fill:'both',
+   easing:'cubic-bezier(.33333,0,.66667,1)'
+  });
+  animation.startTime=start;
+  animations.push(animation)
+ }
+ let poster=false,controls=false;
  transit.reset=()=>{
-  for(const el of [shade,glow,veil,lead,...copy])el.style.opacity='';
-  for(const el of copy)el.style.translate='';
-  lead.style.transform=lead.style.clipPath=''
+  stage(3);
+  for(const animation of animations)animation.cancel();
+  shade.style.opacity=glow.style.opacity=lead.style.clipPath=''
  };
  function reveal(p){
-  shade.style.opacity=ease(p/.54);
-  if(p>.36)glow.style.opacity=.43*ease((p-.36)/.39);
-  if(p>.532){
-   const mask=ease((p-.532)/.22),remaining=1-ease((p-.586)/.363);
-   lead.style.opacity=mask;
-   lead.style.clipPath=mask===1?'none':artMask(key,mask);
-   lead.style.transform='translate3d('+(width>760?18*remaining:0)+'vw,'+(liftY*remaining)+'vh,0) scale('+(1+.76*remaining*passes[key][4])+')'
+  if(shade.style.opacity!=='1')shade.style.opacity=ease(p/.54);
+  if(p>.36&&glow.style.opacity!=='0.43')glow.style.opacity=.43*ease((p-.36)/.39);
+  if(!poster&&p>.44){
+   poster=true;
+   tween(lead,{opacity:[0,1]},.532,.22);
+   tween(lead,{transform:[
+    'translate3d('+(width>760?18:0)+'vw,'+liftY+'vh,0) scale('+(1+.76*passes[key][4])+')',
+    'translate3d(0,0,0) scale(1)'
+   ]},.586,.363)
   }
-  if(p>.68){
-   const opacity=ease((p-.68)/.297);
-   veil.style.opacity=opacity;
-   for(const el of copy){
-    el.style.opacity=opacity;el.style.translate='0 '+((1-opacity)*22)+'px'
-   }
+  if(p>.532&&lead.style.clipPath!=='none'){
+   const mask=ease((p-.532)/.22);
+   lead.style.clipPath=mask===1?'none':artMask(key,mask)
+  }
+  if(!controls&&p>.62){
+   controls=true;
+   tween(veil,{opacity:[0,1]},.68,.297);
+   for(const el of copy)tween(el,{opacity:[0,1],translate:['0 22px','0 0']},.68,.297)
   }
  }
  function tick(t){
@@ -67,6 +92,11 @@ function flyThrough(i,rect,button){
   const p=sat((t-start)/duration);
   if(p===1||reduced.matches||document.hidden){finishDive();return}
   transit.raf=requestAnimationFrame(tick);
+  if(phase<3&&t>start){
+   if(p>.265)stage(3);
+   else if(p>.15)stage(2);
+   else if(p>.026)stage(1)
+  }
   reveal(p);
   if(fromSpace)hero.style.opacity=1-ease(p/.51);
   const direction=composeShot(key,p,width,height),{v:approach,u:towards,a:flare,dx,dy,roll,magnify,cfg}=direction;

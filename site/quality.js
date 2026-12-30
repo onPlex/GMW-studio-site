@@ -15,17 +15,25 @@ const fxBudget=(()=>{
   tier=next;evidence=steady=0;
   document.documentElement.dataset.fx=profiles[tier].name
  }
- function reset(){previous=steady=evidence=0;source=''}
+ // Only aim for 90+ after observing a stream of real high-refresh frames.
+ // Keep the observation across camera changes, but let a 60 Hz power-saving
+ // mode take over without permanently penalising its regular 16.7 ms frames.
+ let fast=0,fastUntil=0;
+ function reset(){previous=steady=evidence=fast=fastUntil=0;source=''}
  function sample(now,scene){
   const dt=now-previous,switched=source!==scene;
   previous=now;source=scene;
-  if((scene==='sky'&&now<settle)||switched||dt<=0||dt>450||document.hidden||reduced.matches){
-   steady=evidence=0;return
+  if(switched||dt<=0||dt>450||document.hidden||reduced.matches){
+   steady=evidence=fast=0;return
   }
+  fast=dt<=11.8?Math.min(5,fast+1):Math.max(0,fast-1);
+  if(fast===5)fastUntil=now+1600;
+  if(scene==='sky'&&now<settle)return;
+  const highRefresh=now<fastUntil;
   // React faster during a short flight than during idle animation.
   // A single load hiccup must not permanently lower the quality.
-  if(dt>22){
-   steady=0;evidence+=dt>45?1.5:1;
+  if(dt>(highRefresh?13:22)){
+   steady=0;evidence+=dt>45?1.5:dt>22?1:.65;
    if(evidence>=(scene==='flight'?1.95:3.5)&&tier>0)change(tier-1)
   }else{
    evidence=Math.max(0,evidence-dt/420);

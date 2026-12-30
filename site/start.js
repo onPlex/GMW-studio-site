@@ -1,4 +1,10 @@
 lang(0);
+// Lay out the first title and controls with the home screen. No speculative
+// artwork requests here, including on metered connections.
+if(!reduced.matches){
+ populateRoom(index,true);
+ dialog.classList.add('sizing')
+}
 function oldAnchors(){
  const hash=location.hash.slice(1);
  if(['about','company','capability'].includes(hash))$('#studio').scrollIntoView({behavior:'instant'});

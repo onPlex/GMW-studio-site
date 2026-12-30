@@ -2,49 +2,35 @@
 const space=$('.dust'),stars=$('.stars'),ctx=stars.getContext('2d'),bg=space.getContext('2d');
 let w,h,running,last=0,mx=0,my=0,x=0,y=0,offset=0,glints=[],seed=1206,visible=true;
 function random(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
-const g=Float32Array.from({length:256*256},random);
-function noise(x,y){
- let X=Math.floor(x),Y=Math.floor(y),u=x-X,v=y-Y;
- u*=u*(3-2*u);v*=v*(3-2*v);
- const i=(X&255)+((Y&255)<<8),a=g[i]*(1-u)+g[(i+1)&65535]*u,b=g[(i+256)&65535]*(1-u)+g[(i+257)&65535]*u;
- return a*(1-v)+b*v
-}
-let skyRevision=0;
-async function nebula(){
+let skyRevision=0,skyWorker;
+function nebula(){
  const revision=++skyRevision;
- let localSeed=1287;
- const random=()=>{localSeed=(Math.imul(1664525,localSeed)+1013904223)>>>0;return localSeed/4294967296};
- // Spread procedural background generation across short tasks, including on rotation.
- let slice=performance.now();
+ skyWorker?.terminate();
  const W=Math.ceil(Math.min(w,800,Math.ceil(Math.sqrt(405000*w/h)))*Math.sqrt(fxBudget.current.pixels)),H=Math.floor(h*W/w);
- let f=bg.createImageData(W,H),d=f.data;
- const weights=Array.from({length:7},(_,k)=>.59**k);
- for(let y=0;y<H;y++){
-  if(performance.now()-slice>5){
-   if(window.scheduler?.yield)await window.scheduler.yield();
-   else await new Promise(resolve=>setTimeout(resolve,0));
-   if(revision!==skyRevision)return;
-   slice=performance.now()
-  }
-  for(let x=0;x<W;x++){
-   let a=x/W,b=y/H,A=a*5.4,B=b*4.2,n=0;
-   for(let k=0;k<7;k++){n+=noise(A,B)*weights[k];let t=A*1.84-B*.94;B=B*1.84+.94*A;A=t}
-   let dist=b-.96+a*.76+.125*(n-1.2)+.033*Math.sin(12*a);
-   const power=Math.max(0,n-.4);
-   let field=power*power*Math.sqrt(power)*Math.exp(-14*dist*dist);
-   let gold=Math.max(0,1-3.9*Math.abs(a-.59))*.88+.12;
-   let i=4*(y*W+x),j=field*(.23+.8*a),p=(random()-.5)*6;
-   d[i]=8+8*n+j*(28+gold*72)+p;d[i+1]=12+10*n+j*(44+gold*15)+p;d[i+2]=26+16*n+j*(82-gold*45)+p;d[i+3]=255
-  }
+ function paint(layer){
+  if(revision!==skyRevision)return;
+  space.width=W;space.height=H;bg.drawImage(layer,0,0)
  }
- space.width=W;space.height=H;
- bg.putImageData(f,0,0);
- for(let k=0;k<Math.min(W*H/65,21000);k++){
-  let x=random()*W,y=random()*H;
-  if(k%2)y=H*(.97-.76*x/W+(random()+random()+random()-1.5)*.235);
-  let a=random()**5;bg.fillStyle='rgba(255,243,215,'+(.06+a*.57)+')';
-  bg.fillRect(x,y,.38+random()*.98,.38+random()*.98)
+ async function fallback(){
+  const layer=document.createElement('canvas');
+  layer.width=W;layer.height=H;
+  await renderDust(layer,()=>revision===skyRevision);
+  paint(layer)
  }
+ if(location.protocol==='file:'||!window.Worker||!window.OffscreenCanvas)return fallback();
+ try{
+  const job=skyWorker=new Worker('site/dust.js');
+  function finish(bitmap){
+   job.terminate();
+   if(skyWorker===job)skyWorker=null;
+   if(bitmap){paint(bitmap);bitmap.close()}
+   else if(revision===skyRevision)fallback()
+  }
+  job.onmessage=e=>finish(e.data);
+  job.onmessageerror=()=>finish(null);
+  job.onerror=e=>{e.preventDefault();finish(null)};
+  job.postMessage([W,H])
+ }catch{fallback()}
 }
 let starPixels;
 function fitStars(){

@@ -43,7 +43,7 @@ window.liveArt=(()=>{
  }
  function prepare(name,w,h){
   const definition=paths[name];
-  if(!definition||!canPrepare)return null;
+  if(!canPrepare)return null;
   return new Promise(resolve=>{
    let job;
    try{job=new Worker('site/planes.js')}catch{resolve(null);return}
@@ -80,7 +80,7 @@ window.liveArt=(()=>{
  }
  document.addEventListener('visibilitychange',()=>{if(document.hidden)discardWarm()});
  function size(){
-  if(!ready)return;
+  if(!ready||dialog.classList.contains('launching'))return;
   ratio=img.naturalWidth/img.naturalHeight;
   const w=Math.min(img.clientWidth,img.clientHeight*ratio),h=w/ratio;
   depth.style.width=w+'px';depth.style.height=h+'px';
@@ -106,14 +106,16 @@ window.liveArt=(()=>{
   }else{
    discardWarm();prepared=prepare(key,w,h)
   }
-  const planes=await prepared;
+  const result=await prepared,planes=result?.planes;
   // Leave the dialog's opening frames to the camera. The poster is already
   // decoded and remains visible while the interactive layers are prepared.
   if(flight){
-   const wait=90-(performance.now()-flight.start);
+   const wait=210-(performance.now()-flight.start);
    if(wait>0)await new Promise(resolve=>setTimeout(resolve,wait))
   }
   if(serial!==generation||!dialog.open)return;
+  if(result?.preview)paintPreview(key,result.preview);
+  else fallbackHaze(key);
   const base=canvas(w,h),c=base.getContext('2d',{willReadFrequently:true});
   layers=[];
   if(planes){
@@ -168,7 +170,7 @@ window.liveArt=(()=>{
   prepareHaze(k);glow.style.translate='';
   mixer.pan(0);
   const status=$('.loadState');status.hidden=true;
-  const waiting=setTimeout(()=>{if(generation===serial){status.textContent=txt('원화 불러오는 중','Loading artwork');status.hidden=false}},350);
+  const waiting=setTimeout(()=>{if(generation===serial){fallbackHaze(k);status.textContent=txt('원화 불러오는 중','Loading artwork');status.hidden=false}},350);
   try{await decodeArtwork(generation)}catch{
    if(generation!==serial)return;
    status.textContent=txt('원화를 불러오지 못했습니다. 그림을 눌러 다시 시도하세요.','Artwork unavailable. Press the picture to retry.');

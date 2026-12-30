@@ -7,28 +7,34 @@ glow.append(hazeMap);
 let hazeName='',hazeImage=null,hazeTimer;
 function rasterHaze(){
  const photo=hazeImage;
- if(!photo?.naturalWidth||!photo.complete)return;
+ if(!photo)return;
  const scale=Math.min(1,224/Math.max(innerWidth,innerHeight));
  const w=hazeMap.width=Math.max(1,Math.round(innerWidth*scale));
  const h=hazeMap.height=Math.max(1,Math.round(innerHeight*scale));
- const cover=Math.max(w/photo.naturalWidth,h/photo.naturalHeight);
+ const cover=Math.max(w/photo.width,h/photo.height);
  const radius=Math.max(2.5,32*scale),margin=Math.ceil(radius*2);
  // Overscan avoids a dark transparent fringe near the edges.
  const zoom=cover*(1+2*margin/Math.min(w,h));
  hazePen.filter='blur('+radius+'px)';
- hazePen.drawImage(photo,-margin,-margin,photo.naturalWidth*zoom,photo.naturalHeight*zoom);
+ hazePen.drawImage(photo,-margin,-margin,photo.width*zoom,photo.height*zoom);
  glow.classList.add('baked')
 }
 function prepareHaze(name){
  if(name===hazeName)return;
- hazeName=name;
+ hazeName=name;hazeImage=null;
  glow.classList.remove('baked');
- glow.style.backgroundImage='url('+thumbs[name]+')';
- if(!hazePen||!('filter' in hazePen))return;
- const photo=hazeImage=new Image();
- photo.decoding='async';
- photo.onload=()=>{if(hazeImage===photo)rasterHaze()};
- photo.src=thumbs[name]
+ glow.style.backgroundImage='';
+ if(!hazePen||!('filter' in hazePen))fallbackHaze(name)
+}
+function fallbackHaze(name){
+ if(hazeName===name)glow.style.backgroundImage='url('+thumbs[name]+')'
+}
+function paintPreview(name,preview){
+ if(hazeName!==name||!hazePen||!('filter' in hazePen))return;
+ const tiny=hazeImage=document.createElement('canvas');
+ tiny.width=preview.width;tiny.height=preview.height;
+ tiny.getContext('2d').putImageData(preview,0,0);
+ rasterHaze()
 }
 addEventListener('resize',()=>{
  clearTimeout(hazeTimer);
@@ -71,10 +77,10 @@ function swipe(area,go){
 }
 swipe($('.mini'),d=>travel(d));
 let preparedRoom=null;
-function populateRoom(i){
+function populateRoom(i,measure=false){
  let p=projects[i],c=catalog[i],url=p[7],link=$('.watch');
  dialog.style.setProperty('--tint',c.color);dialog.dataset.id=c.id;
- if(!dialog.open)prepareHaze(p[0]);
+ if(!measure&&!dialog.open)prepareHaze(p[0]);
  $('.details .sigil').innerHTML=symbol(i);
  $('.details small').textContent=p[2];$('#title').textContent=p[3+en];$('.details p').textContent=p[5+en];
  link.href=url?(url===channel?channel:'https://www.youtube.com/watch?v='+url):'mailto:frosrain@naver.com?subject='+encodeURIComponent('['+p[3+en]+'] '+txt('협업 문의','Collaboration'));
@@ -94,9 +100,9 @@ function showRoom(i,diving=false){
  }else{
   populateRoom(i);present(i)
  }
- preparedRoom=null;dialog.classList.remove('primed');
+ preparedRoom=null;dialog.classList.remove('primed','sizing');
  $('.nextRoom').hidden=roomList.length<2;
- if(dialog.open)dialog.scrollTop=0;
+ if(dialog.open&&!diving)dialog.scrollTop=0;
  startMotif();
  if(!reduced.matches&&!diving){
   $('.details').animate([{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],{duration:580,delay:130,fill:'backwards',easing:'ease-out'});
@@ -111,7 +117,7 @@ function travel(dir){
 }
 function closeRoom(){
  if(closing)return;if(dialog.classList.contains('wide')){liveArt.expand();return}finishDive();closing=true;
- const end=()=>{dialog.close();closing=false;mix()};
+ const end=()=>{dialog.scrollTop=0;dialog.close();closing=false;mix()};
  if(reduced.matches){end();return}
  const dest=dialog.style.getPropertyValue('--origin');
  dialog.animate([{clipPath:'circle(76% at 50% 50%)',opacity:1},{clipPath:'circle(24% at '+dest+')',opacity:.89,offset:.63},{clipPath:'circle(0% at '+dest+')',opacity:.4}],{duration:355,easing:'cubic-bezier(.47,.04,.32,.99)'}).finished.then(end,end)
@@ -126,12 +132,19 @@ function openProject(i,source){
  const diving=(fromSpace||tile)&&!reduced.matches;
  if(diving){
   dialog.classList.add('diving');
-  dialog.style.setProperty('--flight-time',passes[catalog[i].motion][0]*(fromSpace ? .72 : .54)+'ms')
+  dialog.style.setProperty('--flight-time',passes[catalog[i].motion][0]*(fromSpace ? .72 : .54)+'ms');
+  // Open only the portal. The artwork has no visible pixels until 53% of
+  // the transition. Lay out its controls in stages under the moving camera.
+  detailID=i;
+  $('#title').textContent=projects[i][3+en];
+  if(!preparedRoom||preparedRoom.i!==i||preparedRoom.en!==en)dialog.classList.add('launching','no-copy');
+  dialog.showModal();
+  flyThrough(i,rect,source)
+ }else{
+  showRoom(i,false);dialog.showModal()
  }
- // Populate while hidden; opening the native dialog then needs a single layout.
- showRoom(i,diving);dialog.showModal();dialog.scrollTop=0;mix();effect('open');
- if(diving)flyThrough(i,rect,source);
- else if(!reduced.matches)dialog.animate([{clipPath:'circle(1% at '+dialog.style.getPropertyValue('--origin')+')'},{clipPath:'circle(150% at '+dialog.style.getPropertyValue('--origin')+')'}],{duration:480,easing:'cubic-bezier(.17,.63,.24,1)'});
+ mix();effect('open');
+ if(!diving&&!reduced.matches)dialog.animate([{clipPath:'circle(1% at '+dialog.style.getPropertyValue('--origin')+')'},{clipPath:'circle(150% at '+dialog.style.getPropertyValue('--origin')+')'}],{duration:480,easing:'cubic-bezier(.17,.63,.24,1)'});
 }
 $('#detail .close').onclick=closeRoom;
 dialog.oncancel=e=>{e.preventDefault();closeRoom()};
