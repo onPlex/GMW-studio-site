@@ -3,17 +3,24 @@ const rail=$('.rail'),full=$('#enlarged');
 const extras=catalog.map(item=>item.gallery);
 const entries=showcase.flatMap(i=>[projects[i][0],...(extras[i]||[])].map((name,n)=>({name,i,n})));
 let pos=0;
-function present(i,n=0){
+function present(i,n=0,preparing=false){
  const items=[projects[i][0],...(extras[i]||[])],mini=$('.mini');
  mini.replaceChildren();
  function set(k){
-  const img=$('.zoomArt img');if(!reduced.matches)img.animate([{opacity:.48,transform:'scale(.97)'},{opacity:1,transform:'scale(1)'}],{duration:reduced.matches?0:420});const [w,h]=dimensions[items[k]];img.width=w;img.height=h;img.src=media[items[k]];window.liveArt?.load(i,items[k]);img.alt=projects[i][en+3]+' '+(k+1);
+  const img=$('.zoomArt img');
+  if(!preparing&&!reduced.matches&&!dialog.classList.contains('diving')){
+   img.animate([{opacity:.48,transform:'scale(.97)'},{opacity:1,transform:'scale(1)'}],{duration:420})
+  }
+  const [w,h]=dimensions[items[k]];
+  img.width=w;img.height=h;img.src=media[items[k]];
+  if(!preparing)window.liveArt?.load(i,items[k]);
+  img.alt=projects[i][en+3]+' '+(k+1);
   all('.mini button').forEach((b,j)=>b.setAttribute('aria-pressed',j===k))
  }
  if(items.length>1)items.forEach((key,j)=>{
   let b=document.createElement('button');b.innerHTML='<img alt="'+(j+1)+'" src="'+thumbs[key]+'">';b.setAttribute('aria-label',projects[i][en+3]+txt(' 원화 ',' artwork ')+(j+1));b.onclick=()=>{set(j);effect('page')};mini.append(b)
  });
- set(n)
+ set(n);preparing=false
 }
 function zoom(src,alt){const pic=$('#enlarged img');pic.src=src;pic.alt=alt;full.showModal();effect('open')}
 

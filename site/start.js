@@ -9,3 +9,10 @@ function oldAnchors(){
 }
 addEventListener('hashchange',oldAnchors);
 addEventListener('load',oldAnchors);
+
+// Give the first paint and input priority over preparing the featured artwork.
+addEventListener('load',()=>{
+ const prime=()=>liveArt.prime();
+ if(window.requestIdleCallback)requestIdleCallback(prime,{timeout:1200});
+ else setTimeout(prime,320)
+},{once:true});

@@ -28,18 +28,26 @@ window.liveArt=(()=>{
  function canvas(w,h){
   const c=document.createElement('canvas');c.width=w;c.height=h;return c
  }
- let pending=null;
+ // Only the featured scene gets a speculative job. A real selection takes
+ // ownership of it or cancels it, and the cache expires even if never used.
+ let pending=null,warm=null;
+ const canPrepare=location.protocol!=='file:'&&window.Worker&&window.OffscreenCanvas&&window.createImageBitmap;
  function cancelBuild(){
   if(pending){pending.abort();pending=null}
  }
- async function prepare(definition,w,h,generation){
-  if(!definition||location.protocol==='file:'||!window.Worker||!window.OffscreenCanvas||!window.createImageBitmap)return null;
-  const bitmap=await createImageBitmap(img);
-  if(serial!==generation){bitmap.close();return null}
+ function planeSize(width,height){
+  const mobile=matchMedia('(max-width:760px), (max-height:510px) and (pointer:coarse)').matches;
+  const limit=mobile?Math.min(1450,Math.max(1024,innerWidth*devicePixelRatio)):Math.min(1800,Math.max(1280,innerWidth*.82*devicePixelRatio));
+  const scale=Math.min(1,Math.min(limit,fxBudget.current.surface)/width,1400/height);
+  return [Math.round(width*scale),Math.round(height*scale)]
+ }
+ function prepare(name,w,h){
+  const definition=paths[name];
+  if(!definition||!canPrepare)return null;
   return new Promise(resolve=>{
    let job;
-   try{job=new Worker('site/planes.js')}catch{bitmap.close();resolve(null);return}
-   const timeout=setTimeout(()=>finish(null),4000);
+   try{job=new Worker('site/planes.js')}catch{resolve(null);return}
+   const timeout=setTimeout(()=>finish(null),4500);
    function finish(result){
     clearTimeout(timeout);job.terminate();
     if(pending?.worker===job)pending=null;
@@ -49,15 +57,34 @@ window.liveArt=(()=>{
    job.onmessage=e=>finish(e.data);
    job.onerror=e=>{e.preventDefault();finish(null)};
    job.onmessageerror=()=>finish(null);
-   try{job.postMessage({bitmap,definition,w,h},[bitmap])}catch{bitmap.close();finish(null)}
+   try{job.postMessage({url:new URL(media[name],document.baseURI).href,definition,w,h})}catch{finish(null)}
   })
  }
+ function discardWarm(){
+  if(!warm)return;
+  clearTimeout(warm.timer);warm=null;
+  cancelBuild()
+ }
+ async function prime(){
+  const link=navigator.connection;
+  if(!canPrepare||reduced.matches||link?.saveData||/2g|3g/.test(link?.effectiveType||''))return;
+  const name=catalog[index].image;
+  if(name!=='kikiImg-1'||serial||warm||document.hidden||dialog.open||scrollY>innerHeight*.5)return;
+  const source=new Image();
+  source.fetchPriority='low';source.decoding='async';source.src=media[name];
+  try{await source.decode()}catch{return}
+  if(serial||document.hidden||dialog.open||reduced.matches||catalog[index].image!==name||scrollY>innerHeight*.5)return;
+  const [w,h]=planeSize(source.naturalWidth,source.naturalHeight);
+  warm={name,w,h,source,result:prepare(name,w,h),timer:setTimeout(discardWarm,30000)};
+  primeRoom(index)
+ }
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)discardWarm()});
  function size(){
   if(!ready)return;
   ratio=img.naturalWidth/img.naturalHeight;
   const w=Math.min(img.clientWidth,img.clientHeight*ratio),h=w/ratio;
   depth.style.width=w+'px';depth.style.height=h+'px';
-  const res=Math.min(2,Math.max(1.18,devicePixelRatio),1280/w,960/h);
+  const res=Math.min(2,Math.max(1.18,devicePixelRatio),1280/w,960/h)*Math.sqrt(fxBudget.current.pixels);
   W=Math.max(1,Math.round(w*res));H=Math.max(1,Math.round(h*res));
   // Assigning a canvas size clears its contents, even when the value did not change.
   if(frame[0].width===W&&frame[0].height===H)return;
@@ -71,12 +98,21 @@ window.liveArt=(()=>{
  }
  async function build(generation){
   // Bound the working surfaces to the screen. The original viewer still uses full resolution.
-  const mobile=matchMedia('(max-width:760px), (max-height:510px) and (pointer:coarse)').matches;
-  const limit=mobile?Math.min(1450,Math.max(1024,innerWidth*devicePixelRatio)):Math.min(1800,Math.max(1280,innerWidth*.82*devicePixelRatio));
-  const s=Math.min(1,limit/img.naturalWidth,1400/img.naturalHeight);
-  const w=Math.round(img.naturalWidth*s),h=Math.round(img.naturalHeight*s);
+  const [w,h]=planeSize(img.naturalWidth,img.naturalHeight);
   const definition=paths[key];
-  const planes=await prepare(definition,w,h,generation).catch(()=>null);
+  let prepared;
+  if(warm&&warm.name===key&&w===warm.w&&h===warm.h){
+   clearTimeout(warm.timer);prepared=warm.result;warm=null
+  }else{
+   discardWarm();prepared=prepare(key,w,h)
+  }
+  const planes=await prepared;
+  // Leave the dialog's opening frames to the camera. The poster is already
+  // decoded and remains visible while the interactive layers are prepared.
+  if(flight){
+   const wait=90-(performance.now()-flight.start);
+   if(wait>0)await new Promise(resolve=>setTimeout(resolve,wait))
+  }
   if(serial!==generation||!dialog.open)return;
   const base=canvas(w,h),c=base.getContext('2d',{willReadFrequently:true});
   layers=[];
@@ -95,7 +131,13 @@ window.liveArt=(()=>{
    layers=cuts
   }else{
    c.drawImage(img,0,0,w,h);
-   if(definition)try{layers=separate(base,definition,w,h,canvas)}catch{c.drawImage(img,0,0,w,h)}
+   if(definition){
+    const valid=()=>generation===serial&&dialog.open;
+    let cuts=[];
+    try{cuts=await separate(base,definition,w,h,canvas,valid)}catch{if(valid())c.drawImage(img,0,0,w,h)}
+    if(!valid())return;
+    layers=cuts
+   }
   }
   frame=[canvas(1,1),canvas(1,1)];
   depth.replaceChildren(base,frame[0],...layers.map(l=>l.cut),frame[1]);depth.dataset.art=key;
@@ -120,7 +162,8 @@ window.liveArt=(()=>{
   }
  }
  async function load(i,k){
-  cancelBuild();actors.clear();delete img.dataset.retry;const generation=++serial;if(pref!==reduced.matches)frozen=pref=reduced.matches;
+  if(warm?.name!==k){discardWarm();cancelBuild()}
+  actors.clear();delete img.dataset.retry;const generation=++serial;if(pref!==reduced.matches)frozen=pref=reduced.matches;
   cancelAnimationFrame(raf);surface.classList.remove('ready');ready=false;id=i;key=k;age=prior=painted=tx=ty=x=y=0;aim=false;aimOpacity=0;px=py=.5;hit=[];dragged=false;down=null;sync();
   glow.style.backgroundImage='url('+thumbs[k]+')';glow.style.translate='';
   mixer.pan(0);
@@ -227,7 +270,7 @@ window.liveArt=(()=>{
    halo(W*(.5+x*.37),H*(.5+y*.38),.32*u,id===4?'#56759b':ink,.115+burst*.08)
   }
   // Two independent fields bracket the original subject planes.
-  const count=id===0?(front?44:132):id===4?11:id===10?21:id===5?13:id===12?23:26;
+  const count=fxBudget.count(id===0?(front?44:132):id===4?11:id===10?21:id===5?13:id===12?23:26);
   for(let j=0;j<count;j++){
    const i=j+(front?301:0),z=.2+.8*rnd(i+80),p=rnd(i),q=rnd(i+38),angle=i+t*z;
    const d=front?1:-.48,r=u*(front?.008:.004)*z,alpha=(.45+.22*s(i+t*2))*z;
@@ -278,8 +321,8 @@ window.liveArt=(()=>{
    if(id===2||id===6||id===9)beam(A+x*u*.2,A,u*(.06+e*.14),b+.32,ink,v*.9);
    if(id===11||id===13)for(let j=0;j<9;j++)line([[A+u*(j-4)*.026,B],[A+u*(j-4)*.026,B-u*.22*rnd(j+17)*s(pi*p)]],j%2?'#ffb06b':ink,v,.01);
    halo(A,B,u*(.18+e*.18),ink,v*(id===4?.8:.53));
-   for(let j=0;j<30;j++){
-    const angle=tau*j/30+.4*rnd(j),len=u*(.065+rnd(j+12)*.39)*e,r=u*(.004+.012*rnd(j))*v;
+   for(let j=0,n=fxBudget.count(30);j<n;j++){
+    const angle=tau*j/n+.4*rnd(j),len=u*(.065+rnd(j+12)*.39)*e,r=u*(.004+.012*rnd(j))*v;
     let a=A+co(angle)*len,b=B+s(angle)*len+(id===0||id===10?u*p*p*.37:-u*p*.07);
     if(id===4){
      line([[A,B],[lerp(A,a,.31)+rnd(j)*u*.036,lerp(B,b,.31)],[a,b]],j%4?ink:'#accaef',v,.004*v)
@@ -300,19 +343,20 @@ window.liveArt=(()=>{
   if(!ready||!dialog.open||document.hidden||full.open||frozen)return;
   raf=requestAnimationFrame(tick);
   if(flight)return;
+  fxBudget.sample(t,'art');
   let dt=prior?Math.min(.08,(t-prior)/1000):.035;prior=t;age+=dt;
   const blend=1-Math.exp(-dt*12.5);
   x=lerp(x,.79*tx+.21*Math.sin(age*.73),blend);y=lerp(y,.8*ty+.2*Math.cos(age*.67),blend);
   const power=ease(age*1.7);
   depth.style.transform='translate3d('+(-x*6*power)+'px,'+(-y*4*power)+'px,0) rotateY('+(x*3.8*power)+'deg) rotateX('+(-y*3*power)+'deg)';
-  if(t-painted>=31||!painted)glow.style.translate=(x*26)+'px '+(y*19)+'px';
+  if(t-painted>=fxBudget.current.paint||!painted)glow.style.translate=(x*26)+'px '+(y*19)+'px';
   const f=id===0?.009:id===3?.014:.005;
   const scale=layers.length&&[0,1,2,4,5,12].includes(id)?1+.026*power:1;
   depth.firstChild.style.transform='scale('+scale+')';
   for(let {cut,z} of layers)cut.style.transform='translate('+(-100*x*f*z*power)+'%,'+(-135*y*f*z*power)+'%) scale('+scale+')';
   hit=hit.filter(h=>age-h.t<1.32);
   // Always move the camera at display rate. Ambient paint can update independently.
-  if(t-painted>=31||!painted){
+  if(t-painted>=fxBudget.current.paint||!painted){
    actors.tick(age,painted?Math.min(.08,(t-painted)/1000):dt,x,scale);
    redraw();painted=t
   }
@@ -375,8 +419,8 @@ window.liveArt=(()=>{
  hold.onclick=()=>{stop(!frozen);effect('click')};
  reduced.addEventListener('change',()=>{if(pref!==reduced.matches)stop(pref=reduced.matches)});
  full.addEventListener('close',run);
- dialog.addEventListener('close',()=>{if(dialog.open)return;cancelBuild();actors.clear();serial++;ready=false;cancelAnimationFrame(raf);depth.replaceChildren();layers=[];frame=[];surface.classList.remove('ready');mixer.pan(0)});
+ dialog.addEventListener('close',()=>{if(dialog.open)return;discardWarm();cancelBuild();actors.clear();serial++;ready=false;cancelAnimationFrame(raf);depth.replaceChildren();layers=[];frame=[];surface.classList.remove('ready');mixer.pan(0)});
  document.addEventListener('visibilitychange',run);
  new ResizeObserver(size).observe(img);sync();
- return {load,expand}
+ return {load,expand,prime}
 })();

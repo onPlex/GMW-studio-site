@@ -6,9 +6,9 @@ let motion=0,clocked=0;
 function paintMotif(t){
  motion=0;if(dialog.classList.contains('still')||!dialog.open||document.hidden||full.open)return;
  if(!reduced.matches)motion=requestAnimationFrame(paintMotif);
- if(!reduced.matches&&((flight&&t-flight.start<flight.duration*.65)||t-clocked<31))return;
+ if(!reduced.matches&&((flight&&t-flight.start<flight.duration*.74)||t-clocked<fxBudget.current.ambient))return;
  clocked=t;
- const w=innerWidth,h=innerHeight,d=Math.min(1.25,devicePixelRatio,Math.sqrt(940000/(w*h))),time=reduced.matches?1:t*.00055;
+ const w=innerWidth,h=innerHeight,d=Math.min(1.25,devicePixelRatio,Math.sqrt(940000/(w*h)))*Math.sqrt(fxBudget.current.pixels),time=reduced.matches?1:t*.00055;
  if(veil.width!==Math.floor(w*d)||veil.height!==Math.floor(h*d)){veil.width=w*d;veil.height=h*d;pen.setTransform(d,0,0,d,0,0)}
  const C=pen,mode=catalog[detailID].motion;
  C.clearRect(0,0,w,h);
@@ -17,7 +17,7 @@ function paintMotif(t){
  const path=(draw,alpha)=>{C.globalAlpha=alpha;C.beginPath();draw();C.stroke()};
  if(mode==='beat'||mode==='song'||mode==='stage'){
   for(let i=0;i<11;i++)path(()=>{
-   for(let X=0;X<=w+2;X+=3){
+   for(let X=0;X<=w+2;X+=3/fxBudget.current.pixels){
     let u=X/w,beat=Math.sin(u*14+time*1.4+i*.12)*Math.sin(7*u+time*.7),y=.89+.048*beat+.008*i;
     if(mode==='beat')y+=Math.exp(-90*Math.pow(u-.36,2))*.085*Math.sin(X*.15+time*4);
     else y+=.038*Math.sin(X*.026+i*.43-time);
@@ -49,7 +49,7 @@ function paintMotif(t){
   let grad=C.createRadialGradient(w*.33,h*.29,1,w*.33,h*.29,w*.39);grad.addColorStop(0,catalog[detailID].color);grad.addColorStop(1,'transparent');
   C.save();C.globalAlpha=.36+Math.cos(time*2)*.15;C.fillStyle=grad;C.fillRect(0,0,w,h);C.restore()
  }
- for(let j=0;j<(mode==='snow'?168:84);j++){
+ for(let j=0,n=fxBudget.count(mode==='snow'?168:84);j<n;j++){
   let {u,v,z,a}=moteSet[j],px=u*w+Math.sin(time*z+a)*26,py=((v+(mode==='snow'?1:-1)*time*z*.072)%1+1)%1*h,r=(j%7===0?3.5:1.6)*z;
   C.globalAlpha=(.31+Math.sin(time*1.8+a)*.18)*z;
   if(px>w*.62&&py<h*.8&&py>h*.18)C.globalAlpha*=.37;

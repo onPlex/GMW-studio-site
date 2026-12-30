@@ -36,8 +36,8 @@ function swipe(area,go){
  area.addEventListener('touchend',e=>{if(!start)return;let a=e.changedTouches[0],dx=a.clientX-start.clientX,dy=a.clientY-start.clientY;if(Math.abs(dx)>38&&Math.abs(dx)>Math.abs(dy)*1.4){until=performance.now()+300;go(-Math.sign(dx))}start=null},{passive:true})
 }
 swipe($('.mini'),d=>travel(d));
-function showRoom(i,diving=false){
- detailID=i;
+let preparedRoom=null;
+function populateRoom(i){
  let p=projects[i],c=catalog[i],url=p[7],link=$('.watch');
  dialog.style.setProperty('--tint',c.color);dialog.dataset.id=c.id;
  glow.style.backgroundImage='url('+thumbs[p[0]]+')';
@@ -46,13 +46,29 @@ function showRoom(i,diving=false){
  link.href=url?(url===channel?channel:'https://www.youtube.com/watch?v='+url):'mailto:frosrain@naver.com?subject='+encodeURIComponent('['+p[3+en]+'] '+txt('협업 문의','Collaboration'));
  link.querySelector('span').textContent=url?(url===channel?txt('공식 유튜브 채널','Official YouTube channel'):txt('관련 영상 보기','Watch on YouTube')):txt('협업 문의','Contact us');
  setDestinations(c,link,url);
+}
+function primeRoom(i){
+ if(dialog.open||preparedRoom)return;
+ populateRoom(i);present(i,0,true);
+ preparedRoom={i,en};
+ dialog.classList.add('primed')
+}
+function showRoom(i,diving=false){
+ detailID=i;
+ if(preparedRoom?.i===i&&preparedRoom.en===en){
+  liveArt.load(i,catalog[i].image)
+ }else{
+  populateRoom(i);present(i)
+ }
+ preparedRoom=null;dialog.classList.remove('primed');
  $('.nextRoom').hidden=roomList.length<2;
- present(i);dialog.scrollTop=0;startMotif();
+ if(dialog.open)dialog.scrollTop=0;
+ startMotif();
  if(!reduced.matches&&!diving){
   $('.details').animate([{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],{duration:580,delay:130,fill:'backwards',easing:'ease-out'});
   glow.animate([{opacity:.18,transform:'scale(1.5)'},{opacity:.43,transform:'scale(1.16)'}],{duration:870,easing:'ease-out'});
  }
- mix()
+ if(dialog.open)mix()
 }
 function travel(dir){
  if(closing||roomList.length<2)return;finishDive();
@@ -78,7 +94,8 @@ function openProject(i,source){
   dialog.classList.add('diving');
   dialog.style.setProperty('--flight-time',passes[catalog[i].motion][0]*(fromSpace ? .72 : .54)+'ms')
  }
- dialog.showModal();showRoom(i,diving);effect('open');
+ // Populate while hidden; opening the native dialog then needs a single layout.
+ showRoom(i,diving);dialog.showModal();dialog.scrollTop=0;mix();effect('open');
  if(diving)flyThrough(i,rect,source);
  else if(!reduced.matches)dialog.animate([{clipPath:'circle(1% at '+dialog.style.getPropertyValue('--origin')+')'},{clipPath:'circle(150% at '+dialog.style.getPropertyValue('--origin')+')'}],{duration:480,easing:'cubic-bezier(.17,.63,.24,1)'});
 }

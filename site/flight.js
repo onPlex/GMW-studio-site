@@ -14,8 +14,14 @@ function flyThrough(i,rect,button){
  const width=innerWidth,height=innerHeight,R=Math.hypot(width,height);
  const px=rect.x+rect.width*.5,py=rect.y+rect.height*.5;
  // Only the particle buffer is budgeted. Art, text and the hero stay at native resolution.
- const scale=Math.min(1.35,devicePixelRatio,Math.sqrt(800000/(width*height)));
- warp.width=width*scale;warp.height=height*scale;brush.setTransform(scale,0,0,scale,0,0);
+ let pixels;
+ function fitEffects(){
+  pixels=fxBudget.current.pixels;
+  const scale=Math.min(1.35,devicePixelRatio,Math.sqrt(800000/(width*height)))*Math.sqrt(pixels);
+  warp.width=width*scale;warp.height=height*scale;
+  brush.setTransform(warp.width/width,0,0,warp.height/height,0,0)
+ }
+ fitEffects();
  warp.style.visibility='';passage.hidden=false;lift.querySelector('img').src=objectImages[catalog[i].sculpture];
  const side=Math.max(rect.width,Math.min(width,height)*.75);
  lift.style.width=side+'px';
@@ -27,7 +33,7 @@ function flyThrough(i,rect,button){
  flight=transit;
  hero.style.transformOrigin=px+'px '+(py+scrollY)+'px';
  const lead=$('.zoomArt img'),details=$('.details');
- for(const el of [lead,glow,details,room])el.getAnimations().forEach(a=>a.cancel());
+
 
  // Update only the layers being revealed, without allocating all their
  // compositing surfaces on the same frame or restyling the entire dialog.
@@ -57,6 +63,7 @@ function flyThrough(i,rect,button){
  }
  function tick(t){
   if(flight!==transit)return;
+  if(t>start)fxBudget.sample(t,'flight');
   const p=sat((t-start)/duration);
   if(p===1||reduced.matches||document.hidden){finishDive();return}
   transit.raf=requestAnimationFrame(tick);
@@ -75,7 +82,11 @@ function flyThrough(i,rect,button){
    lift.style.transform='translate3d('+X+'px,'+Y+'px,0) translate(-50%,-50%) scale('+zoom+') rotate('+roll+'deg) '+startPose+' '+tilt;
    lift.style.opacity=1-flare;
   }else lift.style.opacity=0;
-  if(p>.065&&p<.94)gateway(key,p,X,Y,R,width,height,catalog[i].color);
+  if(p>.065&&p<.94){
+   // Downshift only before drawing a complete frame so no cleared canvas is presented.
+   if(p<.55&&fxBudget.current.pixels<pixels)fitEffects();
+   gateway(key,p,X,Y,R,width,height,catalog[i].color)
+  }
   else if(p>=.94)warp.style.visibility='hidden';
  }
  tick(start)

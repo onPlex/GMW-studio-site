@@ -88,14 +88,14 @@ function gateway(key,p,X,Y,R,W,H,tint){
   },true);c.restore()
  }
  function tones(y,amp,count,phase,col,a){
-  path(col,a,1.45*U,()=>{for(let x=-W;x<=W;x+=Math.max(4,L/148))c.lineTo(x,y+Math.sin(x/L*count+phase)*amp*Math.cos(x/L*3-phase*.12))})
+  path(col,a,1.45*U,()=>{for(let x=-W;x<=W;x+=Math.max(4,L/148)/Math.sqrt(fxBudget.current.pixels))c.lineTo(x,y+Math.sin(x/L*count+phase)*amp*Math.cos(x/L*3-phase*.12))})
  }
  c.clearRect(0,0,W,H);
  if(fade<.001)return;
  c.save();c.translate(X,Y);
  glow(0,0,R*.69,tint,.34*burst);
  // Particles are projected towards the edges as the camera approaches the object.
- for(let j=0;j<110;j++){
+ for(let j=0,n=fxBudget.count(110);j<n;j++){
   const angle=j*2.39996,z=(rnd(j)+p*.34+p**3*2.4)%1;
   const r=(.025+z**3.27)*R,sz=(.2+z**2*2.6)*U,dx=Math.cos(angle),dy=Math.sin(angle);
   if(key==='snow'){
@@ -119,7 +119,7 @@ function gateway(key,p,X,Y,R,W,H,tint){
     const [x,y]=pts[k];poly([[x,y],[x-W*.021,lerp(y,pts[k-1][1],.36)],[x+.005*W,y+.048*H],[x+.023*W,lerp(y,pts[k+1][1],.39)]],white,.7*burst)
    }
   }
-  for(let j=0;j<78;j++){
+  for(let j=0,n=fxBudget.count(78);j<n;j++){
    let u=((rnd(j)*2+2-p*(.48+rnd(j+1)))%2-1)*W,v=((rnd(j+115)*2+p*(.5+rnd(j)))%2-1)*H;
    stroke(u,v,u-U*6,v+U*9,rnd(j)*3*U,white,.72)
   }
@@ -253,13 +253,13 @@ function gateway(key,p,X,Y,R,W,H,tint){
    const q=H*(2.4+j*.41);
    oval(0,q+y,W*1.16,q,j%2?white:cyan,.65,U*2)
   }
-  for(let j=0;j<44;j++){
+  for(let j=0,n=fxBudget.count(44);j<n;j++){
    const r=(.05+rnd(j+221)*.16)*L,x=(rnd(j)-.5)*W*1.53,y=((p*1.7+rnd(j+71))%1-.5)*H*1.47;
    glow(x,y,r*1.8,white,.84*burst);dot(x,y,r,white,.45*burst)
   }
   glow(0,0,L*.86,'#b5ecff',.82*burst)
  }else if(key==='pixel'){
-  const d=Math.max(16,Math.round(L*.066));
+  const d=Math.max(16,Math.round(L*.066/Math.sqrt(fxBudget.current.pixels)));
   for(let j=-Math.ceil(W/d);j<=Math.ceil(W/d);j++)for(let k=-Math.ceil(H/d);k<=Math.ceil(H/d);k++){
    const f=rnd(j*839+k+1649);
    if(f>burst*.93)continue;

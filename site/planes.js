@@ -1,6 +1,6 @@
 // Prepare parallax layers outside the animation loop. No DOM state is shared.
 // Extend the ground behind a silhouette into its hidden margin. Only edge slivers can be exposed.
-function separate(base,definition,w,h,canvas){
+async function separate(base,definition,w,h,canvas,valid){
  const layers=[];
  const [bw,bh,...shapes]=definition;
  let mask=canvas(w,h),m=mask.getContext('2d',{willReadFrequently:true}),back=base.getContext('2d',{willReadFrequently:true});
@@ -23,20 +23,37 @@ function separate(base,definition,w,h,canvas){
    else if(++d<dist[jj]){dist[jj]=d;data[jj]=color}
   }
  }
- for(let j=0;j<h;j++){scan(w*j,1,w);scan(w*j+w-1,-1,w)}
- for(let j=0;j<w;j++){scan(j,w,h);scan((h-1)*w+j,-w,h)}
+ // When workers are unavailable, yield between short scan batches so an
+ // interrupted transition never monopolises the UI thread.
+ let slice=performance.now();
+ for(let j=0;j<h+w;j++){
+  if(valid&&j%16===0&&performance.now()-slice>4){
+   await new Promise(resolve=>requestAnimationFrame(resolve));
+   if(!valid())return [];
+   slice=performance.now()
+  }
+  if(j<h){scan(w*j,1,w);scan(w*j+w-1,-1,w)}
+  else{const x=j-h;scan(x,w,h);scan((h-1)*w+x,-w,h)}
+ }
  back.putImageData(b,0,0);
  return layers
 }
 
 if(typeof document==='undefined'){
- self.onmessage=({data:{bitmap,definition,w,h}})=>{
-  const canvas=(w,h)=>new OffscreenCanvas(w,h);
-  const base=canvas(w,h);
-  base.getContext('2d',{willReadFrequently:true}).drawImage(bitmap,0,0,w,h);
-  bitmap.close();
-  const cuts=separate(base,definition,w,h,canvas);
-  const planes=[base,...cuts.map(l=>l.cut)].map(c=>c.getContext('2d').getImageData(0,0,w,h));
-  self.postMessage(planes,planes.map(p=>p.data.buffer))
+ // Decode in the worker. Transferring a DOM image bitmap can synchronously
+ // decode a large WebP on the main thread on the very first transition.
+ self.onmessage=async({data:{url,definition,w,h}})=>{
+  try{
+   const response=await fetch(url,{cache:'force-cache'});
+   if(!response.ok)throw Error('Image unavailable');
+   const bitmap=await createImageBitmap(await response.blob());
+   const canvas=(w,h)=>new OffscreenCanvas(w,h);
+   const base=canvas(w,h);
+   base.getContext('2d',{willReadFrequently:true}).drawImage(bitmap,0,0,w,h);
+   bitmap.close();
+   const cuts=await separate(base,definition,w,h,canvas);
+   const planes=[base,...cuts.map(l=>l.cut)].map(c=>c.getContext('2d').getImageData(0,0,w,h));
+   self.postMessage(planes,planes.map(p=>p.data.buffer))
+  }catch{self.postMessage(null)}
  }
 }

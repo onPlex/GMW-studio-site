@@ -61,3 +61,15 @@
 .depth canvas{will-change:transform}
 #detail[open] .haze{will-change:translate;filter:blur(36px)}
 #detail[open].diving .haze{filter:blur(16px)}
+/* Reduce the filtered area on high-density mobile displays. */
+@media (pointer:coarse),(max-width:760px){
+ #detail[open] .haze{inset:37.5%;scale:4;filter:blur(9px)}
+ #detail[open].diving .haze{filter:blur(4px)}
+}
+
+html[data-fx=light] #detail .artSwitch button{backdrop-filter:none}
+html[data-fx=light] #detail::backdrop{backdrop-filter:none}
+html[data-fx=light] .depth{box-shadow:none}
+
+/* Native closed state stays inaccessible while fonts and the game poster lay out. */
+#detail.primed:not([open]){display:block;visibility:hidden;position:fixed;pointer-events:none;contain:strict;inset:0;z-index:-10}

@@ -53,10 +53,14 @@ function orbitalPoint(d,angle,tilt,mobile){
  return {X,Y,size,depth,opacity:(1-edge)*(1-blend*(.125-.149*depth)),focus}
 }
 new ResizeObserver(([entry])=>{
- const side=Math.round(Math.min(1040,entry.contentRect.width*2*Math.min(devicePixelRatio,1.45)));
+ const side=Math.round(Math.min(1040*Math.sqrt(fxBudget.current.pixels),entry.contentRect.width*2*Math.min(devicePixelRatio,1.45)));
  if(side&&side!==ringCanvas.width){ringCanvas.width=ringCanvas.height=side;requestOrbit()}
 }).observe(system);
+let lastPath=-Infinity;
 function pathLayer(angle,tilt,mobile){
+ const now=performance.now();
+ if(!navState.dirty&&!navState.grab&&now-lastPath<fxBudget.current.ambient-17)return;
+ lastPath=now;
  const c=track,W=ringCanvas.width,h=W/2;
  c.clearRect(0,0,W,W);c.save();c.translate(h,h);c.scale(W/2,W/2);
  // Draw the guide and the travelling lights with the same projection as the buttons.
