@@ -54,6 +54,8 @@ orbit.append(...showcase.map(i=>planets[i]));
 let until=0;
 function focusWorld(k,sound=true){
  index=(k+N)%N;
+ // Direct navigation may also come from assistive or programmatic controls.
+ if(index!==showcase[0])navState.dismissIntro?.();
  if(sound){effect('page');mix()}
  const o=catalog[index];hero.style.setProperty('--glow',o.color);hero.dataset.focus=o.id;
  const n=projects[index][3+en];

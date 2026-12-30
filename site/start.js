@@ -3,7 +3,9 @@
 if(!reduced.matches){
  hero.classList.add('arrival');
  let introTimer;
+ navState.dismissIntro=clearIntro;
  function clearIntro(){
+  navState.dismissIntro=null;
   clearTimeout(introTimer);
   hero.classList.remove('arrival','satellites','gather');
   hero.removeEventListener('pointerdown',navigate);
