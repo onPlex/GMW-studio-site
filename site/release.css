@@ -76,3 +76,32 @@ footer.page{padding-bottom:max(67px,env(safe-area-inset-bottom))}
  #detail .room{padding-top:max(78px,11svh)}
 }
 @media(orientation:landscape) and (max-height:510px){#detail .room{padding-top:58px}}
+
+/* The first three worlds form the game collection. */
+.pad{width:1.55em;height:1.15em;flex:none}
+.hero .eyebrow .pad{width:2.1em;height:1.65em}
+.hero[data-category=game] .spark,.hero:not([data-category=game]) .pad{display:none}
+.filters button[data-category=game]{display:inline-flex;gap:.46em;align-items:center;font-weight:750}
+.grid.gameShelf{align-items:start}
+.grid .gameTile small{display:block;letter-spacing:.01em}
+.grid.gameShelf .gameTile small{color:#93421c;font-weight:650;margin:8px 0}
+.gameShelf .pitch{display:block;max-width:42ch;font-size:clamp(14px,1.03vw,17px);line-height:1.68;color:#4d5362;word-break:keep-all;text-wrap:pretty}
+@media(min-width:761px){
+ .grid.gameShelf{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .gameShelf .art{aspect-ratio:16/9}
+}
+@media(max-width:760px){
+ .filters button[data-category=game]{gap:4px}
+ .filters .pad{width:18px}
+ .grid.gameShelf .tile .row{margin-top:14px}
+ .gameShelf .pitch{max-width:none}
+}
+
+.gameShelf .gameTile .art img{object-fit:cover}
+.gameShelf .gameTile[data-n="1"] .art img{object-position:16% center}
+.gameShelf .gameTile[data-n="3"] .art{background:#faf7ea}
+.gameShelf .gameTile[data-n="3"] .art img{object-fit:contain}
+@media(max-width:370px){
+ .filters{column-gap:5px;font-size:12px}
+ .filters .pad{width:15px}
+}

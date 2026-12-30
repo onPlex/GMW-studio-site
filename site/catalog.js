@@ -2,10 +2,12 @@ const catalog=[
   {
     "id": "abysscala",
     "categories": [
-      "film",
-      "game"
+      "game",
+      "film"
     ],
     "title": "어비스스칼라",
+    "genre": "액션 어드벤처",
+    "pitch": ["기자 키키가 되어 사라진 사부의 흔적을 찾고, 직접 쓴 기사가 세상을 어떻게 바꾸는지 확인하세요.", "Track down Kiki’s missing mentor and see how the stories you publish change the world."],
     "titleEn": "ABYSSCALA",
     "type": "Action Adventure · Animation in development",
     "description": "센기 수인 기자 키키가 사라진 사부의 흔적을 좇습니다. 비도로 싸우고, 현장에서 단서를 모아 기사를 쓰세요. 기사가 사람들에게 어떤 변화를 일으켰는지 직접 돌아가 확인하는 3인칭 액션 어드벤처입니다. 같은 세계를 무대로 한 애니메이션은 기획 단계입니다.",
@@ -38,6 +40,8 @@ const catalog=[
       "game"
     ],
     "title": "위대한 그녀",
+    "genre": "리듬 어드벤처",
+    "pitch": ["예선까지 열나흘. 신애의 하루를 계획하고 리듬에 맞춰 핫도그 40개에 도전하세요.", "Plan Shin-ae’s next fourteen days and find the rhythm to take on forty hot dogs."],
     "titleEn": "Her GrEATness",
     "type": "Rhythm Adventure",
     "description": "방과 후, 새롬이 찍은 돈가스 도전 영상에서 신애는 자신만의 리듬을 발견합니다. 예선까지 열나흘, 하루 두 번의 선택으로 연습과 친구, 가족 사이에서 시간을 나누세요. 예선 상대는 스톰, 승부는 핫도그 40개에 달려 있습니다.",
@@ -98,6 +102,8 @@ const catalog=[
       "game"
     ],
     "title": "PENTRAYAL",
+    "genre": "협동 · 정체 추리",
+    "pitch": ["밑하늘 우물로 향하는 다섯 명의 원정대. 동료 사이에 숨어 있는 리치는 누구일까요?", "Five explorers set out for the well. Which of your companions is secretly a lich?"],
     "titleEn": "PENTRAYAL",
     "type": "Co-op · Social Deduction",
     "description": "개구리 누비의 등짐과 소품은 직업에 따라 달라집니다. 밑하늘 우물로 향하는 다섯 명의 원정대. 모두의 직업은 보이지만 한 명은 정체를 숨긴 리치입니다. 최대 7일 동안 누구와 힘을 합치고 누구를 의심할까요?",

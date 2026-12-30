@@ -49,6 +49,17 @@ function artMask(key,f){
   default:return 'circle('+(80*f)+'% at center)'
  }
 }
+// Cache smooth light falloff. One cloud field can reuse the same texture 44 times per frame.
+const lightMaps=new Map();
+function lightMap(col){
+ if(lightMaps.has(col))return lightMaps.get(col);
+ const map=document.createElement('canvas');map.width=map.height=192;
+ const ctx=map.getContext('2d'),g=ctx.createRadialGradient(96,96,0,96,96,96);
+ g.addColorStop(0,col);g.addColorStop(1,col+'00');
+ ctx.fillStyle=g;ctx.fillRect(0,0,192,192);
+ if(lightMaps.size>=6)lightMaps.delete(lightMaps.keys().next().value);
+ lightMaps.set(col,map);return map
+}
 function gateway(key,p,X,Y,R,W,H,tint){
  const c=brush,pi=Math.PI,T=pi*2,L=Math.min(W,H),U=L/800;
  const fade=ease((p-.065)/.29)*(1-ease((p-.634)/.297)),burst=ease((p-.275)/.323)*(1-ease((p-.615)/.244));
@@ -67,7 +78,9 @@ function gateway(key,p,X,Y,R,W,H,tint){
   path(col,alpha,1,()=>{for(const [x,y] of points)c.lineTo(x,y);c.closePath()},true)
  }
  function glow(x,y,r,col,a){
-  const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,col+'00');rect(x-r,y-r,2*r,2*r,g,a)
+  if(a<=0||r<=0)return;
+  c.globalAlpha=sat(a)*fade;
+  c.drawImage(lightMap(col),x-r,y-r,r*2,r*2)
  }
  function star(x,y,r,color,a,turn=0){
   c.save();c.translate(x,y);c.rotate(turn);path(color,a,0,()=>{
@@ -75,7 +88,7 @@ function gateway(key,p,X,Y,R,W,H,tint){
   },true);c.restore()
  }
  function tones(y,amp,count,phase,col,a){
-  path(col,a,1.45*U,()=>{for(let x=-W;x<=W;x+=4)c.lineTo(x,y+Math.sin(x/L*count+phase)*amp*Math.cos(x/L*3-phase*.12))})
+  path(col,a,1.45*U,()=>{for(let x=-W;x<=W;x+=Math.max(4,L/148))c.lineTo(x,y+Math.sin(x/L*count+phase)*amp*Math.cos(x/L*3-phase*.12))})
  }
  c.clearRect(0,0,W,H);
  if(fade<.001)return;

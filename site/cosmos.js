@@ -8,17 +8,22 @@ const planets=catalog.map((item,i)=>{
  b.innerHTML='<span class="atoll"><span class="core"><img draggable="false" alt="" data-src="'+objectImages[item.sculpture]+'"></span></span><span class="objectName"></span>';
  b.setAttribute('aria-haspopup','dialog');
  b.onclick=()=>{if(until>performance.now())return;openProject(i,b)};
- orbit.append(b);return b
+ return b
 });
+orbit.append(...showcase.map(i=>planets[i]));
 let until=0;
 function focusWorld(k,sound=true){
  index=(k+N)%N;
  if(sound){effect('page');mix()}
  const o=catalog[index];hero.style.setProperty('--glow',o.color);hero.dataset.focus=o.id;
  const n=projects[index][3+en];
- $('#num').textContent=fmt(index+1);$('#total').textContent=fmt(N);
- $('.meter i').style.transform='scaleX('+((index+1)/N)+')';
- $('.project small').textContent=o.type.split(' in development')[0];$('.project strong').textContent=n;
+ $('#num').textContent=fmt(positionOf[index]+1);$('#total').textContent=fmt(N);
+ $('.meter i').style.transform='scaleX('+((positionOf[index]+1)/N)+')';
+ const game=isGame(index),category=game?'game':o.categories[0];
+ hero.dataset.category=category;
+ $('.focusGroup').textContent='GOMAWO '+({game:'GAMES',film:'FILM',education:'EDUCATION',xr:'XR'})[category];
+ $('.project small').textContent=game?'GAME · '+o.type.split(' · Animation')[0]:o.type.split(' in development')[0];
+ $('.project strong').textContent=n;
  $('.project .sigil').innerHTML=symbol(index);
  if(!reduced.matches&&sound)$('.project').animate([{opacity:.3,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:360,easing:'ease-out'});
 }
@@ -64,14 +69,14 @@ function closeRoom(){
 function openProject(i,source){
  if(dialog.open||closing)return;navState.hover=null;freeze(1100);
  const tile=source?.closest('.tile');
- roomList=projects.map((_,j)=>j).filter(j=>!tile||!filter||projects[j][1].includes(filter));
+ roomList=showcase.filter(j=>!tile||!filter||projects[j][1].includes(filter));
  const fromSpace=source?.classList.contains('planet');
  let rect=(fromSpace?source.querySelector('.core'):source).getBoundingClientRect();
  dialog.style.setProperty('--origin',(rect.left+rect.width/2)+'px '+(rect.top+rect.height/2)+'px');
  const diving=(fromSpace||tile)&&!reduced.matches;
  if(diving){
   dialog.classList.add('diving');
-  dialog.style.setProperty('--copy',0);dialog.style.setProperty('--open',0)
+  dialog.style.setProperty('--flight-time',passes[catalog[i].motion][0]*(fromSpace ? .72 : .54)+'ms')
  }
  dialog.showModal();showRoom(i,diving);effect('open');
  if(diving)flyThrough(i,rect,source);

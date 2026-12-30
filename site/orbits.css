@@ -38,14 +38,16 @@
 #detail:not(.diving) .close{transition:background .25s}
 #detail.diving{background:transparent;overflow:hidden}
 #detail.diving::backdrop{background:transparent;backdrop-filter:none}
-#detail.diving:before{background:#070b15;opacity:var(--field,0);z-index:-3}
-#detail.diving .haze{opacity:calc(.43 * var(--field,0))}
-#detail.diving .room{opacity:var(--open,0);pointer-events:none}
-#detail.diving .motifs{opacity:var(--copy,0)}
-#detail.diving .details,#detail.diving .mini,#detail.diving .zoomArt svg,#detail.diving .close{opacity:var(--copy,0);translate:0 var(--rise,0px)}
+#detail .flightShade{display:none}
+#detail.diving .flightShade{display:block;position:fixed;inset:0;background:#050911;z-index:-3;pointer-events:none}
+#detail.diving:before{animation:sceneTint var(--flight-time) linear both}
+@keyframes sceneTint{0%,36%{opacity:0}75%,100%{opacity:1}}
+#detail.diving .room{pointer-events:none}
 #detail.diving .zoomArt img{will-change:transform,opacity;filter:none}
 #detail .passage{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
 .passage .lift{position:absolute;aspect-ratio:1;top:0;left:0;will-change:transform}
+/* Sculpture renders have transparent margins and must not inherit poster defaults. */
+#detail .lift img{background:transparent;max-height:none}
 .passage>canvas{position:absolute;width:100%;height:100%;inset:0}
 #detail .close{z-index:6}
 @media(max-width:990px){.hero .project .sigil{display:none}}
@@ -66,8 +68,8 @@
 .planet[data-slot="3"]{transform:translate(63%,-42%) scale(.221)}
 body:has(#detail.diving),body:has(#detail.diving) main{background:#070c18}
 body:has(#detail.diving) .audio{visibility:hidden}
-#detail.diving::backdrop{background:rgba(4,9,18,var(--shade,0));backdrop-filter:none}
-#detail.diving:before{background:linear-gradient(105deg,#05081930,#070913e6),radial-gradient(ellipse at 20% 40%,color-mix(in srgb,var(--tint) 31%,transparent),transparent 70%);z-index:-1}
+
+
 .planet:not([data-slot="0"]) .atoll:before{display:block;inset:9% -18%;border:2.5px solid var(--tint);opacity:.61;rotate:-22deg;scale:1 .42;box-shadow:0 0 9px -4px var(--tint)}
 .planet:nth-child(odd):not([data-slot="0"]) .atoll:before{rotate:21deg}
 .planet:not([data-slot="0"]) .atoll:after{display:block;border:none;inset:-7%;mask:none;background:radial-gradient(closest-side,#fffbdc,var(--tint) 31%,transparent) 88% 20%/9% 9% no-repeat;animation-duration:11s}
@@ -78,6 +80,6 @@ body:has(#detail.diving) .audio{visibility:hidden}
 
 /* Keep the portal composite separate from the costly animated backdrop. */
 #detail.diving .artSwitch button{backdrop-filter:none}
-#detail.diving .room,.hero:has(.leaving){will-change:transform,opacity}
+.hero:has(.leaving){will-change:transform,opacity}
 .planetarium .atoll .core{filter:none}
 .planet[data-slot="0"] .atoll .core{background:radial-gradient(ellipse 42% 9% at 50% 81%,#0a112b46,transparent)}

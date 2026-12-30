@@ -27,13 +27,13 @@ function requestOrbit(){
 function choose(n,instant=false,feedback=true){
  const s=navState;
  s.goal=n;s.speed=0;s.hover=null;freeze(feedback?1800:0);
- if(instant||reduced.matches){s.phase=n;focusWorld(Remainder(Math.round(n),N),feedback);layoutOrbits(0,0)}
+ if(instant||reduced.matches){s.phase=n;focusWorld(showcase[Remainder(Math.round(n),N)],feedback);layoutOrbits(0,0)}
  requestOrbit()
 }
 function slide(k,sound=true){
  translateNav();
  const s=navState;
- choose(s.phase+delta(k,s.phase),!sound,sound)
+ choose(s.phase+delta(positionOf[k],s.phase),!sound,sound)
 }
 function stepWorld(direction){
  const s=navState;choose(Math.round(s.goal)+direction)
@@ -79,11 +79,11 @@ function layoutOrbits(parallaxX,parallaxY,t=0){
  const s=navState,mobile=innerWidth<=760;
  const angle=s.base+s.phase*.72+parallaxX*.047;
  const tilt=s.tilt+parallaxY*.15;
- const nearest=Remainder(Math.round(s.phase),N);
+ const nearest=showcase[Remainder(Math.round(s.phase),N)];
  if(nearest!==index)focusWorld(nearest,true);
  pathLayer(angle,tilt,mobile);
  for(let j=0;j<N;j++){
-  const el=planets[j],d=delta(j,s.phase),a=Math.abs(d),show=a<3.94;
+  const el=planets[j],d=delta(positionOf[j],s.phase),a=Math.abs(d),show=a<3.94;
   if(!show){
    if(el.dataset.slot!=='-1'){el.dataset.slot='-1';el.inert=true;el.tabIndex=-1;el.setAttribute('aria-current',false)}
    continue
@@ -91,7 +91,7 @@ function layoutOrbits(parallaxX,parallaxY,t=0){
   const preview=orbitImages[j];if(!preview.src)preview.src=preview.dataset.src;
   const v=orbitalPoint(d,angle,tilt,mobile);
   const front=j===index;
-  let slot=Remainder(j-index,N),key=String(slot);
+  let slot=Remainder(positionOf[j]-positionOf[index],N),key=String(slot);
   if(el.dataset.slot!==key){el.dataset.slot=key;el.setAttribute('aria-current',front)}
   const hit=a<3.42;
   if(el.inert===hit){el.inert=!hit;el.tabIndex=hit?0:-1}

@@ -3,7 +3,7 @@ function oldAnchors(){
  const hash=location.hash.slice(1);
  if(['about','company','capability'].includes(hash))$('#studio').scrollIntoView({behavior:'instant'});
  if(['games','training'].includes(hash)){
-  all('.filters button')[hash==='games'?2:3].click();
+  selectCategory(hash==='games'?'game':'education');
   $('#works').scrollIntoView({behavior:'instant'})
  }
 }

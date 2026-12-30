@@ -65,7 +65,7 @@ window.liveArt=(()=>{
   redraw()
  }
  function redraw(){
-  if(!ready||frozen||!dialog.open||!W||!H)return;
+  if(!ready||frozen||flight||!dialog.open||!W||!H)return;
   draw(frame[0].getContext('2d'),false);
   draw(frame[1].getContext('2d'),true)
  }

@@ -1,7 +1,7 @@
 let galleryVisible=false;
 const rail=$('.rail'),full=$('#enlarged');
 const extras=catalog.map(item=>item.gallery);
-const entries=projects.flatMap((p,i)=>[p[0],...(extras[i]||[])].map((name,n)=>({name,i,n})));
+const entries=showcase.flatMap(i=>[projects[i][0],...(extras[i]||[])].map((name,n)=>({name,i,n})));
 let pos=0;
 function present(i,n=0){
  const items=[projects[i][0],...(extras[i]||[])],mini=$('.mini');

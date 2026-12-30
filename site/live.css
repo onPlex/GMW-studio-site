@@ -20,7 +20,7 @@
 #detail .mini:not(:empty){padding:8px 0 0}
 #detail .mini button{border-radius:4px;overflow:hidden;transition:opacity .2s}
 #detail .mini button:hover{opacity:1}
-#detail.diving :is(.artTool,.artSwitch){opacity:var(--copy,0)}
+
 #detail.still .motifs{display:none}
 #detail.wide .room{display:grid;grid-template-columns:100%;place-items:center;align-content:center;gap:0;padding:10svh 3vw 2svh}
 #detail.wide .details{display:none}
