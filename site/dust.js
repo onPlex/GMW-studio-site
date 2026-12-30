@@ -1,6 +1,6 @@
 // Same seeded sky on a worker and in the cooperative fallback.
 async function renderDust(layer,valid){
- const W=layer.width,H=layer.height,pen=layer.getContext('2d');
+ const W=layer.width,H=layer.height,pen=layer.getContext('2d',{willReadFrequently:true});
  let seed=1206;
  function next(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
  const g=Float32Array.from({length:256*256},next);
@@ -48,12 +48,12 @@ async function renderDust(layer,valid){
  }
 }
 if(typeof document==='undefined'){
- self.onmessage=async({data:[w,h]})=>{
+ self.onmessage=async({data:{w,h,revision}})=>{
   try{
    const layer=new OffscreenCanvas(w,h);
    await renderDust(layer);
-   const bitmap=layer.transferToImageBitmap();
-   self.postMessage(bitmap,[bitmap])
-  }catch{self.postMessage(null)}
+   const pixels=layer.getContext('2d').getImageData(0,0,w,h);
+   self.postMessage({revision,pixels},[pixels.data.buffer])
+  }catch{self.postMessage({revision})}
  }
 }

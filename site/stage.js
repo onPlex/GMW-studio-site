@@ -30,7 +30,7 @@ window.liveArt=(()=>{
  }
  // Only the featured scene gets a speculative job. A real selection takes
  // ownership of it or cancels it, and the cache expires even if never used.
- let pending=null,warm=null;
+ let pending=null,warm=null,idleWorker=null;
  const canPrepare=location.protocol!=='file:'&&window.Worker&&window.OffscreenCanvas&&window.createImageBitmap;
  function cancelBuild(){
   if(pending){pending.abort();pending=null}
@@ -46,10 +46,15 @@ window.liveArt=(()=>{
   if(!canPrepare)return null;
   return new Promise(resolve=>{
    let job;
-   try{job=new Worker('site/planes.js')}catch{resolve(null);return}
+   try{job=idleWorker||new Worker('site/planes.js');idleWorker=null}catch{resolve(null);return}
    const timeout=setTimeout(()=>finish(null),4500);
    function finish(result){
-    clearTimeout(timeout);job.terminate();
+    clearTimeout(timeout);
+    // Keep just one completed worker. Failed or cancelled builds must not
+    // deliver their result to a later selection.
+    job.onmessage=job.onmessageerror=job.onerror=null;
+    if(result&&!idleWorker)idleWorker=job;
+    else job.terminate();
     if(pending?.worker===job)pending=null;
     resolve(result)
    }

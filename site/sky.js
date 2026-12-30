@@ -5,7 +5,6 @@ function random(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294
 let skyRevision=0,skyWorker;
 function nebula(){
  const revision=++skyRevision;
- skyWorker?.terminate();
  const W=Math.ceil(Math.min(w,800,Math.ceil(Math.sqrt(405000*w/h)))*Math.sqrt(fxBudget.current.pixels)),H=Math.floor(h*W/w);
  function paint(layer){
   if(revision!==skyRevision)return;
@@ -18,18 +17,24 @@ function nebula(){
   paint(layer)
  }
  if(location.protocol==='file:'||!window.Worker||!window.OffscreenCanvas)return fallback();
+ // Some browsers synchronously join a terminating worker on the main
+ // thread. Keep one idle sky worker and reuse it when the viewport changes.
  try{
-  const job=skyWorker=new Worker('site/dust.js');
-  function finish(bitmap){
+  const job=skyWorker??=new Worker('site/dust.js');
+  function fail(){
+   if(skyWorker!==job)return;
+   skyWorker=null;
    job.terminate();
-   if(skyWorker===job)skyWorker=null;
-   if(bitmap){paint(bitmap);bitmap.close()}
-   else if(revision===skyRevision)fallback()
+   fallback()
   }
-  job.onmessage=e=>finish(e.data);
-  job.onmessageerror=()=>finish(null);
-  job.onerror=e=>{e.preventDefault();finish(null)};
-  job.postMessage([W,H])
+  job.onmessage=({data})=>{
+   if(data.revision!==revision)return;
+   if(!data.pixels){fallback();return}
+   space.width=W;space.height=H;bg.putImageData(data.pixels,0,0)
+  };
+  job.onmessageerror=fail;
+  job.onerror=e=>{e.preventDefault();fail()};
+  job.postMessage({w:W,h:H,revision})
  }catch{fallback()}
 }
 let starPixels;
