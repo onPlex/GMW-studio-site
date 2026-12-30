@@ -23,35 +23,45 @@ function flyThrough(i,rect,button){
  if(!fromSpace)lift.style.opacity=0;
  button.classList.add('leaving');
  const start=performance.now();
- const transit={i,button,start,duration,rect,raf:0,animations:[]};
+ const transit={i,button,start,duration,rect,raf:0};
  flight=transit;
  hero.style.transformOrigin=px+'px '+(py+scrollY)+'px';
  const lead=$('.zoomArt img'),details=$('.details');
  for(const el of [lead,glow,details,room])el.getAnimations().forEach(a=>a.cancel());
 
- // Give each layer its own animation instead of invalidating inherited styles on every frame.
- const smooth='cubic-bezier(.333333,0,.666667,1)';
- function animate(el,frames,begin,length,easing=smooth){
-  const a=el.animate(frames,{duration:length*duration,delay:begin*duration,fill:'both',easing});
-  transit.animations.push(a)
- }
- animate(shade,{opacity:[0,1]},0,.54);
- animate(glow,{opacity:[0,.43]},.36,.39);
- animate(veil,{opacity:[0,1]},.68,.29);
- for(const el of [details,$('.mini'),$('.artSwitch'),$('.artTool'),$('#detail .close')]){
-  animate(el,{opacity:[0,1],translate:['0 22px','0 0']},.681,.297)
- }
+ // Update only the layers being revealed, without allocating all their
+ // compositing surfaces on the same frame or restyling the entire dialog.
+ const copy=[details,$('.mini'),$('.artSwitch'),$('.artTool'),$('#detail .close')];
  const liftY=key==='sky'?13:key==='lamp'?-16:0;
- const startTransform='translate3d('+(width>760?18:0)+'vw,'+liftY+'vh,0) scale('+(1+.76*passes[key][4])+')';
- animate(lead,{transform:[startTransform,'translate3d(0,0,0) scale(1)']},.586,.363);
- animate(lead,{opacity:[0,1],clipPath:[artMask(key,0),artMask(key,1)]},.532,.22,key==='pixel'?'steps(12,end)':smooth);
- if(fromSpace)animate(hero,{opacity:[1,0]},0,.51);
-
+ transit.reset=()=>{
+  for(const el of [shade,glow,veil,lead,...copy])el.style.opacity='';
+  for(const el of copy)el.style.translate='';
+  lead.style.transform=lead.style.clipPath=''
+ };
+ function reveal(p){
+  shade.style.opacity=ease(p/.54);
+  if(p>.36)glow.style.opacity=.43*ease((p-.36)/.39);
+  if(p>.532){
+   const mask=ease((p-.532)/.22),remaining=1-ease((p-.586)/.363);
+   lead.style.opacity=mask;
+   lead.style.clipPath=mask===1?'none':artMask(key,mask);
+   lead.style.transform='translate3d('+(width>760?18*remaining:0)+'vw,'+(liftY*remaining)+'vh,0) scale('+(1+.76*remaining*passes[key][4])+')'
+  }
+  if(p>.68){
+   const opacity=ease((p-.68)/.297);
+   veil.style.opacity=opacity;
+   for(const el of copy){
+    el.style.opacity=opacity;el.style.translate='0 '+((1-opacity)*22)+'px'
+   }
+  }
+ }
  function tick(t){
   if(flight!==transit)return;
   const p=sat((t-start)/duration);
   if(p===1||reduced.matches||document.hidden){finishDive();return}
   transit.raf=requestAnimationFrame(tick);
+  reveal(p);
+  if(fromSpace)hero.style.opacity=1-ease(p/.51);
   const direction=composeShot(key,p,width,height),{v:approach,u:towards,a:flare,dx,dy,roll,magnify,cfg}=direction;
   const X=lerp(px,width*.5,approach)+dx,Y=lerp(py,height*.5,approach)+dy;
   const w=lerp(rect.width,side,approach);
@@ -73,7 +83,7 @@ function flyThrough(i,rect,button){
 function finishDive(){
  if(!flight)return;
  cancelAnimationFrame(flight.raf);
- for(const a of flight.animations)a.cancel();
+ flight.reset();
  flight.button.classList.remove('leaving');flight=null;
  hero.style.transform=hero.style.opacity=hero.style.transformOrigin='';
  passage.hidden=true;

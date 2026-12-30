@@ -43,7 +43,8 @@
 #detail.diving:before{animation:sceneTint var(--flight-time) linear both}
 @keyframes sceneTint{0%,36%{opacity:0}75%,100%{opacity:1}}
 #detail.diving .room{pointer-events:none}
-#detail.diving .zoomArt img{will-change:transform,opacity;filter:none}
+#detail.diving .zoomArt img{filter:none}
+#detail[open].diving :is(.zoomArt img,.artTool,.mini,.details,.artSwitch,.close,.motifs,.haze,.flightShade){opacity:0}
 #detail .passage{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
 .passage .lift{position:absolute;aspect-ratio:1;top:0;left:0;will-change:transform}
 /* Sculpture renders have transparent margins and must not inherit poster defaults. */

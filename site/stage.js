@@ -82,11 +82,17 @@ window.liveArt=(()=>{
   layers=[];
   if(planes){
    c.putImageData(planes[0],0,0);
-   layers=planes.slice(1).map((data,i)=>{
+   // Stagger large CPU-backed uploads while the camera is moving. A subsequent
+   // selection can invalidate the job between any two layers.
+   const cuts=[];
+   for(let i=1;i<planes.length;i++){
+    if(flight&&!document.hidden)await new Promise(resolve=>requestAnimationFrame(resolve));
+    if(serial!==generation||!dialog.open)return;
     const cut=canvas(w,h);
-    cut.getContext('2d',{willReadFrequently:true}).putImageData(data,0,0);
-    return {cut,z:definition[i+2][0]}
-   })
+    cut.getContext('2d',{willReadFrequently:true}).putImageData(planes[i],0,0);
+    cuts.push({cut,z:definition[i+1][0]})
+   }
+   layers=cuts
   }else{
    c.drawImage(img,0,0,w,h);
    if(definition)try{layers=separate(base,definition,w,h,canvas)}catch{c.drawImage(img,0,0,w,h)}
