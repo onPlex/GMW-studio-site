@@ -1,0 +1,78 @@
+/* Sculptures float freely. Only the orbital paths encircle them. */
+.hero{--dim:min(38.2vw,60svh)}
+.hero .explore svg{transform:rotate(-42deg)}
+.hero .explore:hover svg{translate:3px -2px}
+.hero .portal svg{transform:rotate(90deg)}
+.planetarium{top:46.8%}
+.atoll:before,.atoll:after{display:none}
+.atoll{pointer-events:none;display:grid;place-items:center}
+.core{width:111%;height:111%;position:absolute;left:-5.5%;top:-5.5%;display:block;filter:drop-shadow(0 10px 13px #0308128a);transition:transform .47s cubic-bezier(.2,.72,.2,1)}
+.core img,.modelCanvas,.lift img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;user-select:none;pointer-events:none}
+.live>img{visibility:hidden}
+.planet .atoll{background:radial-gradient(closest-side,color-mix(in srgb,var(--tint) 25%,transparent),transparent 96%)}
+.planet:not([data-slot="0"]) .core{width:121%;height:121%;top:-10.5%;left:-10.5%}
+.planet.leaving{visibility:hidden!important;pointer-events:none}
+.planet:is(:hover,:focus-visible) .core{transform:translateY(-2%) scale(1.086)}
+.planet[data-slot="0"]:is(:hover,:focus-visible) .core{transform:translateY(-1%) scale(1.038)}
+.planet[data-slot="0"]{cursor:zoom-in}
+.planet .objectName{position:absolute;left:50%;top:107%;translate:-50% 4px;font-size:calc(15px / var(--size,1));background:#070e20ec;color:#fff4da;width:max-content;padding:.35em .8em;border:1px solid #ffeac85a;border-radius:20em;pointer-events:none;opacity:0;transition:opacity .28s,translate .28s;white-space:nowrap}
+.planet[data-slot="1"]{--size:.346;transform:translate(-69%,36%) scale(.34)}
+.planet[data-slot="2"]{--size:.302;transform:translate(63%,33%) scale(.289)}
+.planet[data-slot="3"]{--size:.237;transform:translate(51%,-48%) scale(.237)}
+.planet[data-slot="4"]{--size:.214;transform:translate(-56%,-44%) scale(.214)}
+.planet[data-slot="2"] .objectName,.planet[data-slot="3"] .objectName{left:auto;right:0;translate:0 4px}
+.planet:not([data-slot="0"]):is(:hover,:focus-visible) .objectName{opacity:1;top:101%}
+.planet:is(:hover,:focus-visible){z-index:5}
+.planet:focus-visible{outline:1.5px dashed #ffeacc}
+.planet[data-slot="-1"]{visibility:hidden}
+.planetarium:before{inset:-31%;opacity:.47;background:radial-gradient(closest-side,color-mix(in srgb,var(--glow) 66%,#6374a8) 9%,transparent 85%)}
+.rings i:first-child{border-color:#ffe0ad82}.rings i:nth-child(4){width:138%;height:138%;border-style:dotted;border-color:#f1d6a778}
+.streak{clip-path:inset(51% 0 0);border-color:#ffeaa784;z-index:0;opacity:.8}
+.orbits{z-index:1}
+.solarPath{position:absolute;inset:0;pointer-events:none;isolation:isolate}
+.solarPath:before,.solarPath:after{content:'';position:absolute;inset:1%;border-radius:50%;pointer-events:none}
+.solarPath:before{mask:radial-gradient(circle closest-side,transparent 98%,black 98.5%,black 99.8%,transparent);background:repeating-conic-gradient(#ffe6b595 0 .35deg,transparent .41deg 3deg);animation:spinAround 126s linear infinite}
+.solarPath:after{inset:-2.5%;border:1px solid #ffe4b150;mask:conic-gradient(black,transparent 18%,black 26%,transparent 48%,black 84%,transparent)}
+.hero .project .sigil{display:grid;place-items:center;color:var(--glow);width:41px;height:41px;flex-shrink:0}
+.hero .project .sigil svg{height:100%;width:100%;stroke-width:1.25}
+#detail[open]{animation:none}
+#detail:not(.diving) .close{transition:background .25s}
+#detail.diving{background:transparent;overflow:hidden}
+#detail.diving::backdrop{background:transparent;backdrop-filter:none}
+#detail.diving:before{background:#070b15;opacity:var(--field,0);z-index:-3}
+#detail.diving .haze{opacity:calc(.43 * var(--field,0))}
+#detail.diving .room{opacity:var(--open,0);pointer-events:none}
+#detail.diving .motifs{opacity:var(--copy,0)}
+#detail.diving .details,#detail.diving .mini,#detail.diving .zoomArt svg,#detail.diving .close{opacity:var(--copy,0);translate:0 var(--rise,0px)}
+#detail.diving .zoomArt img{transform:translateX(var(--slide-in,0)) scale(var(--overshoot,1));clip-path:circle(var(--iris,0) at 50% 50%)}
+#detail .passage{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.passage .lift{position:absolute;aspect-ratio:1;top:0;left:0;will-change:transform}
+.passage>canvas{position:absolute;width:100%;height:100%;inset:0}
+#detail .close{z-index:6}
+@media(max-width:990px){.hero .project .sigil{display:none}}
+@media(max-width:760px){
+.hero{--dim:min(53vw,30svh)}
+.planetarium{top:30%;left:50%}
+.planet[data-slot="1"]{transform:translate(-66%,36%) scale(.35)}
+.planet[data-slot="2"]{transform:translate(67%,29%) scale(.34)}
+.hero .planet[data-slot="3"]{transform:translate(58%,-47%) scale(.273)}
+.planet[data-slot="4"]{transform:translate(-62%,-44%) scale(.257)}
+.planet .objectName{display:none}
+}
+@media(max-height:780px) and (max-width:760px){.planetarium{top:28.8%}}
+@media(prefers-reduced-motion:reduce){.atoll,.solarPath:before{animation:none}}
+
+/* Keep the focus on the object when crossing into a project. */
+.planet[data-n] .core img{scale:1;object-position:center;transform-origin:center}
+.planet[data-slot="3"]{transform:translate(63%,-42%) scale(.221)}
+body:has(#detail.diving),body:has(#detail.diving) main{background:#070c18}
+body:has(#detail.diving) .audio{visibility:hidden}
+#detail.diving::backdrop{background:rgba(4,9,18,var(--shade,0));backdrop-filter:none}
+#detail.diving:before{background:linear-gradient(105deg,#05081930,#070913e6),radial-gradient(ellipse at 20% 40%,color-mix(in srgb,var(--tint) 31%,transparent),transparent 70%);z-index:-1}
+.planet:not([data-slot="0"]) .atoll:before{display:block;inset:9% -18%;border:2.5px solid var(--tint);opacity:.61;rotate:-22deg;scale:1 .42;box-shadow:0 0 9px -4px var(--tint)}
+.planet:nth-child(odd):not([data-slot="0"]) .atoll:before{rotate:21deg}
+.planet:not([data-slot="0"]) .atoll:after{display:block;border:none;inset:-7%;mask:none;background:radial-gradient(closest-side,#fffbdc,var(--tint) 31%,transparent) 88% 20%/9% 9% no-repeat;animation-duration:11s}
+.planet[data-slot="0"] .atoll:after{display:block;inset:-3%;background:radial-gradient(closest-side,#fffde0 7%,#ffca76a6 25%,transparent) 21% 12%/6.5% 6.5% no-repeat;mask:none;border:none;animation-duration:18s}
+.planet:active{cursor:zoom-in}
+.orbits .planet .core{transition:transform .46s cubic-bezier(.25,.74,.18,1)}
+@media(max-width:760px){.hero .planet[data-slot="3"]{transform:translate(65%,-45%) scale(.26)}}

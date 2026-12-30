@@ -1,509 +1,114 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>고마워.Studio | 게임을 만드는 인디 스튜디오</title>
-  <meta name="description" content="고마워.Studio는 Unreal Engine 5와 Unity로 자체 타이틀을 개발하는 게임 스튜디오입니다. 위대한 그녀, ABYSSCALA, PENTRAYAL을 개발하고 있습니다." />
-  <meta name="theme-color" content="#f7f8f5" />
-  <meta property="og:title" content="고마워.Studio" />
-  <meta property="og:description" content="Unreal Engine 5와 Unity로 자체 타이틀을 개발하는 게임 스튜디오" />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://gmw-studio-site.vercel.app/assets/og-image.png" />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="게임을 만드는 고마워.Studio" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/png" href="assets/brand/favicon.png" />
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>고마워.Studio | 영상·애니메이션, 게임, 교육, XR</title>
+<meta name="description" content="고마워스튜디오는 영상과 게임, 교육과 XR로 이야기를 연결합니다. 어비스스칼라와 위대한 그녀부터 XR 전시와 공연까지, 14개 프로젝트를 만나보세요.">
+<meta name="theme-color" content="#080d1a">
+<link rel="canonical" href="https://gmw-studio-site.vercel.app/">
+<link rel="icon" type="image/png" href="assets/brand/favicon.png">
+<meta property="og:site_name" content="고마워.Studio">
+<meta property="og:title" content="고마워.Studio | 이야기가 모여 우주가 됩니다">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gmw-studio-site.vercel.app/">
+<meta property="og:description" content="영상과 게임, 교육과 XR로 이어지는 고마워스튜디오의 열네 가지 세계.">
+<meta property="og:image" content="https://gmw-studio-site.vercel.app/assets/universe/share.jpg">
+<meta property="og:image:alt" content="고마워스튜디오의 작품을 담은 우주와 팝업북">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/universe/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/universe/fonts/text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site/base.css">
+<link rel="stylesheet" href="site/world.css">
+<link rel="stylesheet" href="site/cosmos.css">
+<link rel="stylesheet" href="site/orbits.css">
+<link rel="stylesheet" href="site/navigation.css">
+<link rel="stylesheet" href="site/live.css">
+<link rel="stylesheet" href="site/actors.css">
+<link rel="stylesheet" href="site/release.css">
+<script defer src="site/catalog.js"></script>
+<script defer src="site/main.js"></script>
+<script defer src="site/interaction.js"></script>
+<script defer src="site/gallery.js"></script>
+<script defer src="site/cosmos.js"></script>
+<script defer src="site/flight.js"></script>
+<script defer src="site/gateways.js"></script>
+<script defer src="site/navigation.js"></script>
+<script defer src="site/sky.js"></script>
+<script defer src="site/motifs.js"></script>
+<script defer src="site/stores.js"></script>
+<script defer src="site/actors.js"></script>
+<script defer src="site/stage.js"></script>
+<script defer src="site/start.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#content" data-i18n="nav.skip">본문으로 건너뛰기</a>
-  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-    <symbol id="icon-steam" viewBox="0 0 24 24"><path fill="currentColor" d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.8-6.8 6.8 6.8-6.8 6.8"/></symbol>
-    <symbol id="i-diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4.25" ry="9.25"/><path d="M2.75 12h18.5"/></symbol>
-    <symbol id="i-axis" viewBox="0 0 24 24"><path d="M12 2v10L3.3 17M12 12l8.7 5M9 5l3-3 3 3M3.9 13l-.8 4.2 4.1 1M20.1 13l.8 4.2-4.1 1"/></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m4 6.5 8 6.3 8-6.3"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16m-8-8v16"/></symbol>
-  </svg>
-  <header class="site-header" data-header>
-    <div class="wrap masthead">
-      <a class="brand" href="#top" aria-label="고마워.Studio 홈" data-i18n-aria-label="brand.home"><img src="assets/brand/symbol.png" width="44" height="44" alt="" /><span>고마워<em>.</em>Studio</span></a>
-      <nav id="main-nav" class="site-nav" data-nav aria-label="주요 메뉴" data-i18n-aria-label="nav.label">
-        <a href="#games" data-section-link="games">Games</a>
-        <a href="#about" data-section-link="about">About</a>
-        <a href="#works" data-section-link="works">Tech &amp; Works</a>
-        <a href="#contact" data-section-link="contact">Contact</a>
-      </nav>
-      <div class="header-actions">
-        <div class="language-toggle" role="group" aria-label="언어 선택" data-i18n-aria-label="language.label">
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-globe"></use></svg>
-          <button class="is-active" type="button" data-lang="ko" aria-pressed="true" aria-label="한국어">KR</button>
-          <button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
-        </div>
-        <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="main-nav" data-nav-toggle>
-          <span></span><span></span>
-        </button>
-      </div>
-    </div>
-  </header>
+<a class="skip" href="#works" data-en="Skip to projects">프로젝트 바로가기</a>
 
-  <main id="content">
-    <section class="hero" id="top" data-section="top" data-game="great-her" aria-labelledby="hero-title">
-      <div class="hero-stage" aria-hidden="true">
-        <picture class="hero-art is-current" data-scene="great-her">
-          <source media="(max-width: 700px)" srcset="assets/games/great-her-hill-small.webp" />
-          <img src="assets/games/great-her-hill.webp" alt="" width="1933" height="814" fetchpriority="high" />
-        </picture>
-        <img class="hero-art" data-scene="abysscala" src="assets/games/abysscala-key.webp" width="1600" height="700" alt="" fetchpriority="low" />
-        <img class="hero-art" data-scene="pentrayal" src="assets/games/pentrayal-key.webp" width="1600" height="700" alt="" fetchpriority="low" />
-      </div>
-      <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-axis"></use></svg><span data-i18n="hero.eyebrow">Indie Game Studio</span></p>
-          <h1 id="hero-title"><span data-i18n="hero.title1">게임을 만드는</span> <br /><span data-i18n="hero.title2">고마워.Studio</span></h1>
-          <p class="hero-lead"><span data-i18n="hero.lead">누구를 믿고, 어떤 길을 고를까요?</span> <span data-i18n="hero.lead2">당신의 선택으로 달라지는 이야기를 만듭니다.</span></p>
-          <div class="hero-actions">
-            <a class="button primary" href="#games"><span data-i18n="hero.ctaGames">게임 라인업 보기</span><svg class="icon down" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a>
-            <a class="button secondary" href="#about"><span data-i18n="hero.ctaAbout">스튜디오 소개</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a>
-          </div>
-        </div>
-        <div class="hero-tools" role="group" aria-label="대표 게임 이미지" data-i18n-aria-label="hero.lineupLabel">
-          <div class="slide-controls">
-            <button type="button" class="round" data-slide="-1" aria-label="이전 게임" data-i18n-aria-label="hero.prev"><svg class="icon left" aria-hidden="true" focusable="false"><use href="#i-chevron"></use></svg></button>
-            <button type="button" class="round" data-slide="1" aria-label="다음 게임" data-i18n-aria-label="hero.next"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron"></use></svg></button>
-            <span class="slide-count" aria-hidden="true"><b data-current>01</b><span class="slide-track"></span>03</span>
-          </div>
-          <div class="scene-links" aria-live="polite" aria-atomic="true">
-            <a href="#game-great-her" data-caption="great-her">위대한 그녀 <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-diagonal"></use></svg><span class="sr-only" data-i18n="hero.show">게임 카드로 이동</span></a>
-            <a href="#game-abysscala" data-caption="abysscala" hidden>ABYSSCALA <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-diagonal"></use></svg><span class="sr-only" data-i18n="hero.show">게임 카드로 이동</span></a>
-            <a href="#game-pentrayal" data-caption="pentrayal" hidden>PENTRAYAL <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-diagonal"></use></svg><span class="sr-only" data-i18n="hero.show">게임 카드로 이동</span></a>
-          </div>
-        </div>
-      </div>
-    </section>
+<svg style="display:none" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol><symbol id="video" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 4.3q8-.85 16 0Q23 4.6 23.5 8q.6 4 0 8-.5 3.4-3.5 3.7-8 .85-16 0Q1 19.4.5 16q-.6-4 0-8Q1 4.6 4 4.3M10 8.3v7.4l6.4-3.7Z"/></symbol></svg>
+<button class="audio" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>SOUND OFF</span></button>
+<main>
+<section class="hero" id="top">
+<header>
+<a class="row brand" href="#top"><img src="assets/brand/symbol.png" alt=""><span>고마워<span class="dot">.</span>Studio</span></a>
+<nav class="row" id="nav"><a href="#works">Projects</a><a href="#worlds">Gallery</a><a href="#studio">Studio</a><a href="#contact">Contact</a></nav>
+<div class="row utilities">
+<a class="row yt" href="https://www.youtube.com/@GomawoStudio" target="_blank" rel="noopener" aria-label="Gomawo Studio YouTube"><svg><use href="#video"/></svg><span>YouTube</span><svg class="up"><use href="#arrow"/></svg></a>
+<div class="row lang"><button lang="ko" aria-pressed="true">KR</button><i></i><button lang="en" aria-pressed="false">EN</button></div>
+<button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"></button>
+</div></header>
+<canvas class="dust" aria-hidden="true"></canvas><canvas class="stars" aria-hidden="true"></canvas>
+<div class="copy">
+<div class="eyebrow"><span class="spark">✦</span> GOMAWO UNIVERSE</div>
+<h1><span data-en="Many stories.<br>One universe">이야기가 모여<br>우주가 됩니다</span><i></i></h1>
+<p data-en="Explore the worlds of Gomawo Studio through<br>animation, games, education and XR.">고마워스튜디오는 영상과 게임, 교육과 XR로<br>서로 다른 이야기를 연결합니다.</p>
+<div class="row journeys"><button class="row explore" aria-haspopup="dialog"><span data-en="Enter world">세계관 입장</span><svg><use href="#arrow"/></svg></button><a href="#works" class="portal row"><span data-en="All projects">전체 프로젝트</span><svg><use href="#arrow"/></svg></a></div>
+<div class="orbitBar row"><button class="orbitPause" aria-label="자동 공전 일시정지"><svg viewBox="0 0 24 24"><path class="pauseShape" d="M9 6v12M15 6v12"/><path class="startShape" d="M7 5L18 12L7 19Z"/></svg></button><button class="recenter" aria-label="처음 위치로" data-label="Reset orbit"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 5v5h5"/><circle cx="12" cy="12" r="2"/></svg></button><span data-en="Drag or scroll to rotate">드래그 · 휠로 회전</span><small data-en="Swipe to rotate">밀어서 회전</small></div>
+</div>
+<div class="planetarium">
+<div class="rings"><i></i><i></i><i></i><i></i></div><canvas class="paths" width="1250" height="1250" aria-hidden="true"></canvas><div class="solarPath"></div><div class="orbits"></div><div class="streak"></div>
+</div>
 
-    <section id="games" class="games wrap section" data-section="games" aria-labelledby="games-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-axis"></use></svg>Games</p>
-          <h2 id="games-title" data-i18n="games.title">게임 라인업</h2>
-        </div>
-        <p class="section-note" data-i18n="games.lead">세 작품 모두 PC(Steam) 출시를 준비하고 있습니다.</p>
-      </div>
+<div class="foot"><div class="row controls"><button class="circle prev" aria-label="이전 작품" data-label="Previous"><svg><use href="#arrow"/></svg></button><button class="circle next" aria-label="다음 작품" data-label="Next"><svg><use href="#arrow"/></svg></button>
+<div class="row counter"><span id="num"></span><div class="meter"><i></i></div><span id="total"></span></div></div>
+<button class="row project" aria-haspopup="dialog"><span class="sigil"></span><span aria-live="polite"><small></small><strong></strong></span><span class="circle"><svg class="up"><use href="#arrow"/></svg></span></button>
+<a href="#works" class="scrollCue row">SCROLL<svg><use href="#arrow"/></svg></a></div>
+</section>
+<section class="page" id="works" tabindex="-1">
+<div class="row heading"><h2 class="serif" data-en="Projects">프로젝트</h2>
+<div class="row filters"><button aria-pressed="true" data-en="All">전체</button><button aria-pressed="false" data-en="Film · Animation">영상 · 애니메이션</button><button aria-pressed="false" data-en="Games">게임</button><button aria-pressed="false" data-en="Education · Classes">교육 · 강의</button><button aria-pressed="false">XR</button></div></div>
+<div class="grid"></div><noscript><ul><li>어비스스칼라</li><li>위대한 그녀</li><li>REDSUN: wonderland</li><li>PENTRAYAL</li><li>베놈 라스트 댄스</li><li>라라부 XR 스튜디오</li><li>It 닿음</li><li>Protoverse</li><li>서동</li><li>퓨처데이즈 메타버스 오페라</li><li>The Rite of Passage</li><li>XRt Street ENTROPY</li><li>FLY AWAY</li><li>처음 만나는 Unity와 AI 게임 제작</li></ul></noscript><button class="row more"></button>
+</section>
+<section id="worlds" aria-label="Gallery">
+<div class="row gallery-head"><div class="eyebrow">ART GALLERY</div><span class="count"></span></div>
+<div class="rail"></div>
+<div class="row gallery-info"><button class="circle back" aria-label="이전 그림" data-label="Previous artwork"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
+<button class="caption" aria-live="polite"><strong></strong><small></small></button>
+<button class="circle forward" aria-label="다음 그림" data-label="Next artwork"><svg><use href="#arrow"/></svg></button></div>
+</section>
 
-      <div class="game-grid">
-        <article id="game-great-her" class="game-card theme-greather" aria-labelledby="game-great-her-title">
-          <div class="game-card-art" aria-hidden="true"><img class="game-picture" src="assets/games/great-her-corridor.webp" width="1600" height="900" alt="" loading="lazy" decoding="async" /></div>
-          <div class="game-body">
-            <div class="game-badges"><span class="game-status" data-i18n="games.statusDev">개발 중</span><span class="platform-badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-steam"></use></svg><span data-i18n="games.platformSteam">Steam 출시 예정</span></span></div>
-            <h3 id="game-great-her-title">위대한 그녀</h3>
-            <p class="game-card-kicker" data-i18n="game.greatHer.kicker">일상 내러티브 어드벤처 · Unity</p>
-            <p class="game-intro" data-i18n="game.greatHer.intro">108계단 위 동네의 열아홉 살 신애가 먹는 재능 하나로 친구들과 대회에 나서며 가족과 동네의 내일을 바꿔 가는 이야기.</p>
-            <ul class="game-tags"><li data-i18n="game.greatHer.tag1">선택형 스토리</li><li data-i18n="game.greatHer.tag2">인물 관계</li><li data-i18n="game.greatHer.tag3">우리 동네 이야기</li></ul>
-            <div class="game-actions">
-              <button class="game-btn detail" type="button" data-dialog-open="dialog-great-her" aria-haspopup="dialog" aria-labelledby="game-great-her-title detail-great-her"><span id="detail-great-her" data-i18n="games.detail">상세 보기</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-diagonal"></use></svg></button>
-              <a class="game-btn inquiry" href="#contact" data-inquiry-game="위대한 그녀"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg><span data-i18n="games.inquiry">퍼블리싱·협업 문의</span></a>
-            </div>
-          </div>
-        </article>
-        <article id="game-abysscala" class="game-card theme-abysscala" aria-labelledby="game-abysscala-title">
-          <div class="game-card-art" aria-hidden="true"><img class="game-picture" src="assets/games/abysscala-key.webp" width="1600" height="700" alt="" loading="lazy" decoding="async" /></div>
-          <div class="game-body">
-            <div class="game-badges"><span class="game-status" data-i18n="games.statusDev">개발 중</span><span class="platform-badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-steam"></use></svg><span data-i18n="games.platformSteam">Steam 출시 예정</span></span></div>
-            <h3 id="game-abysscala-title">ABYSSCALA</h3>
-            <p class="game-card-kicker" data-i18n="game.abysscala.kicker">다크 내러티브 · 선택형 드라마 · Unreal Engine 5</p>
-            <p class="game-intro" data-i18n="game.abysscala.intro">견습 기자 키키가 쓴 기사 한 장이 성문 밖 사람들의 운명을 바꿉니다. 기록하고, 고르고, 그 결과에 이름을 남기는 스토리 게임.</p>
-            <ul class="game-tags"><li data-i18n="game.abysscala.tag1">다크 저널리즘</li><li data-i18n="game.abysscala.tag2">선택의 대가</li><li data-i18n="game.abysscala.tag3">분기형 엔딩</li></ul>
-            <div class="game-actions">
-              <button class="game-btn detail" type="button" data-dialog-open="dialog-abysscala" aria-haspopup="dialog" aria-labelledby="game-abysscala-title detail-abysscala"><span id="detail-abysscala" data-i18n="games.detail">상세 보기</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-diagonal"></use></svg></button>
-              <a class="game-btn inquiry" href="#contact" data-inquiry-game="ABYSSCALA"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg><span data-i18n="games.inquiry">퍼블리싱·협업 문의</span></a>
-            </div>
-          </div>
-        </article>
-        <article id="game-pentrayal" class="game-card theme-pentrayal" aria-labelledby="game-pentrayal-title">
-          <div class="game-card-art pent-art" aria-hidden="true"><img class="game-picture" src="assets/games/pentrayal-key.webp" width="1600" height="700" alt="" loading="lazy" decoding="async" /></div>
-          <div class="game-body">
-            <div class="game-badges"><span class="game-status" data-i18n="games.statusDev">개발 중</span><span class="platform-badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-steam"></use></svg><span data-i18n="games.platformSteam">Steam 출시 예정</span></span></div>
-            <h3 id="game-pentrayal-title">PENTRAYAL</h3>
-            <p class="game-card-kicker" data-i18n="game.pentrayal.kicker">5인 Co-op 소셜 디덕션 생존 · Unity</p>
-            <p class="game-intro" data-i18n="game.pentrayal.intro">다섯 용병이 7일 동안 던전을 공략하고 밤마다 금화를 나누며 서로를 의심합니다. 그중 한 명은 정체를 숨긴 리치입니다.</p>
-            <ul class="game-tags"><li data-i18n="game.pentrayal.tag1">5인 협동</li><li data-i18n="game.pentrayal.tag2">7일 생존</li><li data-i18n="game.pentrayal.tag3">숨은 배신자</li></ul>
-            <div class="game-actions">
-              <button class="game-btn detail" type="button" data-dialog-open="dialog-pentrayal" aria-haspopup="dialog" aria-labelledby="game-pentrayal-title detail-pentrayal"><span id="detail-pentrayal" data-i18n="games.detail">상세 보기</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-diagonal"></use></svg></button>
-              <a class="game-btn inquiry" href="#contact" data-inquiry-game="PENTRAYAL"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg><span data-i18n="games.inquiry">퍼블리싱·협업 문의</span></a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-    <section id="about" class="about section" data-section="about" aria-labelledby="about-title">
-      <span id="company" class="anchor-alias"></span>
-      <span id="capability" class="anchor-alias"></span>
-      <div class="wrap">
-        <div class="about-main">
-          <div class="about-art" aria-hidden="true">
-            <svg class="orbit" viewBox="0 0 600 420" fill="none">
-              <defs>
-                <g id="hex">
-                  <path d="M300 0 482 105v210L300 420 118 315V105Z"/>
-                  <circle cx="300" cy="0" r="6"/><circle cx="482" cy="105" r="6"/><circle cx="482" cy="315" r="6"/>
-                  <circle cx="300" cy="420" r="6"/><circle cx="118" cy="315" r="6"/><circle cx="118" cy="105" r="6"/>
-                </g>
-              </defs>
-              <path d="M300 95V-165M300 325v173M200 152-100-21M200 268-130 458M400 152 700-21M400 268 700 441"/>
-              <use href="#hex" transform="translate(300 210) scale(1.37) translate(-300 -210)" opacity=".5"/>
-              <use href="#hex" transform="translate(300 210) scale(.85) translate(-300 -210)"/>
-              <path d="M145 121H-35l-82 48M455 299h115l95-55" stroke-dasharray="4 6"/>
-            </svg>
-            <img src="assets/brand/symbol-large.webp" width="1024" height="1024" loading="lazy" alt="" />
-          </div>
-          <div class="about-copy">
-            <p class="eyebrow"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-axis"></use></svg>About</p>
-            <h2 id="about-title"><span data-i18n="about.title">사람 사이에서</span> <br /><span data-i18n="about.title2">게임의 이야기를 찾습니다.</span></h2>
-            <p data-i18n="about.lead">친구와 함께 대회에 나서는 마음, 기사를 쓰는 기자의 책임, 동료를 믿을지 망설이는 순간. 고마워.Studio는 그 안에서 플레이어가 직접 선택할 수 있는 이야기를 만듭니다.</p>
-            <p data-i18n="about.tech">서울에서 Unreal Engine 5와 Unity로 PC 게임을 개발합니다. 전시와 공연, XR 프로젝트에서 쌓은 실시간 3D 기술을 게임 제작에 활용합니다.</p>
-          </div>
-        </div>
-        <dl class="company-facts">
-          <div><dt data-i18n="about.est">설립</dt><dd>2022.05</dd></div>
-          <div><dt data-i18n="about.rep">대표</dt><dd>윤지현</dd></div>
-          <div><dt data-i18n="about.base">소재지</dt><dd data-i18n="about.seoul">서울, 대한민국</dd></div>
-          <div><dt data-i18n="about.engine">개발 엔진</dt><dd>Unreal Engine 5 · Unity</dd></div>
-          <div><dt data-i18n="about.platform">플랫폼</dt><dd>PC (Steam)</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section id="works" class="works wrap section" data-section="works" aria-labelledby="works-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-axis"></use></svg>Tech &amp; Works</p>
-          <h2 id="works-title" data-i18n="works.title">실시간 3D와 XR</h2>
-        </div>
-        <p class="section-note" data-i18n="works.lead">전시와 공연, 브랜드 공간에서 관객이 직접 체험한 프로젝트입니다.</p>
-      </div>
-      <div class="work-filters" role="group" aria-label="프로젝트 필터" data-i18n-aria-label="works.filter">
-        <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
-        <button class="filter" type="button" data-filter="art" aria-pressed="false">Art / XR</button>
-        <button class="filter" type="button" data-filter="unreal" aria-pressed="false">Unreal</button>
-        <button class="filter" type="button" data-filter="unity" aria-pressed="false">Unity</button>
-        <button class="filter" type="button" data-filter="brand" aria-pressed="false">Brand / Pop-up</button>
-      </div>
-
-      <div id="work-grid" class="work-grid" data-work-grid>
-        <article class="work-card is-featured" data-category="unity ar brand">
-          <div class="work-thumb thumb-venom">
-            <img src="assets/portfolio/venom-popup.jpg" alt="" loading="lazy" decoding="async" />
-            <span class="work-number">01</span>
-            <span class="thumb-label">AR Pop-up</span>
-          </div>
-          <div class="work-body">
-            <p class="work-meta">2024.05.01-10.23 · Unity · AR Interaction</p>
-            <h3>베놈 라스트 댄스 [성수 팝업 스토어]</h3>
-            <p data-i18n="work.venom">성수 팝업 스토어에 적용된 AR 인터랙티브 체험존. 관객 동선과 현장 운영을 고려한 Unity 기반 체험 구조를 제작했습니다.</p>
-            <div class="work-links">
-              <a href="https://youtu.be/rAQr4ff4T-I?si=XVszRo4aZJk3Y7Qq" target="_blank" rel="noreferrer">Media<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-diagonal"></use></svg></a>
-            </div>
-          </div>
-        </article>
-
-        <article class="work-card is-featured" data-category="unreal vr art">
-          <div class="work-thumb thumb-redsun">
-            <img src="assets/portfolio/redsun-wonderland.jpg" alt="" loading="lazy" decoding="async" />
-            <span class="work-number">02</span>
-            <span class="thumb-label">VR Showcase</span>
-          </div>
-          <div class="work-body">
-            <p class="work-meta">2024.11.19-23 · Unreal Engine · VR</p>
-            <h3>REDSUN: wonderland</h3>
-            <p data-i18n="work.redsun">2024 아트코리아랩 페스티벌 쇼케이스 랩들이 ‘무브먼트 챌린지’ 참여작. 콜렉티브 엑스테라토리얼 프로젝트입니다.</p>
-            <div class="work-links">
-              <a href="https://www.ikoreanspirit.com/news/articleView.html?idxno=78235" target="_blank" rel="noreferrer">Article<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-diagonal"></use></svg></a>
-              <a href="https://www.youtube.com/watch?v=_6VKQLT511k" target="_blank" rel="noreferrer">Media<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-diagonal"></use></svg></a>
-            </div>
-          </div>
-        </article>
-
-        <article class="work-card is-featured" data-category="unity vr art">
-          <div class="work-thumb thumb-protoverse">
-            <img src="assets/portfolio/protoverse.avif" alt="" loading="lazy" decoding="async" />
-            <span class="work-number">03</span>
-            <span class="thumb-label">VR Exhibition</span>
-          </div>
-          <div class="work-body">
-            <p class="work-meta">2023.09.19 · ART · Unity · VR</p>
-            <h3>Protoverse</h3>
-            <p data-i18n="work.protoverse">아라아트센터 XR 아트 전시작. 고마워스튜디오 명의로 진행한 Unity 기반 VR 전시 콘텐츠입니다.</p>
-            <div class="work-links">
-              <a href="https://youtu.be/yJTkEfgHQB0?si=HadyN3UXIBqmxdEI" target="_blank" rel="noreferrer">Reference<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-diagonal"></use></svg></a>
-              <a href="https://youtu.be/RK_0cIh6a4A?si=HCtwIR4qU5AzTYyt" target="_blank" rel="noreferrer">Media<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-diagonal"></use></svg></a>
-            </div>
-          </div>
-        </article>
-
-        <article class="work-card is-featured" data-category="unreal brand">
-          <div class="work-thumb thumb-lalaboo">
-            <img src="assets/portfolio/lalaboo-xr-studio.webp" alt="" loading="lazy" decoding="async" />
-            <span class="work-number">04</span>
-            <span class="thumb-label">XR Studio</span>
-          </div>
-          <div class="work-body">
-            <p class="work-meta">2023.06.01 · Unreal Engine · XR Studio</p>
-            <h3>라라부(Lalaboo) XR 스튜디오</h3>
-            <p data-i18n="work.lalaboo">네이버 쇼핑 라이브 가상 스튜디오. Unreal Engine 기반 실시간 그래픽 제작 환경을 구성했습니다.</p>
-            <div class="work-links">
-              <a href="https://www.youtube.com/watch?v=OqwLiW9EbnQ" target="_blank" rel="noreferrer">Media<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-diagonal"></use></svg></a>
-            </div>
-          </div>
-        </article>
-
-        <article class="work-card is-extra" data-category="unreal vr ar art">
-          <div class="work-thumb thumb-itdaeum">
-            <img src="assets/portfolio/it-daeum.jpg" alt="" loading="lazy" decoding="async" />
-            <span class="work-number">05</span>
-            <span class="thumb-label">XR Performance</span>
-          </div>
-          <div class="work-body">
-            <p class="work-meta">2025.04.02-04 · Unreal Engine · VR · AR · ART</p>
-            <h3>It 닿음</h3>
-            <p data-i18n="work.itDaeum">춘천시 공연예술창업지원센터 해커톤 프로그램 참여작. XR 인형극을 위한 VR/AR 인터랙션과 실시간 3D 장면 구조를 구현했습니다.</p>
-            <div class="work-links"><span class="reference-pending" data-i18n="work.pending">세부 자료 준비 중</span></div>
-          </div>
-        </article>
-
-        <article class="work-card is-extra" data-category="unreal brand">
-          <div class="work-thumb thumb-seodong">
-            <img src="assets/portfolio/seodong-vtuber.jpg" alt="" loading="lazy" decoding="async" />
-            <span class="work-number">06</span>
-            <span class="thumb-label">Virtual Character</span>
-          </div>
-          <div class="work-body">
-            <p class="work-meta">2023.03.01 · Unreal Engine</p>
-            <h3>서동 SEODONG [익산시 공식 버튜버]</h3>
-            <p data-i18n="work.seodong">익산시 공식 버튜버 프로젝트. Unreal Engine 기반 버추얼 캐릭터 콘텐츠 제작에 참여했습니다.</p>
-            <div class="work-links">
-              <a href="https://www.youtube.com/watch?v=PWq2cSm0sTE" target="_blank" rel="noreferrer">Media<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-diagonal"></use></svg></a>
-            </div>
-          </div>
-        </article>
-
-        <article class="work-card is-extra" data-category="unity vr art">
-          <div class="work-thumb thumb-opera">
-            <img src="assets/portfolio/metaverse-opera.avif" alt="" loading="lazy" decoding="async" />
-            <span class="work-number">07</span>
-            <span class="thumb-label">Performance VR</span>
-          </div>
-          <div class="work-body">
-            <p class="work-meta">2022 · ART · Unity · VR</p>
-            <h3>MetaverseOpera</h3>
-            <p data-i18n="work.opera">퓨처데이즈 메타버스 오페라 FUTURE DAYS. ARKO 메타버스예술활동 지원사업으로 진행된 VR 공연예술 콘텐츠입니다.</p>
-            <div class="work-links">
-              <a href="https://www.arko.or.kr/board/view/4014?bid=463&cid=1806264&sf_icon_category=cw00000020" target="_blank" rel="noreferrer">ARKO<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-diagonal"></use></svg></a>
-              <a href="https://tickets.interpark.com/goods/22015896" target="_blank" rel="noreferrer">Ticket<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-diagonal"></use></svg></a>
-              <a href="https://youtu.be/VC6BmSn4e0c?si=k3Hg-EowHC3A4UE3" target="_blank" rel="noreferrer">Media<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-diagonal"></use></svg></a>
-            </div>
-          </div>
-        </article>
-
-        <article class="work-card is-extra" data-category="unity ar art">
-          <div class="work-thumb thumb-rite">
-            <img src="assets/portfolio/the-rite-of-passage.avif" alt="" loading="lazy" decoding="async" />
-            <span class="work-number">08</span>
-            <span class="thumb-label">AR Stage</span>
-          </div>
-          <div class="work-body">
-            <p class="work-meta">2021.12.11 · AR · ART · Unity</p>
-            <h3>The Rite of Passage</h3>
-            <p data-i18n="work.rite">작곡가 김인현의 XR 오라토리오 융합예술 공연. 음악, 공연, 증강현실을 결합한 AR 무대 인터랙션을 구현했습니다.</p>
-            <div class="work-links">
-              <span class="reference-pending" data-i18n="work.unavailable">외부 자료 준비 중</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="work-card is-extra" data-category="unity ar art brand">
-          <div class="work-thumb thumb-entropy">
-            <img src="assets/portfolio/xrt-street-entropy.png" alt="" loading="lazy" decoding="async" />
-            <span class="work-number">09</span>
-            <span class="thumb-label">Public Art</span>
-          </div>
-          <div class="work-body">
-            <p class="work-meta">2021.07.01 · AR · ART · Digital Signage · Unity</p>
-            <h3>XRt Street ENTROPY</h3>
-            <p data-i18n="work.entropy">서울시-문체부 공공미술 프로젝트 「서울, 25부작;」 마포구 선정작. AR 경험과 디지털 사이니지를 결합했습니다.</p>
-            <div class="work-links">
-              <a href="https://youtu.be/C55fc6PD10Q?si=0A4F61LZofQOfPWi" target="_blank" rel="noreferrer">Media<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-diagonal"></use></svg></a>
-            </div>
-          </div>
-        </article>
-
-        <article class="work-card is-extra type-card" data-category="unity vr">
-          <div class="work-thumb thumb-flyaway">
-            <img src="assets/portfolio/fly-away.webp" alt="" loading="lazy" decoding="async" />
-            <span class="work-number">10</span>
-            <span class="thumb-label">Training VR</span>
-          </div>
-          <div class="work-body">
-            <p class="work-meta">2020.10.09 · Unity · VR</p>
-            <h3>FLY AWAY</h3>
-            <p data-i18n="work.flyaway">KOCCA VR·AR 교육훈련 분야 실감콘텐츠 제작 전문가 양성 과정. Unity 기반 VR 콘텐츠와 교육훈련 시나리오를 구현했습니다.</p>
-            <div class="work-links">
-              <a href="https://youtu.be/oOeWCPbLYRE" target="_blank" rel="noreferrer">Media<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-diagonal"></use></svg></a>
-            </div>
-          </div>
-        </article>
-      </div>
-      <div class="work-more">
-        <button class="button secondary" type="button" data-works-toggle aria-expanded="true" aria-controls="work-grid">
-          <span class="when-collapsed" data-i18n="works.more">프로젝트 6개 더 보기</span>
-          <span class="when-expanded" data-i18n="works.less">대표작 4개만 보기</span>
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg>
-        </button>
-      </div>
-
-      <div id="training" class="training-block">
-        <div class="training-grid">
-          <div class="training-heading">
-            <p data-i18n="training.lead">2020–2026</p>
-            <h3 data-i18n="training.title">엔진 교육과 멘토링</h3>
-          </div>
-          <div class="training-stat"><strong>29</strong><span data-i18n="training.courses">교육 과정</span></div>
-          <div class="training-stat"><strong>4,286</strong><span data-i18n="training.hours">강의·멘토링 시간</span></div>
-          <div class="credential">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 32 32"><path d="M10 19 8 30l8-4 8 4-2-11"/><circle cx="16" cy="12" r="10" /><path d="m12 12 3 3 5-6" /></svg>
-            <strong data-i18n="training.credential1">Unity Certified Instructor 1기</strong>
-          </div>
-        </div>
-        <div class="institution-strip" aria-label="주요 교육·협력 기관" data-i18n-aria-label="training.partners">
-          <span>연세대학교</span>
-          <span>한국콘텐츠진흥원</span>
-          <span>서울문화재단</span>
-          <span>NIPA</span>
-          <span>SBA SeSAC</span>
-          <span>현대중공업</span>
-          <span>충북글로벌게임센터</span>
-          <span>대구콘텐츠비즈니스센터</span>
-          </div>
-      </div>
-    </section>
-
-    <section id="contact" class="contact section" data-section="contact" aria-labelledby="contact-title">
-      <div class="wrap contact-panel">
-        <div class="contact-head">
-          <p class="eyebrow"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-axis"></use></svg>Contact</p>
-          <h2 id="contact-title" data-i18n="contact.title">함께 게임을 만들어요.</h2>
-          <p class="contact-lead" data-i18n="contact.lead">퍼블리싱부터 공동 개발까지, 관심 있는 게임과 제안을 보내주세요. 윤지현 대표가 직접 읽고 답합니다.</p>
-          <address>
-            <a href="mailto:frosrain@naver.com">frosrain@naver.com</a>
-            <a href="tel:050713388526">0507-1338-8526</a>
-          </address>
-        </div>
-        <div class="inquiries">
-          <p class="contact-selected" data-inquiry-selected hidden aria-live="polite">
-            <span data-i18n="contact.selected">선택한 게임</span> <strong data-inquiry-selected-name></strong>
-            <button type="button" data-clear-selection aria-label="게임 선택 해제" data-i18n-aria-label="contact.clear"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></button>
-          </p>
-          <ul class="inquiry-list">
-            <li>
-              <a class="inquiry-card is-primary" href="mailto:frosrain@naver.com?subject=%5B%EA%B2%8C%EC%9E%84%5D%20%ED%8D%BC%EB%B8%94%EB%A6%AC%EC%8B%B1%C2%B7%ED%88%AC%EC%9E%90%C2%B7%EA%B3%B5%EB%8F%99%20%EA%B0%9C%EB%B0%9C%20%EB%AC%B8%EC%9D%98" data-inquiry-mail="game">
-                <span class="inquiry-num" aria-hidden="true">01</span>
-                <strong data-i18n="contact.type1">게임 퍼블리싱·투자·공동 개발</strong>
-                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-diagonal"></use></svg>
-              </a>
-            </li>
-            <li>
-              <a class="inquiry-card" href="mailto:frosrain@naver.com?subject=%5B%ED%94%84%EB%A0%88%EC%8A%A4%5D%20%EA%B2%8C%EC%9E%84%20%EA%B4%80%EB%A0%A8%20%EB%AC%B8%EC%9D%98" data-inquiry-mail="press">
-                <span class="inquiry-num" aria-hidden="true">02</span>
-                <strong data-i18n="contact.type2">프레스·게임 일반 문의</strong>
-                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-diagonal"></use></svg>
-              </a>
-            </li>
-            <li>
-              <a class="inquiry-card" href="mailto:frosrain@naver.com?subject=%5B%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%5D%20%EC%8B%A4%EC%8B%9C%EA%B0%84%203D%C2%B7XR%20%EC%A0%9C%EC%9E%91%20%EB%B0%8F%20%EC%97%94%EC%A7%84%20%EA%B5%90%EC%9C%A1%20%EB%AC%B8%EC%9D%98" data-inquiry-mail="project">
-                <span class="inquiry-num" aria-hidden="true">03</span>
-                <strong data-i18n="contact.type3">XR 프로젝트·엔진 교육</strong>
-                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-diagonal"></use></svg>
-              </a>
-            </li>
-          </ul>
-          <p class="contact-hint" data-i18n="contact.hint">문의 유형을 선택하면 메일 앱이 열립니다.</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer wrap">
-    <a class="brand" href="#top" aria-label="고마워.Studio 홈" data-i18n-aria-label="brand.home"><img src="assets/brand/symbol.png" width="44" height="44" alt="" /><span>고마워<em>.</em>Studio</span></a>
-    <div class="credits">
-      <p>© 2022–<span data-year>2026</span> 고마워.Studio. All rights reserved.</p>
-      <p class="footer-legal" data-i18n="footer.steam">Steam 및 Steam 로고는 미국 및 기타 국가에서 Valve Corporation의 상표 또는 등록 상표입니다.</p>
-    </div>
-    <a class="round" href="#top" aria-label="맨 위로" data-i18n-aria-label="back.top"><svg class="icon up" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a>
-  </footer>
-
-  <dialog id="dialog-great-her" class="game-dialog theme-greather" aria-labelledby="dialog-great-her-title">
-    <form method="dialog"><button class="round game-dialog-close" type="submit" aria-label="닫기" data-i18n-aria-label="dialog.close"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></button></form>
-    <div class="game-dialog-art"><img class="game-picture" src="assets/games/great-her-corridor.webp" width="1600" height="900" alt="" loading="lazy" decoding="async" /><img class="game-visual-logo" loading="lazy" src="assets/games/great-her-logo.webp" width="1000" height="495" alt="" /></div>
-    <div class="game-dialog-body">
-      <div class="game-badges"><span class="game-status" data-i18n="games.statusDev">개발 중</span><span class="platform-badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-steam"></use></svg><span data-i18n="games.platformSteam">Steam 출시 예정</span></span></div>
-      <h3 id="dialog-great-her-title">위대한 그녀</h3>
-      <p class="game-question" data-i18n="game.greatHer.question">신애와 친구들은 동네의 내일을 바꿀 수 있을까요?</p>
-      <p class="game-dialog-lede" data-i18n="game.greatHer.play">대회에 나서는 신애의 선택을 따라가 보세요. 식탁에서 시작한 도전이 친구들과의 관계를 거쳐 가족과 동네의 이야기로 이어집니다.</p>
-      <dl class="game-spec">
-        <div><dt data-i18n="spec.genre">장르</dt><dd data-i18n="game.greatHer.genre">일상 내러티브 어드벤처</dd></div>
-        <div><dt data-i18n="spec.engine">엔진</dt><dd>Unity</dd></div>
-        <div><dt data-i18n="spec.platform">플랫폼</dt><dd>PC (Steam)</dd></div>
-        <div><dt data-i18n="spec.stage">개발 단계</dt><dd data-i18n="games.statusDev">개발 중</dd></div>
-      </dl>
-      <ul class="game-tags"><li data-i18n="game.greatHer.tag1">선택형 스토리</li><li data-i18n="game.greatHer.tag2">인물 관계</li><li data-i18n="game.greatHer.tag3">우리 동네 이야기</li></ul>
-      <div class="game-actions"><a class="game-btn primary" href="#contact" data-inquiry-game="위대한 그녀"><span data-i18n="games.inquiry">퍼블리싱·협업 문의</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a></div>
-    </div>
-  </dialog>
-
-  <dialog id="dialog-abysscala" class="game-dialog theme-abysscala" aria-labelledby="dialog-abysscala-title">
-    <form method="dialog"><button class="round game-dialog-close" type="submit" aria-label="닫기" data-i18n-aria-label="dialog.close"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></button></form>
-    <div class="game-dialog-art"><img class="game-picture" src="assets/games/abysscala-key.webp" width="1600" height="700" alt="" loading="lazy" decoding="async" /></div>
-    <div class="game-dialog-body">
-      <div class="game-badges"><span class="game-status" data-i18n="games.statusDev">개발 중</span><span class="platform-badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-steam"></use></svg><span data-i18n="games.platformSteam">Steam 출시 예정</span></span></div>
-      <h3 id="dialog-abysscala-title">ABYSSCALA</h3>
-      <p class="game-question" data-i18n="game.abysscala.question">누구의 이야기를 신문에 실을까요?</p>
-      <p class="game-dialog-lede" data-i18n="game.abysscala.play">견습 기자 키키의 시선으로 성문 밖 사람들의 이야기를 기록하세요. 무엇을 기사에 담을지 고르고, 그 선택이 각자의 삶에 남긴 결과를 마주합니다.</p>
-      <dl class="game-spec">
-        <div><dt data-i18n="spec.genre">장르</dt><dd data-i18n="game.abysscala.genre">다크 내러티브 · 선택형 드라마</dd></div>
-        <div><dt data-i18n="spec.engine">엔진</dt><dd>Unreal Engine 5</dd></div>
-        <div><dt data-i18n="spec.platform">플랫폼</dt><dd>PC (Steam)</dd></div>
-        <div><dt data-i18n="spec.stage">개발 단계</dt><dd data-i18n="games.statusDev">개발 중</dd></div>
-      </dl>
-      <ul class="game-tags"><li data-i18n="game.abysscala.tag1">다크 저널리즘</li><li data-i18n="game.abysscala.tag2">선택의 대가</li><li data-i18n="game.abysscala.tag3">분기형 엔딩</li></ul>
-      <div class="game-actions"><a class="game-btn primary" href="#contact" data-inquiry-game="ABYSSCALA"><span data-i18n="games.inquiry">퍼블리싱·협업 문의</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a></div>
-    </div>
-  </dialog>
-
-  <dialog id="dialog-pentrayal" class="game-dialog theme-pentrayal" aria-labelledby="dialog-pentrayal-title">
-    <form method="dialog"><button class="round game-dialog-close" type="submit" aria-label="닫기" data-i18n-aria-label="dialog.close"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></button></form>
-    <div class="game-dialog-art"><img class="game-picture" src="assets/games/pentrayal-key.webp" width="1600" height="700" alt="" loading="lazy" decoding="async" /></div>
-    <div class="game-dialog-body">
-      <div class="game-badges"><span class="game-status" data-i18n="games.statusDev">개발 중</span><span class="platform-badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-steam"></use></svg><span data-i18n="games.platformSteam">Steam 출시 예정</span></span></div>
-      <h3 id="dialog-pentrayal-title">PENTRAYAL</h3>
-      <p class="game-question" data-i18n="game.pentrayal.question">오늘 밤, 금화를 누구와 나눌까요?</p>
-      <p class="game-dialog-lede" data-i18n="game.pentrayal.play">낮에는 다섯 명이 힘을 합쳐 던전을 공략하고, 밤에는 모은 금화를 나눕니다. 동료로 위장한 리치를 의심하면서도 함께 7일을 버텨야 합니다.</p>
-      <dl class="game-spec">
-        <div><dt data-i18n="spec.genre">장르</dt><dd data-i18n="game.pentrayal.genre">5인 Co-op 소셜 디덕션 생존</dd></div>
-        <div><dt data-i18n="spec.engine">엔진</dt><dd>Unity</dd></div>
-        <div><dt data-i18n="spec.platform">플랫폼</dt><dd>PC (Steam)</dd></div>
-        <div><dt data-i18n="spec.stage">개발 단계</dt><dd data-i18n="games.statusDev">개발 중</dd></div>
-      </dl>
-      <ul class="game-tags"><li data-i18n="game.pentrayal.tag1">5인 협동</li><li data-i18n="game.pentrayal.tag2">7일 생존</li><li data-i18n="game.pentrayal.tag3">숨은 배신자</li></ul>
-      <div class="game-actions"><a class="game-btn primary" href="#contact" data-inquiry-game="PENTRAYAL"><span data-i18n="games.inquiry">퍼블리싱·협업 문의</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a></div>
-    </div>
-  </dialog>
-
-  <script src="script.js"></script>
+<section class="page" id="studio">
+<div class="eyebrow">OUR STUDIO</div>
+<div><h2 class="serif" data-en="How does a story<br>come to life?">이야기 속으로 들어가는<br>네 가지 방법</h2>
+<p data-en="Follow Kiki’s pursuit of the truth in our planned animation, find Shin-ae’s rhythm in a game, make a game in class, or help a puppeteer with a wave of your hand in XR.<br><br>Based in Seoul, Gomawo Studio creates original stories and builds spaces for exhibitions and performances.">키키가 사부의 흔적을 따라가는 길을 애니메이션으로 기획하고, 신애가 돈가스를 먹는 박자를 게임으로 만듭니다. 강의실에서는 수강생이 직접 게임을 만들고, XR 인형극에서는 관객이 손을 뻗어 잃어버린 인형을 찾습니다.<br><br>서울에서 시작한 고마워스튜디오는 오리지널 작품을 만들고, 전시와 공연에서 관객이 직접 참여할 수 있는 장면을 설계합니다.</p>
+<a class="row yt" href="https://www.youtube.com/@GomawoStudio" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#video"/></svg><span data-en="Gomawo Studio on YouTube">고마워스튜디오 유튜브</span><svg class="up"><use href="#arrow"/></svg></a></div>
+</section>
+</main>
+<footer class="page" id="contact"><div class="eyebrow">CONTACT</div>
+<h2 class="serif" data-en="Let’s tell a story together.">어떤 이야기를 함께 만들까요?</h2>
+<p data-en="Get in touch about production, publishing, workshops or XR collaborations.">애니메이션 공동 제작, 게임 퍼블리싱, 교육과 강의, XR 전시와 공연 협업을 제안해 주세요.</p>
+<a class="row mail" href="mailto:frosrain@naver.com">frosrain@naver.com<svg class="up"><use href="#arrow"/></svg></a>
+<div class="row end"><span data-en="© Gomawo Studio &nbsp; · &nbsp; Seoul, Korea">© 고마워스튜디오 &nbsp; · &nbsp; 대표 윤지현 &nbsp; · &nbsp; 서울</span><a href="tel:050713388526">0507-1338-8526</a>
+<a class="row yt" href="https://www.youtube.com/@GomawoStudio" target="_blank" rel="noopener"><svg><use href="#video"/></svg>YouTube<svg class="up"><use href="#arrow"/></svg></a>
+<a class="circle" href="#top" aria-label="Top"><svg><use href="#arrow"/></svg></a></div></footer>
+<dialog id="detail" aria-labelledby="title"><div class="haze"></div><div class="passage" hidden aria-hidden="true"><div class="lift"><img alt=""></div><canvas></canvas></div><div class="artSwitch"><button class="spatial"><svg viewBox="0 0 24 24"><path d="M3 10v4M7.5 7v10M12 3v18M16.5 7v10M21 10v4"/></svg><span></span></button><button class="hold"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg><span></span></button></div><div class="room"><div class="illustration">
+<button class="circle close" aria-label="닫기" data-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+<div class="artBox"><button class="zoomArt" aria-describedby="artGuide"><img alt="" draggable="false"><span class="depth" aria-hidden="true"></span></button><span class="loadState" role="status" hidden></span></div>
+<div class="artTool"><span id="artGuide"></span><button class="places" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.6"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></svg><span data-en="Explore">반응 위치</span></button>
+<button class="expandLive"><svg viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6M4 14v6h6m4 0h6v-6"/></svg><span></span></button>
+<button class="original"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6M10 7v6M7 10h6"/></svg><span data-en="Original">원본</span></button></div><div class="mini row"></div></div><div class="details"><div class="sigil"></div><small></small><h3 id="title"></h3><p></p><div class="destinations"><div class="storeLinks"></div><a class="row watch" target="_blank" rel="noopener"><span></span><svg class="up"><use href="#arrow"/></svg></a></div><div class="row nextRoom"><button class="circle prev" aria-label="이전 작품" data-label="Previous"><svg><use href="#arrow"/></svg></button><button class="row next" data-en="Next project →">다음 작품 →</button></div></div></div>
+</dialog>
+<dialog id="enlarged" aria-label="원화 확대" data-label="Original artwork"><button aria-label="닫기" data-label="Close" class="circle close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></svg></button><img alt=""></dialog>
 </body>
 </html>
