@@ -1,5 +1,39 @@
 let detailID=0,roomList=[],origin=null,closing=false;
 const orbit=$('.orbits'),system=$('.planetarium'),room=$('.room'),glow=$('.haze');
+// The haze never needs poster resolution. Blur a small cover crop once, then
+// let the compositor move only its bitmap during entry and pointer parallax.
+const hazeMap=document.createElement('canvas'),hazePen=hazeMap.getContext('2d');
+glow.append(hazeMap);
+let hazeName='',hazeImage=null,hazeTimer;
+function rasterHaze(){
+ const photo=hazeImage;
+ if(!photo?.naturalWidth||!photo.complete)return;
+ const scale=Math.min(1,224/Math.max(innerWidth,innerHeight));
+ const w=hazeMap.width=Math.max(1,Math.round(innerWidth*scale));
+ const h=hazeMap.height=Math.max(1,Math.round(innerHeight*scale));
+ const cover=Math.max(w/photo.naturalWidth,h/photo.naturalHeight);
+ const radius=Math.max(2.5,32*scale),margin=Math.ceil(radius*2);
+ // Overscan avoids a dark transparent fringe near the edges.
+ const zoom=cover*(1+2*margin/Math.min(w,h));
+ hazePen.filter='blur('+radius+'px)';
+ hazePen.drawImage(photo,-margin,-margin,photo.naturalWidth*zoom,photo.naturalHeight*zoom);
+ glow.classList.add('baked')
+}
+function prepareHaze(name){
+ if(name===hazeName)return;
+ hazeName=name;
+ glow.classList.remove('baked');
+ glow.style.backgroundImage='url('+thumbs[name]+')';
+ if(!hazePen||!('filter' in hazePen))return;
+ const photo=hazeImage=new Image();
+ photo.decoding='async';
+ photo.onload=()=>{if(hazeImage===photo)rasterHaze()};
+ photo.src=thumbs[name]
+}
+addEventListener('resize',()=>{
+ clearTimeout(hazeTimer);
+ hazeTimer=setTimeout(rasterHaze,180)
+});
 const fmt=n=>String(n).padStart(2,'0'),N=projects.length;
 function symbol(i){return '<svg class="glyph" aria-hidden="true" viewBox="0 0 32 32"><path d="'+catalog[i].symbol+'"/></svg>'}
 
@@ -40,7 +74,7 @@ let preparedRoom=null;
 function populateRoom(i){
  let p=projects[i],c=catalog[i],url=p[7],link=$('.watch');
  dialog.style.setProperty('--tint',c.color);dialog.dataset.id=c.id;
- glow.style.backgroundImage='url('+thumbs[p[0]]+')';
+ if(!dialog.open)prepareHaze(p[0]);
  $('.details .sigil').innerHTML=symbol(i);
  $('.details small').textContent=p[2];$('#title').textContent=p[3+en];$('.details p').textContent=p[5+en];
  link.href=url?(url===channel?channel:'https://www.youtube.com/watch?v='+url):'mailto:frosrain@naver.com?subject='+encodeURIComponent('['+p[3+en]+'] '+txt('협업 문의','Collaboration'));

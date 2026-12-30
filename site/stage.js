@@ -165,7 +165,7 @@ window.liveArt=(()=>{
   if(warm?.name!==k){discardWarm();cancelBuild()}
   actors.clear();delete img.dataset.retry;const generation=++serial;if(pref!==reduced.matches)frozen=pref=reduced.matches;
   cancelAnimationFrame(raf);surface.classList.remove('ready');ready=false;id=i;key=k;age=prior=painted=tx=ty=x=y=0;aim=false;aimOpacity=0;px=py=.5;hit=[];dragged=false;down=null;sync();
-  glow.style.backgroundImage='url('+thumbs[k]+')';glow.style.translate='';
+  prepareHaze(k);glow.style.translate='';
   mixer.pan(0);
   const status=$('.loadState');status.hidden=true;
   const waiting=setTimeout(()=>{if(generation===serial){status.textContent=txt('원화 불러오는 중','Loading artwork');status.hidden=false}},350);
